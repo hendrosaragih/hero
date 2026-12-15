@@ -59,9 +59,8 @@
     {
       "label": "Spotify",
       "icon": "spotify",
-      "url": "https://open.spotify.com/",
-      "hero": false,
-      "hidden": true
+      "url": "https://open.spotify.com/hendrosaragih",
+      "hero": false
     }
   ],
   "summary": {
