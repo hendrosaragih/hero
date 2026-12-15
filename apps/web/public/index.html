@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hendro Pratama Saragih — AI & Data Engineer</title>
+<meta name="description" content="Profile of Hendro Pratama Saragih, AI & Data Engineer in Jakarta: Generative AI, MLOps and cloud-native infrastructure.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1f2a44;--mut:#5b6577;--acc:#0e7c86;--line:#e2e6ef}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171e2e;--ink:#e8ecf5;--mut:#9aa6bd;--acc:#4fc3cc;--line:#26304a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:24px 20px 64px}header{padding:40px 0 16px}
+h1{margin:0;font-size:2rem;line-height:1.2}.role{color:var(--acc);font-weight:600;margin:.4rem 0}.mut{color:var(--mut)}
+.links a{color:var(--acc);margin-right:16px;text-decoration:none;font-weight:600}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:16px 0}
+h2{margin:0 0 12px;font-size:1rem;text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
+.chips span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;margin:3px 4px 3px 0;font-size:.85rem}
+.item{margin:0 0 16px}.item h3{margin:0;font-size:1rem}.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+ul{margin:6px 0 0 18px;padding:0}li{margin:3px 0}p{margin:.4rem 0}footer{color:var(--mut);font-size:.85rem;text-align:center;margin-top:24px}
+</style></head>
+<body><main id="app"><p class="mut">Loading…</p></main>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ul=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+const sec=(t,b)=>'<section><h2>'+t+'</h2>'+b+'</section>';
+const row=(a,b)=>'<div class="row"><b>'+esc(a)+'</b><span class="mut">'+esc(b)+'</span></div>';
+fetch('profile.json').then(r=>r.json()).then(p=>{
+  document.title=p.name+' — AI & Data Engineer';
+  const exp=p.experience.map(c=>'<div class="item">'+row(c.company,c.period)+c.roles.map(r=>'<div style="margin-top:8px"><h3>'+esc(r.title)+(r.period?' <span class="mut">· '+esc(r.period)+'</span>':'')+'</h3>'+ul(r.bullets)+'</div>').join('')+'</div>').join('');
+  const edu=p.education.map(e=>'<div class="item">'+row(e.title,e.period)+'<p class="mut">'+esc(e.detail)+'</p></div>').join('');
+  document.getElementById('app').innerHTML=
+    '<header><h1>'+esc(p.name)+'</h1><div class="role">'+esc(p.role)+'</div><div class="mut">'+esc(p.location)+'</div><p class="links">'+p.links.map(l=>'<a href="'+esc(l[1])+'" rel="noopener">'+esc(l[0])+'</a>').join('')+'</p></header>'
+    +sec('Summary','<p>'+esc(p.summary)+'</p>')
+    +sec('Core competencies','<div class="chips">'+p.competencies.map(c=>'<span>'+esc(c)+'</span>').join('')+'</div>')
+    +sec('Technical skills',p.skills.map(s=>'<p><b>'+esc(s[0])+':</b> '+esc(s[1])+'</p>').join(''))
+    +sec('Experience',exp)+sec('Education',edu)
+    +sec('Certifications',ul(p.certifications))+sec('Publications & patents',ul(p.publications))
+    +sec('Honors & awards',ul(p.awards))+sec('Languages',ul(p.languages))
+    +'<footer>Served by nginx on Docker Swarm · deployed via Jenkins &amp; GHCR</footer>';
+}).catch(()=>{document.getElementById('app').innerHTML='<p>Could not load profile.json</p>'});
+</script></body></html>

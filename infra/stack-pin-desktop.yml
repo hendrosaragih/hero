@@ -1,0 +1,10 @@
+version: "3.8"
+services:
+  web:
+    deploy:
+      placement:
+        constraints: [node.hostname == docker-desktop]
+  gateway:
+    deploy:
+      placement:
+        constraints: [node.hostname == docker-desktop]

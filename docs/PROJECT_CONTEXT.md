@@ -1,0 +1,76 @@
+# Platform AI Microservices — Project Context & Roadmap 2026–2028
+Pemilik: Hendro Pratama Saragih | Versi: v0.5 | Update: 14 Des 2026
+> File ini = sumber konteks tunggal. Tempel/unggah ke LLM mana pun (Claude, Gemini, DeepSeek, dll). Setiap sesi brainstorming, tambahkan entri di **Changelog** di bawah.
+
+## 1. Visi
+Satu domain, banyak modul, dibangun bertahap dengan LLM coding tools (Claude Code, Antigravity, OpenCode). Tiap modul = microservice independen di belakang satu gateway.
+
+## 2. Modul
+| # | Modul | Isi | Status |
+|---|---|---|---|
+| 1 | Profil / Resume | CRUD pengalaman, pendidikan, skill, proyek, sertifikasi; halaman publik; export PDF & JSON Resume; ID/EN | Next |
+| 2 | Platform Core | Auth/SSO, API gateway, event bus, observability, UI kit | Planned |
+| 3 | AI Chatbot (n8n) | Chat service + workflow n8n; use case Financial Planner, Travel Planner, Tanya-Resume | Planned |
+| 4 | Titip Pesan | Pengunjung menitipkan pesan, moderasi, notifikasi (email/WA/Telegram), pesan terjadwal | Planned (asumsi: perlu dikonfirmasi) |
+| 5 | Finance & Saham | Integrasi jurnal saham IDX, dashboard, alert | Idea |
+| 6 | AI Eval & Governance | Uji prompt/model, guardrail, audit log | Idea |
+
+## 3. Arsitektur (target)
+- Satu domain: `app.domain` (shell), `api.domain` (gateway), `profile.domain`, `chat.domain`, `pesan.domain`; atau path-based `/profile`, `/chat`.
+- DNS + TLS + proteksi: Cloudflare (free). Akses publik tanpa buka port: Cloudflare Tunnel.
+- Runtime: Docker Swarm + Traefik (lanjutan dari cluster yang sudah ada); opsi evaluasi Kubernetes di 2028.
+- Data: PostgreSQL (satu DB per service), Redis, pgvector untuk RAG; event bus NATS/RabbitMQ.
+- Backend: pilih satu bahasa dulu (usulan: Python FastAPI atau TypeScript NestJS); frontend Next.js.
+- Monorepo: `/services/*`, `/apps/web`, `/infra`, `/docs`.
+
+## 3b. Infra aktual (v0.2)
+- Docker Swarm 2 node: `docker-desktop` (Windows, Leader, engine 29.6.1) + `worker-1` (engine 27.5.1).
+- Tooling: GitHub (kode) → Jenkins (CI/CD) → registry (**ghcr.io**, privat, token GitHub; Harbor opsional nanti setelah domain siap) → `docker stack deploy`; Nginx sebagai gateway (:8080).
+- Risiko: overlay Docker Desktop (WSL2) ↔ worker-1 perlu port 2377/7946/4789 terbuka; manager tunggal = tanpa HA; Harbor tanpa TLS butuh `insecure-registries` di semua node.
+- Repo: `apps/web` (nginx + statis, baca `profile.json`), `infra/` (stack + gateway), `Jenkinsfile`, `docs/`. Lihat `README.md` di repo.
+
+## 4. Roadmap
+| Fase | Waktu | Fokus | Hasil |
+|---|---|---|---|
+| 0 | Des 2026 | Fondasi | Repo monorepo, `/docs`, `AGENTS.md`/`CLAUDE.md`, domain + Cloudflare, CI dasar |
+| 1 | Jan–Mar 2027 | Modul Profil/Resume | MVP publik: CRUD, halaman profil, export PDF/JSON |
+| 2 | Apr–Jun 2027 | Platform Core | SSO, gateway, event bus, monitoring, UI kit |
+| 3 | Jul–Des 2027 | AI Chatbot n8n | Financial Planner, Travel Planner, Tanya-Resume (RAG) |
+| 4 | Jan–Jun 2028 | Titip Pesan + Finance | Pesan terjadwal, notifikasi, integrasi jurnal saham |
+| 5 | Jul–Des 2028 | Hardening & produk | AI Eval/Governance, multi-tenant, backup/DR, evaluasi K8s |
+
+## 5. Server gratis (cek Des 2026)
+- **Lokal/homelab (utama fase 0–2):** cluster Swarm yang sudah ada + Cloudflare Tunnel.
+- **Oracle Cloud Always Free:** s.d. 4 OCPU Arm / 24 GB RAM; perlu kartu, kapasitas sering penuh, instance idle bisa di-reclaim (CPU <20% selama 7 hari). Jangan simpan satu-satunya salinan data di sini.
+- **Cloudflare Pages/Workers:** frontend & edge function gratis.
+- **Google Cloud:** 1 VM e2-micro, region AS tertentu (kecil). AWS Free plan: habis 6 bulan. Azure: layanan always-free terbatas.
+- Backup: repo Git + dump DB terenkripsi ke storage terpisah.
+
+## 6. Aturan kerja dengan LLM
+1. Mulai chat baru dengan menempelkan file ini + `/docs/DECISIONS.md`.
+2. Satu sesi = satu tujuan; akhiri dengan ringkasan perubahan → masuk Changelog.
+3. Keputusan arsitektur dicatat sebagai ADR singkat (konteks, keputusan, alasan).
+4. Kode & dokumen di Git = sumber kebenaran; LLM hanya membantu menulis.
+
+## 7. Data Profil
+- Sumber: CV (PDF) terkonfirmasi pemilik, disimpan di `apps/web/public/profile.json`. Telepon sengaja tidak dipublikasikan.
+- Fase 1 mengganti `profile.json` dengan Profile API + DB.
+
+## 8. Pertanyaan terbuka
+- Nama domain? Bahasa backend utama? Arti pasti "titip pesan"? Jenkins sudah ada/di mana? Kapan (atau perlukah) pasang Harbor?
+
+## 9. Runbook deploy pertama (Docker Desktop)
+1. Pre-flight: `docker node ls`; buat token GitHub (classic, `write:packages`); `docker login ghcr.io -u <user>`.
+2. Smoke test manual: build image -> push ke `ghcr.io/<user>/platform-web` -> `docker stack deploy -c stack-web.yml -c stack-pin-desktop.yml --with-registry-auth platform` -> `curl.exe http://localhost:8080/healthz`.
+3. Jenkins: credential `ghcr-cred`, Pipeline from SCM, Build Now manual dulu, baru andalkan poll SCM.
+4. Ubah `profile.json`, push ke GitHub, pastikan rolling update jalan otomatis.
+5. Tes overlay (service di docker-desktop <-> worker-1). Lolos: kosongkan `EXTRA_COMPOSE` di Jenkinsfile. Gagal: tetap pin, atau pindahkan peran manager ke node Linux.
+6. Urutan stack berikutnya: Postgres -> Profile API -> auth admin -> n8n/Chatbot.
+
+## Changelog
+- 2026-12-14 v0.1: Draf awal roadmap, arsitektur, opsi server gratis.
+- 2026-12-14 v0.2: Infra aktual (Swarm 2 node, Jenkins, Harbor, GitHub, nginx); repo web Fase 0 dari CV; data Profil terkonfirmasi.
+- 2026-12-14 v0.3: Runbook deploy pertama di Docker Desktop; override pin node; Jenkinsfile: EXTRA_COMPOSE & versi config gateway otomatis.
+- 2026-12-14 v0.4: Harbor belum ada -> registry awal `registry:2` lokal; Jenkinsfile: `REGISTRY_AUTH` opsional; Harbor ditunda sampai domain siap.
+- 2026-12-14 v0.5: Registry diputuskan ghcr.io (akun GitHub ada); image `ghcr.io/<user>/platform-web`; credential Jenkins `ghcr-cred`; Harbor ditunda.
+- 2026-12-15 v0.6: Jenkins dipasang lokal di Docker Desktop (`infra/jenkins/`, compose terpisah dari stack Swarm, UI :8085, docker.sock + group 0, docker CLI 27 + buildx). Opsi GitHub Actions dipertimbangkan, dipilih Jenkins. Jenkinsfile diperbaiki: ghcr + `ghcr-cred`, nama image `platform-web` (sebelumnya tidak cocok dengan stack), `EXTRA_COMPOSE` pin desktop, `GATEWAY_CONF_VER` = hash `default.conf`. README & footer web: Harbor -> GHCR. Repo git diinisialisasi. Temuan: port Swarm (8080/8081) tidak bisa diakses dari Windows walau sehat di dalam VM -> restart Docker Desktop / `wsl --shutdown`. Rencana cloud: Oracle ARM perlu image multi-arch (buildx), Swarm lintas cloud via VPN, ingress via Cloudflare Tunnel, pin node pakai label bukan hostname.

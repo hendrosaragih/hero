@@ -1,0 +1,18 @@
+# Jenkins CI/CD lokal (Docker Desktop). Sengaja TIDAK di dalam stack Swarm "platform".
+# Jalankan: docker compose -f infra/jenkins/compose.jenkins.yml up -d --build
+# UI: http://localhost:8085  — jangan expose port ini ke publik (akses docker.sock = setara root).
+name: jenkins
+services:
+  jenkins:
+    build: .
+    image: platform-jenkins:local
+    ports: ["8085:8080"]
+    group_add: ["0"]              # docker.sock di Docker Desktop = root:root 660
+    environment:
+      JAVA_OPTS: "-Duser.timezone=Asia/Jakarta"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+volumes:
+  jenkins_home: {}
