@@ -167,7 +167,7 @@
       "id": "chatbot",
       "icon": "bot",
       "preview": "chat",
-      "status": "planned",
+      "status": "soon",
       "name": {
         "en": "AI Chatbot: Ask My Resume",
         "id": "AI Chatbot: Tanya-Resume",
@@ -223,7 +223,10 @@
           "ユースケース：資産・旅行プランナー"
         ]
       },
-      "release": "2027-01"
+      "release": "2027-01",
+      "api": {
+        "endpoint": ""
+      }
     },
     {
       "id": "saham",
@@ -365,6 +368,35 @@
           "Evaluasi model & prompt berdampingan",
           "Uji guardrail: PII, jailbreak, halusinasi",
           "Audit log & scorecard per rilis"
+        ]
+      }
+    },
+    {
+      "id": "journal",
+      "icon": "notebook-pen",
+      "preview": "features",
+      "status": "idea",
+      "release": "2027-06",
+      "name": {
+        "en": "AI Daily Journal",
+        "id": "Jurnal Harian AI"
+      },
+      "tagline": {
+        "en": "A private daily journal with an AI companion — reflections, mood trends and weekly insights.",
+        "id": "Jurnal harian pribadi dengan pendamping AI — refleksi, tren suasana hati, dan insight mingguan."
+      },
+      "features": {
+        "en": [
+          "Quick daily entries (text or voice-to-text) with gentle AI prompts",
+          "Mood & energy tracking with weekly trend charts",
+          "Weekly AI summary: highlights, patterns and suggested focus",
+          "Private by default: entries encrypted, never used for public answers"
+        ],
+        "id": [
+          "Catatan harian cepat (teks atau suara-ke-teks) dengan prompt AI yang ringan",
+          "Pelacakan mood & energi dengan grafik tren mingguan",
+          "Ringkasan AI mingguan: highlight, pola, dan fokus yang disarankan",
+          "Privat secara default: catatan terenkripsi, tidak dipakai untuk jawaban publik"
         ]
       }
     }

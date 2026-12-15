@@ -11,11 +11,11 @@ window.I18N = {
     error_title: 'Profile failed to load', error_body: 'The profile.json file could not be fetched. Check your connection or try again shortly.', retry: 'Try again',
     stat_companies: 'Companies', stat_roles: 'Roles', stat_publications: 'Publications & Projects', stat_awards: 'Awards & Certifications',
     competencies: 'Core competencies', connect: 'Connect',
-    exp_kicker: '// Experience & Education', exp_title: 'Career journey',
+    exp_kicker: '# Experience & Education', exp_title: 'Career journey',
     card_experience: 'Work experience', card_education: 'Education', card_certifications: 'Certifications', card_languages: 'Languages', card_publications: 'Publications & patents', card_awards: 'Honors & awards',
     current: 'current',
-    stack_kicker: '// Tech Stack', stack_title: 'Technical skills',
-    mod_kicker: '// Module Ecosystem', mod_title: 'The platform in progress',
+    stack_kicker: '# Tech Stack', stack_title: 'Technical skills',
+    mod_kicker: '# Module Ecosystem', mod_title: 'The platform in progress',
     mod_desc: 'One domain, many modules — each module is an independent microservice behind a single gateway. Click a card to preview it.',
     mod_empty: 'The module list is not available yet.', preview: 'Preview',
     status_live: 'Live', status_soon: 'Coming Soon', status_planned: 'Planned', status_idea: 'Idea', phase: 'Phase {n}',
@@ -33,11 +33,11 @@ window.I18N = {
     error_title: 'Profil gagal dimuat', error_body: 'File profile.json tidak bisa diambil. Periksa koneksi atau coba beberapa saat lagi.', retry: 'Coba lagi',
     stat_companies: 'Perusahaan', stat_roles: 'Peran', stat_publications: 'Publikasi & Proyek', stat_awards: 'Penghargaan & Sertifikasi',
     competencies: 'Kompetensi inti', connect: 'Terhubung',
-    exp_kicker: '// Pengalaman & Pendidikan', exp_title: 'Perjalanan karier',
+    exp_kicker: '# Pengalaman & Pendidikan', exp_title: 'Perjalanan karier',
     card_experience: 'Pengalaman kerja', card_education: 'Pendidikan', card_certifications: 'Sertifikasi', card_languages: 'Bahasa', card_publications: 'Publikasi & paten', card_awards: 'Penghargaan',
     current: 'saat ini',
-    stack_kicker: '// Tech Stack', stack_title: 'Keahlian teknis',
-    mod_kicker: '// Ekosistem Modul', mod_title: 'Platform yang sedang dibangun',
+    stack_kicker: '# Tech Stack', stack_title: 'Keahlian teknis',
+    mod_kicker: '# Ekosistem Modul', mod_title: 'Platform yang sedang dibangun',
     mod_desc: 'Satu domain, banyak modul — tiap modul adalah microservice independen di belakang satu gateway. Klik kartu untuk melihat preview.',
     mod_empty: 'Daftar modul belum tersedia.', preview: 'Preview',
     status_live: 'Live', status_soon: 'Segera Hadir', status_planned: 'Direncanakan', status_idea: 'Ide', phase: 'Fase {n}',
@@ -55,11 +55,11 @@ window.I18N = {
     error_title: '个人资料加载失败', error_body: '无法获取 profile.json 文件。请检查网络连接或稍后重试。', retry: '重试',
     stat_companies: '公司', stat_roles: '职位', stat_publications: '论文与项目', stat_awards: '奖项与认证',
     competencies: '核心能力', connect: '联系方式',
-    exp_kicker: '// 经历与教育', exp_title: '职业历程',
+    exp_kicker: '# 经历与教育', exp_title: '职业历程',
     card_experience: '工作经历', card_education: '教育背景', card_certifications: '认证', card_languages: '语言', card_publications: '论文与专利', card_awards: '荣誉与奖项',
     current: '在职',
-    stack_kicker: '// 技术栈', stack_title: '技术能力',
-    mod_kicker: '// 模块生态', mod_title: '正在构建的平台',
+    stack_kicker: '# 技术栈', stack_title: '技术能力',
+    mod_kicker: '# 模块生态', mod_title: '正在构建的平台',
     mod_desc: '一个域名，多个模块——每个模块都是位于统一网关之后的独立微服务。点击卡片查看预览。',
     mod_empty: '模块列表暂不可用。', preview: '预览',
     status_live: '已上线', status_soon: '即将推出', status_planned: '规划中', status_idea: '构想', phase: '第 {n} 阶段',
@@ -77,11 +77,11 @@ window.I18N = {
     error_title: 'No se pudo cargar el perfil', error_body: 'No se pudo obtener el archivo profile.json. Revisa tu conexión o inténtalo de nuevo en unos momentos.', retry: 'Reintentar',
     stat_companies: 'Empresas', stat_roles: 'Puestos', stat_publications: 'Publicaciones y proyectos', stat_awards: 'Premios y certificaciones',
     competencies: 'Competencias clave', connect: 'Contacto',
-    exp_kicker: '// Experiencia y formación', exp_title: 'Trayectoria profesional',
+    exp_kicker: '# Experiencia y formación', exp_title: 'Trayectoria profesional',
     card_experience: 'Experiencia laboral', card_education: 'Formación', card_certifications: 'Certificaciones', card_languages: 'Idiomas', card_publications: 'Publicaciones y patentes', card_awards: 'Reconocimientos',
     current: 'actual',
-    stack_kicker: '// Tecnologías', stack_title: 'Habilidades técnicas',
-    mod_kicker: '// Ecosistema de módulos', mod_title: 'La plataforma en construcción',
+    stack_kicker: '# Tecnologías', stack_title: 'Habilidades técnicas',
+    mod_kicker: '# Ecosistema de módulos', mod_title: 'La plataforma en construcción',
     mod_desc: 'Un dominio, muchos módulos: cada módulo es un microservicio independiente detrás de un único gateway. Haz clic en una tarjeta para ver la vista previa.',
     mod_empty: 'La lista de módulos aún no está disponible.', preview: 'Vista previa',
     status_live: 'Activo', status_soon: 'Próximamente', status_planned: 'Planificado', status_idea: 'Idea', phase: 'Fase {n}',
@@ -99,11 +99,11 @@ window.I18N = {
     error_title: 'Profil konnte nicht geladen werden', error_body: 'Die Datei profile.json konnte nicht abgerufen werden. Prüfen Sie Ihre Verbindung oder versuchen Sie es gleich erneut.', retry: 'Erneut versuchen',
     stat_companies: 'Unternehmen', stat_roles: 'Positionen', stat_publications: 'Publikationen & Projekte', stat_awards: 'Auszeichnungen & Zertifikate',
     competencies: 'Kernkompetenzen', connect: 'Kontakt',
-    exp_kicker: '// Erfahrung & Ausbildung', exp_title: 'Beruflicher Werdegang',
+    exp_kicker: '# Erfahrung & Ausbildung', exp_title: 'Beruflicher Werdegang',
     card_experience: 'Berufserfahrung', card_education: 'Ausbildung', card_certifications: 'Zertifizierungen', card_languages: 'Sprachen', card_publications: 'Publikationen & Patente', card_awards: 'Auszeichnungen',
     current: 'aktuell',
-    stack_kicker: '// Tech-Stack', stack_title: 'Technische Fähigkeiten',
-    mod_kicker: '// Modul-Ökosystem', mod_title: 'Die Plattform im Aufbau',
+    stack_kicker: '# Tech-Stack', stack_title: 'Technische Fähigkeiten',
+    mod_kicker: '# Modul-Ökosystem', mod_title: 'Die Plattform im Aufbau',
     mod_desc: 'Eine Domain, viele Module – jedes Modul ist ein unabhängiger Microservice hinter einem gemeinsamen Gateway. Klicken Sie auf eine Karte für die Vorschau.',
     mod_empty: 'Die Modulliste ist noch nicht verfügbar.', preview: 'Vorschau',
     status_live: 'Live', status_soon: 'Demnächst', status_planned: 'Geplant', status_idea: 'Idee', phase: 'Phase {n}',
@@ -121,11 +121,11 @@ window.I18N = {
     error_title: 'Échec du chargement du profil', error_body: 'Impossible de récupérer le fichier profile.json. Vérifiez votre connexion ou réessayez dans un instant.', retry: 'Réessayer',
     stat_companies: 'Entreprises', stat_roles: 'Postes', stat_publications: 'Publications et projets', stat_awards: 'Distinctions & certifications',
     competencies: 'Compétences clés', connect: 'Me contacter',
-    exp_kicker: '// Expérience et formation', exp_title: 'Parcours professionnel',
+    exp_kicker: '# Expérience et formation', exp_title: 'Parcours professionnel',
     card_experience: 'Expérience professionnelle', card_education: 'Formation', card_certifications: 'Certifications', card_languages: 'Langues', card_publications: 'Publications et brevets', card_awards: 'Distinctions',
     current: 'actuel',
-    stack_kicker: '// Stack technique', stack_title: 'Compétences techniques',
-    mod_kicker: '// Écosystème de modules', mod_title: 'La plateforme en construction',
+    stack_kicker: '# Stack technique', stack_title: 'Compétences techniques',
+    mod_kicker: '# Écosystème de modules', mod_title: 'La plateforme en construction',
     mod_desc: 'Un domaine, plusieurs modules — chaque module est un microservice indépendant derrière une passerelle unique. Cliquez sur une carte pour l’aperçu.',
     mod_empty: 'La liste des modules n’est pas encore disponible.', preview: 'Aperçu',
     status_live: 'En ligne', status_soon: 'Bientôt', status_planned: 'Prévu', status_idea: 'Idée', phase: 'Phase {n}',
@@ -143,11 +143,11 @@ window.I18N = {
     error_title: 'プロフィールを読み込めませんでした', error_body: 'profile.json を取得できませんでした。接続を確認するか、しばらくしてから再試行してください。', retry: '再試行',
     stat_companies: '企業', stat_roles: '役職', stat_publications: '論文・プロジェクト', stat_awards: '受賞・資格',
     competencies: 'コアコンピテンシー', connect: 'リンク',
-    exp_kicker: '// 経歴・学歴', exp_title: 'キャリアの歩み',
+    exp_kicker: '# 経歴・学歴', exp_title: 'キャリアの歩み',
     card_experience: '職歴', card_education: '学歴', card_certifications: '資格・認定', card_languages: '言語', card_publications: '論文・特許', card_awards: '受賞歴',
     current: '現職',
-    stack_kicker: '// 技術スタック', stack_title: '技術スキル',
-    mod_kicker: '// モジュール構成', mod_title: '構築中のプラットフォーム',
+    stack_kicker: '# 技術スタック', stack_title: '技術スキル',
+    mod_kicker: '# モジュール構成', mod_title: '構築中のプラットフォーム',
     mod_desc: 'ひとつのドメインに複数のモジュール。各モジュールは単一ゲートウェイの背後にある独立したマイクロサービスです。カードをクリックしてプレビューを表示します。',
     mod_empty: 'モジュール一覧はまだ利用できません。', preview: 'プレビュー',
     status_live: '公開中', status_soon: '近日公開', status_planned: '計画中', status_idea: 'アイデア', phase: 'フェーズ {n}',
@@ -254,4 +254,20 @@ window.I18N = {
 (function () {
   var X = { en: 'CV / PDF', id: 'CV / PDF', zh: '简历 / PDF', es: 'CV / PDF', de: 'Lebenslauf / PDF', fr: 'CV / PDF', ja: '履歴書 / PDF' };
   for (var l in X) { window.I18N[l] = window.I18N[l] || {}; window.I18N[l].print_pdf = X[l]; }
+})();
+
+/* v1.8: live chatbot */
+(function () {
+  var X = {
+    en: { chat_hello: "Hi! I'm Ask My Resume. Ask me anything about {name}'s experience, skills or projects.", chat_thinking: 'Thinking…', chat_offline: 'The chatbot is offline right now (the AI server is not running). Please try again later or leave a message.', chat_slow: 'Too many questions in a short time — please wait a minute.', chat_empty: 'Sorry, I could not find an answer.', chat_note: 'Answers are generated by a free open-source LLM from the profile data and may contain mistakes.' },
+    id: { chat_hello: 'Halo! Saya Ask My Resume. Tanyakan apa saja tentang pengalaman, keahlian, atau proyek {name}.', chat_thinking: 'Sedang berpikir…', chat_offline: 'Chatbot sedang offline (server AI tidak berjalan). Coba lagi nanti atau tinggalkan pesan.', chat_slow: 'Terlalu banyak pertanyaan dalam waktu singkat — tunggu sebentar ya.', chat_empty: 'Maaf, jawabannya tidak ditemukan.', chat_note: 'Jawaban dibuat oleh LLM open-source gratis dari data profil dan bisa saja keliru.' }
+  };
+  ['zh', 'es', 'de', 'fr', 'ja'].forEach(function (l) { X[l] = X.en; });
+  for (var l in X) { window.I18N[l] = window.I18N[l] || {}; for (var k in X[l]) if (!window.I18N[l][k] || l === 'en' || l === 'id') window.I18N[l][k] = X[l][k]; }
+})();
+
+/* v1.9: Ask AI Hero */
+(function () {
+  var X = { en: 'Ask AI Hero', id: 'Tanya AI Hero', zh: '问 AI Hero', es: 'Pregunta a AI Hero', de: 'AI Hero fragen', fr: 'Demander à AI Hero', ja: 'AI Hero に質問' };
+  for (var l in X) { window.I18N[l] = window.I18N[l] || {}; window.I18N[l].ask_ai = X[l]; }
 })();

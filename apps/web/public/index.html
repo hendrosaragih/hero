@@ -189,6 +189,9 @@
             <button type="button" data-module="pesan" class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:opacity-90">
               <i data-lucide="send" class="h-4 w-4"></i><span data-i18n="cta_message">Leave a message</span>
             </button>
+            <button type="button" data-module="chatbot" class="inline-flex items-center gap-2 rounded-lg border border-cyan-500/40 bg-white px-4 py-2 text-sm font-semibold text-cyan-700 shadow-sm transition hover:border-cyan-500 hover:bg-cyan-50 dark:bg-card dark:text-cyan-300 dark:hover:bg-cyan-500/10">
+              <i data-lucide="sparkles" class="h-4 w-4"></i><span data-i18n="ask_ai">Ask AI Hero</span>
+            </button>
             <div id="hero-links" class="contents"></div>
           </div>
         </div>
@@ -203,7 +206,7 @@
     <!-- EXPERIENCE -->
     <section id="pengalaman" class="pt-20 sm:pt-24">
       <header class="reveal mb-6 sm:mb-8">
-        <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400" data-i18n="exp_kicker">// Experience & Education</p>
+        <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400" data-i18n="exp_kicker"># Experience & Education</p>
         <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" data-i18n="exp_title">Career journey</h2>
       </header>
       <div id="exp-card"></div>
@@ -213,7 +216,7 @@
     <!-- TECH STACK + PROJECTS -->
     <section id="stack" class="pt-20 sm:pt-24">
       <header class="reveal mb-6 sm:mb-8">
-        <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400" data-i18n="stack_kicker">// Tech Stack</p>
+        <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400" data-i18n="stack_kicker"># Tech Stack</p>
         <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" data-i18n="stack_title">Technical skills</h2>
       </header>
       <div id="stack-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
@@ -224,7 +227,7 @@
     <!-- MODULES HUB -->
     <section id="modul" class="pt-20 sm:pt-24">
       <header class="reveal mb-6 sm:mb-8">
-        <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400" data-i18n="mod_kicker">// Module Ecosystem</p>
+        <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400" data-i18n="mod_kicker"># Module Ecosystem</p>
         <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" data-i18n="mod_title">The platform in progress</h2>
         <p class="justify mt-2 max-w-2xl text-sm text-zinc-500 dark:text-zinc-400" data-i18n="mod_desc"></p>
       </header>
@@ -233,6 +236,11 @@
   </div>
 </main>
 
+<button type="button" data-module="chatbot" id="ai-fab" aria-label="Ask AI Hero" title="Ask AI Hero" class="no-print fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-cyan-500 to-indigo-500 text-white shadow-xl shadow-indigo-500/30 transition hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-400/50">
+  <span class="absolute inset-0 animate-ping rounded-full bg-cyan-400/30 motion-reduce:hidden" style="animation-duration:2.6s"></span>
+  <i data-lucide="bot" class="relative h-6 w-6"></i>
+  <span class="absolute -top-1 -right-1 rounded-full bg-white px-1.5 py-px font-mono text-[9px] font-bold text-indigo-600 shadow">AI</span>
+</button>
 <footer class="border-t border-zinc-200 px-4 py-10 text-center dark:border-zinc-800">
   <p class="mb-4 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500" data-i18n="follow">Follow</p>
   <div id="footer-social" class="mx-auto mb-6 flex max-w-xl flex-wrap justify-center gap-2.5"></div>
@@ -502,17 +510,23 @@
     }).join('') + '</ul>';
   }
 
+  // Journey list: dots joined by a dashed line (cards: certifications, publications, awards, languages, Medium)
+  var JDOT = '<span aria-hidden="true" class="absolute -left-[21px] top-[7px] h-2 w-2 rounded-full bg-cyan-500 ring-[3px] ring-white shadow-[0_0_6px_rgba(34,211,238,.6)] dark:bg-cyan-400 dark:ring-card"></span>';
+  function journey(itemsHTML, cls) {
+    return '<ul class="relative ml-[5px] space-y-2.5 border-l-2 border-dashed border-cyan-500/30 pl-4 ' + (cls || '') + '">' + itemsHTML.map(function (x) { return '<li class="relative">' + JDOT + x + '</li>'; }).join('') + '</ul>';
+  }
   function list(items) {
     if (!items.length) return '<p class="text-sm text-zinc-500">—</p>';
-    return bullets(items);
+    return journey(items.map(function (x) { return '<span class="block text-sm leading-6 text-zinc-600 dark:text-zinc-400">' + esc(L(x)) + '</span>'; }));
   }
 
+  // Medium: compact — small title + year only
   function articles(items) {
-    return '<ul class="space-y-1.5 text-sm leading-6">' + items.map(function (a) {
-      return '<li><a href="' + esc(safeUrl(a.url)) + '" target="_blank" rel="noopener noreferrer" class="group flex gap-3">' + DOT
-        + '<span class="min-w-0 flex-1 text-zinc-700 transition group-hover:text-cyan-700 dark:text-zinc-300 dark:group-hover:text-cyan-300">' + esc(L(a.title)) + '</span>'
-        + '<span class="shrink-0 pt-[3px] font-mono text-[11px] leading-5 text-zinc-500">' + esc(fmtDate(a.date)) + '</span></a></li>';
-    }).join('') + '</ul>';
+    return journey(items.map(function (a) {
+      return '<a href="' + esc(safeUrl(a.url)) + '" target="_blank" rel="noopener noreferrer" class="group flex items-baseline gap-2">'
+        + '<span class="min-w-0 flex-1 truncate text-[13px] leading-5 text-zinc-700 transition group-hover:text-cyan-700 dark:text-zinc-300 dark:group-hover:text-cyan-300" title="' + esc(L(a.title)) + '">' + esc(L(a.title)) + '</span>'
+        + '<span class="shrink-0 font-mono text-[10px] text-zinc-400">' + esc(String(a.date || '').slice(0, 4)) + '</span></a>';
+    }), 'space-y-1.5');
   }
 
   function timelineExperience(exp) {
@@ -706,11 +720,46 @@
     }).join('') + '</div>';
   }
 
+  /* ---------- Ask My Resume: live chat against the n8n webhook API ---------- */
+  function chatLive(m) {
+    return '<div class="flex h-[26rem] flex-col rounded-xl border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/60">'
+      + '<div id="chat-log" class="flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">' + chatBubble('bot', t('chat_hello', { name: firstName() })) + '</div>'
+      + '<form id="chat-form" class="flex items-center gap-2 border-t border-zinc-200 p-3 dark:border-zinc-800">'
+      + '<input id="chat-in" maxlength="500" autocomplete="off" class="' + INPUT + '" placeholder="' + esc(t('chat_ph')) + '">'
+      + '<button id="chat-send" class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 text-white disabled:opacity-50" aria-label="Send">' + icon('send', 'h-4 w-4') + '</button></form></div>'
+      + '<p class="mt-2 font-mono text-[10px] text-zinc-500">' + esc(t('chat_note')) + '</p>';
+  }
+  function chatBubble(who, text) {
+    return who === 'me'
+      ? '<div class="ml-auto max-w-[85%] whitespace-pre-line rounded-2xl rounded-br-sm bg-gradient-to-r from-cyan-500 to-indigo-500 px-3.5 py-2 text-sm text-white">' + esc(text) + '</div>'
+      : '<div class="flex gap-2"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">' + icon('bot', 'h-4 w-4') + '</span>'
+        + '<div class="max-w-[85%] whitespace-pre-line rounded-2xl rounded-tl-sm border border-zinc-200 bg-white px-3.5 py-2 text-sm dark:border-zinc-700 dark:bg-card' + (who === 'err' ? ' text-rose-600 dark:text-rose-400' : '') + '">' + esc(text) + '</div></div>';
+  }
+  function bindChat(m) {
+    var f = $('#chat-form'); if (!f) return;
+    var log = $('#chat-log'), input = $('#chat-in'), btn = $('#chat-send');
+    var add = function (who, text) { log.insertAdjacentHTML('beforeend', chatBubble(who, text)); drawIcons(); log.scrollTop = log.scrollHeight; };
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = input.value.trim(); if (q.length < 2) return;
+      add('me', q); input.value = ''; btn.disabled = true; input.disabled = true;
+      log.insertAdjacentHTML('beforeend', '<div id="chat-typing" class="flex items-center gap-2 font-mono text-[11px] text-zinc-500">' + icon('loader-circle', 'h-3.5 w-3.5 animate-spin') + esc(t('chat_thinking')) + '</div>'); drawIcons(); log.scrollTop = log.scrollHeight;
+      var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 100000);
+      fetch(m.api.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, lang: LANG }), signal: ctrl.signal })
+        .then(function (r) { if (r.status === 429) throw new Error('429'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (j) { add('bot', String(j.answer || '').trim() || t('chat_empty')); })
+        .catch(function (err) { add('err', err.message === '429' ? t('chat_slow') : t('chat_offline')); })
+        .then(function () { clearTimeout(timer); var ty = $('#chat-typing'); if (ty) ty.remove(); btn.disabled = false; input.disabled = false; input.focus(); });
+    });
+    input.focus();
+  }
+
   var PREVIEW = {
     profile: function (m) {
       return '<div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 text-sm text-emerald-700 dark:text-emerald-300"><span class="inline-flex items-center gap-2 font-medium">' + icon('circle-check', 'h-4 w-4') + esc(t('viewing')) + '</span></div>' + features(m);
     },
     chat: function (m) {
+      if (m.api && /^https?:\/\//.test(m.api.endpoint || '')) return chatLive(m);
       var c = (arr(PROFILE.experience)[0] || {}), r = (arr(c.roles)[0] || {});
       var answer = t('chat_a', { role: L(r.title) || '—', company: String(L(c.company) || '—').split('—')[0].trim() });
       return '<div class="space-y-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">'
@@ -745,6 +794,7 @@
     $('#modal-meta').textContent = t('status_' + statusKey(m)) + (modMeta(m) ? ' · ' + modMeta(m) : '');
     $('#modal-body').innerHTML = (PREVIEW[m.preview] || features)(m);
     if (m.preview === 'message') bindMessageForm(m);
+    if (m.preview === 'chat') bindChat(m);
     drawIcons();
   }
   function openModal(id) {

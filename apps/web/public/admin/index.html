@@ -500,6 +500,7 @@
         + '<label class="block"><span class="mb-1 block text-[11px] text-zinc-500">Release month</span><input data-f="release" type="month" class="inp" value="' + esc(m.release) + '"></label>'
         + '</div>'
         + (m.preview === 'message' ? formSettings(m) : '')
+        + (m.preview === 'chat' ? '<div class="mt-3 rounded-lg border border-zinc-800 bg-ink p-3"><p class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Chatbot API (n8n)</p><label class="block"><span class="mb-1 block text-[11px] text-zinc-500">Endpoint — empty = demo mockup</span><input data-f="api.endpoint" class="inp font-mono text-xs" placeholder="https://…/api/chat" value="' + esc((m.api || {}).endpoint || '') + '"></label><p class="mt-2 text-[11px] leading-relaxed text-zinc-500">Desktop phase: the Cloudflare quick-tunnel URL + <code>/api/chat</code> (changes when the tunnel restarts). Later: your domain.</p></div>' : '')
         + '</div>';
     }).join('') || '<p class="text-sm text-zinc-500">No modules.</p>';
   }
@@ -516,7 +517,10 @@
     var card = e.target.closest('[data-m]'); if (!card) return;
     var m = S.files.modules.data.modules[+card.getAttribute('data-m')], f = e.target.getAttribute('data-f');
     if (!f) return;
-    if (f.indexOf('form.') === 0) {
+    if (f === 'api.endpoint') {
+      m.api = m.api || {}; m.api.endpoint = e.target.value.trim();
+      e.target.classList.toggle('bad', !!m.api.endpoint && !/^https:\/\/\S+$/i.test(m.api.endpoint));
+    } else if (f.indexOf('form.') === 0) {
       m.form = m.form || {}; m.form[f.slice(5)] = e.target.value.trim();
       if (f === 'form.endpoint') e.target.classList.toggle('bad', !!m.form.endpoint && !/^https:\/\/\S+$/i.test(m.form.endpoint));
     } else m[f] = f === 'phase' ? (e.target.value === '' ? null : +e.target.value) : e.target.value;
