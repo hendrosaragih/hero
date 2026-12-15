@@ -40,7 +40,7 @@
       <input id="in-token" type="password" autocomplete="off" required class="inp font-mono" placeholder="github_pat_…"></label>
     <div class="mt-3 grid grid-cols-3 gap-3">
       <label class="col-span-2 block"><span class="mb-1 block text-xs text-zinc-400">Repository</span>
-        <input id="in-repo" class="inp font-mono" value="hendrosaragih/HERO" required></label>
+        <input id="in-repo" class="inp font-mono" value="hendrosaragih/hero" required></label>
       <label class="block"><span class="mb-1 block text-xs text-zinc-400">Branch</span>
         <input id="in-branch" class="inp font-mono" value="main" required></label>
     </div>
@@ -234,7 +234,7 @@
   function readSession() {
     try {
       var v = JSON.parse(sessionStorage.getItem(STORE) || localStorage.getItem(STORE) || 'null');
-      if (v && /^hendrosaragih\/HERO-Platform$/i.test(v.repo || '')) v.repo = 'hendrosaragih/HERO'; // repo renamed
+      if (v && /^hendrosaragih\/HERO-Platform$/i.test(v.repo || '')) v.repo = 'hendrosaragih/hero'; // repo renamed
       return v;
     } catch (e) { return null; }
   }

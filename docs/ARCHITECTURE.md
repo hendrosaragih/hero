@@ -1,7 +1,7 @@
 # HERO — Arsitektur, Stack, Akses & Roadmap Modul
 
 > **HERO** adalah platform personal milik Hendro Pratama Saragih. Isinya satu domain dengan banyak modul, dibangun bertahap, dan setiap modul berupa microservice di belakang satu gateway.
-> Versi dokumen: v1.1 · 15 Des 2026 · Sumber kebenaran: repo `hendrosaragih/HERO` (branch `main`).
+> Versi dokumen: v1.1 · 15 Des 2026 · Sumber kebenaran: repo `hendrosaragih/hero` (branch `main`).
 
 ---
 
@@ -9,8 +9,8 @@
 
 | Aspek | Saat ini |
 |---|---|
-| Situs publik | GitHub Pages — `https://hendrosaragih.github.io/HERO/` (statis, 7 bahasa, tema terang) |
-| Back office | `https://hendrosaragih.github.io/HERO/admin/` (login pakai GitHub token, simpan = 1 commit) |
+| Situs publik | GitHub Pages — `https://hendrosaragih.github.io/hero/` (statis, 7 bahasa, tema terang) |
+| Back office | `https://hendrosaragih.github.io/hero/admin/` (login pakai GitHub token, simpan = 1 commit) |
 | Runtime backend | Docker Swarm (Docker Desktop, node `docker-desktop` + `worker-1`) |
 | CI/CD | GitHub → Jenkins (pollSCM) → GHCR → `docker stack deploy`; GitHub Actions → Pages |
 | Data | PostgreSQL 17 (schema `hero`) |
@@ -26,7 +26,7 @@ flowchart LR
   subgraph Internet
     V[Pengunjung] -->|HTTPS| GP[GitHub Pages<br/>/HERO/]
     O[Owner] -->|token| ADM[/admin back office/]
-    ADM -->|Git Data API<br/>1 commit| GH[(GitHub repo<br/>hendrosaragih/HERO)]
+    ADM -->|Git Data API<br/>1 commit| GH[(GitHub repo<br/>hendrosaragih/hero)]
     GP -->|form Titip Pesan| FS[FormSubmit.co<br/>sementara]
     GP -.->|nanti: api.domain| CF[Cloudflare Edge]
   end

@@ -248,7 +248,7 @@
     {
       "name": "HERO Platform",
       "desc": "This site: modular AI platform — static profile on GitHub Pages, Docker Swarm + Jenkins CI/CD, back office.",
-      "url": "https://github.com/hendrosaragih/HERO",
+      "url": "https://github.com/hendrosaragih/hero",
       "tags": [
         "Docker Swarm",
         "Jenkins",
