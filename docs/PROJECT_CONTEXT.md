@@ -27,6 +27,7 @@ Satu domain, banyak modul, dibangun bertahap dengan LLM coding tools (Claude Cod
 - Docker Swarm 2 node: `docker-desktop` (Windows, Leader, engine 29.6.1) + `worker-1` (engine 27.5.1).
 - Tooling: GitHub (kode) → Jenkins (CI/CD) → registry (**ghcr.io**, privat, token GitHub; Harbor opsional nanti setelah domain siap) → `docker stack deploy`; Nginx sebagai gateway (:8080).
 - Risiko: overlay Docker Desktop (WSL2) ↔ worker-1 perlu port 2377/7946/4789 terbuka; manager tunggal = tanpa HA; Harbor tanpa TLS butuh `insecure-registries` di semua node.
+- Repo GitHub: `hendrosaragih/HERO-Platform` (publik, branch `main`). Jenkins lokal: `http://localhost:8085`, job `platform-web`.
 - Repo: `apps/web` (nginx + statis, baca `profile.json`), `infra/` (stack + gateway), `Jenkinsfile`, `docs/`. Lihat `README.md` di repo.
 
 ## 4. Roadmap
