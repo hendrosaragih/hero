@@ -101,7 +101,7 @@
       "id": "pesan",
       "icon": "mail",
       "preview": "message",
-      "status": "soon",
+      "status": "live",
       "name": {
         "en": "Leave a Message",
         "id": "Titip Pesan",
@@ -161,7 +161,7 @@
         "provider": "formsubmit",
         "endpoint": "https://formsubmit.co/ajax/hendrosaragih17@gmail.com"
       },
-      "release": "2027-01"
+      "release": "2026-12"
     },
     {
       "id": "chatbot",
@@ -223,7 +223,7 @@
           "ユースケース：資産・旅行プランナー"
         ]
       },
-      "release": "2027-02"
+      "release": "2027-01"
     },
     {
       "id": "saham",
@@ -285,14 +285,14 @@
           "価格・出来高アラート"
         ]
       },
-      "release": "2027-03"
+      "release": "2027-02"
     },
     {
       "id": "finplan",
       "icon": "piggy-bank",
       "preview": null,
       "status": "planned",
-      "release": "2027-04",
+      "release": "2027-03",
       "name": {
         "en": "AI Financial Planner",
         "id": "AI Financial Planner"
@@ -319,7 +319,7 @@
       "icon": "plane",
       "preview": null,
       "status": "planned",
-      "release": "2027-05",
+      "release": "2027-04",
       "name": {
         "en": "AI Travel Planner",
         "id": "AI Travel Planner"
@@ -346,7 +346,7 @@
       "icon": "shield-check",
       "preview": null,
       "status": "idea",
-      "release": "2027-06",
+      "release": "2027-05",
       "name": {
         "en": "AI Eval & Guardrails Lab",
         "id": "AI Eval & Guardrails Lab"

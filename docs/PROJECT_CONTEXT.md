@@ -10,12 +10,12 @@ Satu domain, banyak modul, dibangun bertahap dengan LLM coding tools (Claude Cod
 |---|---|---|
 | Des 2026 | Kaleidoscope (galeri) | Live — rilis pertama |
 | Des 2026 | Profile / Resume | Live |
-| Jan 2027 | Leave a Message (Titip Pesan) | Beta via FormSubmit; full (Postgres + Tunnel) Jan |
-| Feb 2027 | Ask My Resume (AI Chatbot RAG) | Planned |
-| Mar 2027 | IDX Stock Journal | Planned |
-| Apr 2027 | AI Financial Planner | Planned |
-| Mei 2027 | AI Travel Planner | Planned |
-| Jun 2027 | AI Eval & Guardrails Lab | Idea |
+| Des 2026 | Leave a Message (Titip Pesan) | Live — email ke inbox owner via FormSubmit |
+| Jan 2027 | Ask My Resume (AI Chatbot RAG) | Planned |
+| Feb 2027 | IDX Stock Journal | Planned |
+| Mar 2027 | AI Financial Planner | Planned |
+| Apr 2027 | AI Travel Planner | Planned |
+| Mei 2027 | AI Eval & Guardrails Lab | Idea |
 Fondasi (Platform Core: SSO, gateway, observability, event bus) berjalan paralel per kuartal.
 
 ## 3. Arsitektur (target)
@@ -85,3 +85,4 @@ Fondasi (Platform Core: SSO, gateway, observability, event bus) berjalan paralel
 - 2026-12-15 v1.1: Repo diganti nama **HERO-Platform → HERO** (situs `https://hendrosaragih.github.io/hero/`; rename dilakukan owner di GitHub Settings; admin memigrasi sesi lama otomatis). **Dokumentasi lengkap** `docs/ARCHITECTURE.md`: diagram, inventaris stack/service/port, alur CI/CD & pesan, skema DB, tabel akses & kredensial (tanpa password; lokasi secret saja), roadmap modul + nilai + ukuran sukses, roadmap fondasi, risiko. **Rilis modul tiap bulan** (`modules.json` field `release`, menggantikan phase/start/end; admin: input "Release month"): Kaleidoscope & Profile Des 2026 (live), Leave a Message Jan 2027, Ask My Resume Feb, IDX Stock Journal Mar, + modul baru AI Financial Planner Apr, AI Travel Planner Mei, AI Eval & Guardrails Lab Jun 2027 (teks en/id; bahasa lain fallback en). **Profil:** Astra Graphia + Shopee + KoinWorks digabung jadi satu entri **Shopee International Indonesia** (Apr 2019–Sep 2022) dengan 3 sub-jabatan sesuai LinkedIn (permintaan owner); bullet gaya LinkedIn; GPU hanya disebut sekali (bullet Bank Mandiri), dihapus dari summary/kompetensi/skill.
 - 2026-12-15 v1.2: Polish UI timeline: satu sistem dot (cyan terang + ring) untuk semua bullet, kartu, dan Writing on Medium; node perusahaan gradient + glow (ping untuk posisi saat ini); sub-timeline jabatan bergaya LinkedIn (garis putus indigo + node) untuk perusahaan multi-role (Bank Mandiri, Shopee); perusahaan 1 role ringkas tanpa kotak; deskripsi kerja padat (leading-6, space-y-1.5); justify hanya untuk teks lebar (kartu sempit rata kiri agar tanpa celah kata); ritme section seragam (pt-20/24, gap-5).
 - 2026-12-15 v1.3: Foto profil dari `docs/profile.jpeg` (crop kepala-bahu, watermark terpotong) → `assets/avatar.webp`/`avatar.jpg` 512px, favicon bulat 32/192 px, apple-touch-icon; `avatar.svg` dihapus. Avatar hero beranimasi (cincin conic-gradient berputar, glow berdenyut, float, hover zoom, titik status hijau), navbar avatar bulat bercincin; animasi mati otomatis untuk prefers-reduced-motion. Repo resmi di-rename owner ke **HERO**: remote git & SCM job Jenkins `platform-web` diarahkan ke `github.com/hendrosaragih/hero.git`.
+- 2026-12-15 v1.4: **Leave a Message live** (Des 2026; email ke inbox owner via FormSubmit — perlu klik aktivasi dari email pertama); rilis modul berikutnya maju 1 bulan (Ask My Resume Jan 2027 … AI Eval Lab Mei 2027). **Content sync Git → Postgres**: migrasi `002_content.sql` (tabel `content_files`, `modules`, `gallery_items` + BYTEA gambar, `sync_runs`), worker `services/message-api/app/sync.py` (tiap 120 dtk dari raw.githubusercontent, upsert + hapus yang dihilangkan). Diuji dengan galeri tiruan (gambar + thumbnail tersimpan). Upload foto tetap lewat admin → GitHub → otomatis ke DB.

@@ -15,7 +15,7 @@
 | CI/CD | GitHub → Jenkins (pollSCM) → GHCR → `docker stack deploy`; GitHub Actions → Pages |
 | Data | PostgreSQL 17 (schema `hero`) |
 | Akses publik backend | Cloudflare Tunnel (disiapkan, menunggu domain) |
-| Modul live | Profile / Resume, Kaleidoscope (Des 2026) |
+| Modul live | Profile / Resume, Kaleidoscope, Leave a Message (Des 2026) |
 
 ---
 
@@ -106,6 +106,12 @@ Hasilnya 1 commit atomik ke `main`. GitHub Actions lalu deploy ke Pages (±1 men
 |---|---|---|
 | `messages` | `id`, `name`, `email`, `body`, `lang`, `page`, `deliver_at`, `status` (pending/sent/failed/spam/archived), `attempts`, `last_error`, `ip_hash`, `user_agent`, `created_at`, `sent_at` | Pesan pengunjung dan antrean kirim terjadwal |
 | `users` | `id`, `email` (unik), `name`, `role` (owner/admin/viewer), `password_hash`, `is_active`, `created_at`, `last_login_at` | Manajemen user (dipakai di fase SSO) |
+| `content_files` | `name` (profile/modules/gallery.json), `data` JSONB, `sha256`, `synced_at` | Salinan konten situs (mirror dari GitHub) |
+| `modules` | `id`, `name`, `status`, `release`, `sort_order`, `data` JSONB | Kartu modul, satu baris per modul |
+| `gallery_items` | `src`, `thumb`, `caption`, `taken_on`, `width`, `height`, `sort_order`, `image` BYTEA, `thumb_image` BYTEA, `image_bytes` | Foto Kaleidoscope **termasuk file gambarnya** |
+| `sync_runs` | `started_at`, `finished_at`, `changed`, `error` | Log sinkronisasi (hanya yang ada perubahan/error) |
+
+**Content sync:** worker di `message-api` (`app/sync.py`) menarik `profile.json`, `modules.json`, `gallery.json` + gambar baru dari `raw.githubusercontent.com/hendrosaragih/hero/main/apps/web/public/` setiap 120 detik, lalu meng-upsert ke tabel di atas (hapus baris yang sudah dihapus di admin). Alur upload: admin → commit GitHub → Pages live + DB tersinkron ±2–7 menit (cache raw GitHub). Migrasi: `infra/postgres/migrations/002_content.sql`.
 
 Index: `messages_due_idx` (pesan pending per `deliver_at`), `messages_ip_idx` (rate limit).
 Privasi: yang disimpan hanya **hash IP ber-salt**, bukan IP mentah.
@@ -164,12 +170,12 @@ Prinsip: **satu modul per bulan**. Setiap modul memakai fondasi yang sama: gatew
 |---|---|---|---|
 | **Des 2026** | Kaleidoscope | Live (rilis pertama) | Cerita visual: momen, tempat, dan proyek dalam satu galeri yang bisa dikurasi tanpa coding |
 | **Des 2026** | Profile / Resume | Live | CV hidup 7 bahasa, ekspor JSON/PDF, selalu sinkron lewat back office |
-| **Jan 2027** | Leave a Message (Titip Pesan) | Beta (FormSubmit), full Jan | Saluran kontak pribadi yang aman: tersimpan, terjadwal, termoderasi |
-| **Feb 2027** | Ask My Resume (AI Chatbot) | Planned | Recruiter bisa "mewawancarai" CV 24/7 dengan jawaban bersumber (RAG) |
-| **Mar 2027** | IDX Stock Journal | Planned | Jurnal trading IDX yang disiplin: P/L, sinyal, dan alert otomatis |
-| **Apr 2027** | AI Financial Planner | Planned | Rencana keuangan bulanan yang konkret dan bisa dijelaskan oleh agen AI |
-| **Mei 2027** | AI Travel Planner | Planned | Itinerary harian lengkap dengan anggaran dari satu prompt |
-| **Jun 2027** | AI Eval & Guardrails Lab | Idea | Lapisan tata kelola: tiap modul AI terukur, aman, dan teraudit |
+| **Des 2026** | Leave a Message (Titip Pesan) | Live | Saluran kontak pribadi: tiap pesan langsung ke inbox owner; berikutnya tersimpan & terjadwal di DB |
+| **Jan 2027** | Ask My Resume (AI Chatbot) | Planned | Recruiter bisa "mewawancarai" CV 24/7 dengan jawaban bersumber (RAG) |
+| **Feb 2027** | IDX Stock Journal | Planned | Jurnal trading IDX yang disiplin: P/L, sinyal, dan alert otomatis |
+| **Mar 2027** | AI Financial Planner | Planned | Rencana keuangan bulanan yang konkret dan bisa dijelaskan oleh agen AI |
+| **Apr 2027** | AI Travel Planner | Planned | Itinerary harian lengkap dengan anggaran dari satu prompt |
+| **Mei 2027** | AI Eval & Guardrails Lab | Idea | Lapisan tata kelola: tiap modul AI terukur, aman, dan teraudit |
 
 ### Detail dan nilai tiap modul
 
@@ -185,32 +191,32 @@ Prinsip: **satu modul per bulan**. Setiap modul memakai fondasi yang sama: gatew
 - **Berikutnya (Fase 1):** Profile API + Postgres, ekspor PDF ATS-friendly, JSON Resume standar, riwayat versi.
 - **Ukuran sukses:** update konten < 1 menit tanpa menyentuh kode.
 
-#### Leave a Message — *Jan 2027*
+#### Leave a Message — *live Des 2026*
 - **Masalah:** email publik rawan spam, dan pengunjung tidak punya cara sopan untuk "menitipkan" pesan.
 - **Nilai:** pesan tersimpan permanen (Postgres), bisa **dijadwalkan** (misalnya ucapan ulang tahun), dan dilindungi rate limit, honeypot, serta hash IP.
 - **Fitur:** form 7 bahasa, jadwal kirim, notifikasi email; berikutnya Telegram/WhatsApp, moderasi di admin, dan balas dari dashboard.
 - **Ukuran sukses:** 0 spam tembus, waktu kirim < 1 menit dari jadwal.
 
-#### Ask My Resume — *Feb 2027*
+#### Ask My Resume — *Jan 2027*
 - **Masalah:** recruiter hanya membaca sekilas, sehingga konteks pengalaman hilang.
 - **Nilai:** asisten AI yang menjawab "Apa pengalaman Hendro dengan Kafka?" lengkap dengan **sumber** dari CV, artikel Medium, dan repo GitHub. Ini sekaligus showcase keahlian RAG/agentic secara langsung.
 - **Teknologi:** n8n workflow, embedding + pgvector, LLM via API, guardrail PII.
 - **Ukuran sukses:** jawaban ber-sitasi ≥ 95%, latensi < 5 detik.
 
-#### IDX Stock Journal — *Mar 2027*
+#### IDX Stock Journal — *Feb 2027*
 - **Nilai:** jurnal trading yang mencatat entry/exit, P/L, dan alasan, lalu memberi alert harga/volume dan ringkasan mingguan berbasis AI. Membangun disiplin, bukan sekadar menebak.
 - **Teknologi:** worker harga terjadwal, Postgres time-series, notifikasi Telegram.
 - **Ukuran sukses:** 100% transaksi tercatat; alert < 1 menit.
 
-#### AI Financial Planner — *Apr 2027*
+#### AI Financial Planner — *Mar 2027*
 - **Nilai:** mengubah angka pemasukan/pengeluaran menjadi rencana bulanan (anggaran, dana darurat, alokasi investasi) dengan simulasi *what-if* dan penjelasan langkah demi langkah dari agen AI.
 - **Ukuran sukses:** rencana dihasilkan < 10 detik, asumsi selalu ditampilkan.
 
-#### AI Travel Planner — *Mei 2027*
+#### AI Travel Planner — *Apr 2027*
 - **Nilai:** itinerary per hari dari satu prompt, lengkap dengan rute, cuaca, rincian anggaran, dan ekspor ke PDF/kalender. Use case agentic dengan tool-calling nyata.
 - **Ukuran sukses:** itinerary siap pakai tanpa edit manual ≥ 80%.
 
-#### AI Eval & Guardrails Lab — *Jun 2027*
+#### AI Eval & Guardrails Lab — *Mei 2027*
 - **Nilai:** setiap modul AI diukur, bukan diasumsikan. Isinya benchmark prompt/model berdampingan, uji PII/jailbreak/halusinasi, scorecard per rilis, dan audit log. Pengalaman tata kelola AI di perbankan diterapkan di proyek pribadi.
 - **Ukuran sukses:** tiap rilis AI punya scorecard; regresi kualitas terdeteksi sebelum live.
 

@@ -21,6 +21,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from psycopg_pool import AsyncConnectionPool
 from pydantic import BaseModel, Field, field_validator
 
+from .sync import sync_loop
+
 log = logging.getLogger("message-api")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
@@ -116,9 +118,12 @@ async def delivery_loop() -> None:
 async def lifespan(_app: FastAPI):
     await pool.open()
     task = asyncio.create_task(delivery_loop())
+    sync_task = asyncio.create_task(sync_loop(pool)) if os.getenv("SYNC_ENABLED", "1") == "1" else None
     log.info("ready; smtp=%s origins=%s", smtp_ready(), ORIGINS)
     yield
     task.cancel()
+    if sync_task:
+        sync_task.cancel()
     await pool.close()
 
 
