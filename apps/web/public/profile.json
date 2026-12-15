@@ -256,7 +256,7 @@
     {
       "title": "Telkom University — Bachelor of Informatics",
       "period": "Aug 2016 – Jul 2020",
-      "detail": "GPA 3.65/4.0, Cum Laude."
+      "detail": "GPA 3.65/4.0, Cum Laude. Thesis: Wave simulation using MoSV-1D (Momentum Conservation Saint-Venant 1 Dimension), a Windows application that simulates 1D long-wave propagation with the Saint-Venant equations, solved by a finite-volume scheme on a staggered grid in Python (registered copyright, Telkom University, Nov 2020)."
     }
   ],
   "certifications": [
