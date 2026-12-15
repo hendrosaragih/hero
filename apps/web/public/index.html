@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hendro Pratama Saragih — AI & Data Engineer</title>
-<meta name="description" content="Portofolio Hendro Pratama Saragih, AI & Data Engineer di Jakarta: Generative AI, MLOps, dan infrastruktur cloud-native.">
+<meta name="description" content="Portfolio of Hendro Pratama Saragih, AI & Data Engineer in Jakarta: Generative AI, MLOps, and cloud-native infrastructure.">
 <meta name="color-scheme" content="dark light">
 <script>
-  // Terapkan tema sebelum render agar tidak berkedip
+  // Apply theme before first paint to avoid a flash
   (function () {
     var d = true;
     try { var t = localStorage.getItem('theme'); d = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
@@ -24,13 +24,15 @@
     theme: { extend: {
       colors: { ink: '#09090b', card: '#18181b' },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', '"Noto Sans SC"', '"Noto Sans JP"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace']
       }
     } }
   };
 </script>
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/social-icons.js"></script>
 <style>
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   body { font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -43,6 +45,7 @@
   dialog::backdrop { background: rgba(9,9,11,.7); backdrop-filter: blur(4px); }
   dialog[open] { animation: pop .18s ease-out; }
   @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+  select.lang { -webkit-appearance: none; appearance: none; background-image: none; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
@@ -70,43 +73,53 @@
 
 <!-- ============ NAVBAR ============ -->
 <nav class="sticky top-0 z-40 border-b border-zinc-200/70 bg-white/70 backdrop-blur-md dark:border-zinc-800/70 dark:bg-ink/70">
-  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-    <a href="#tentang" class="flex items-center gap-2.5 font-semibold" aria-label="Kembali ke atas">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+    <a href="#tentang" class="flex items-center gap-2.5 font-semibold" aria-label="Top">
       <span id="nav-initials" class="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-cyan-400 to-indigo-500 font-mono text-xs font-bold text-white shadow-lg shadow-cyan-500/20">HS</span>
-      <span id="nav-name" class="hidden text-sm sm:inline">Hendro Saragih</span>
+      <span id="nav-name" class="hidden text-sm lg:inline">Hendro Saragih</span>
     </a>
-    <div class="hidden items-center gap-1 text-sm md:flex" id="nav-links">
-      <a href="#tentang" class="nav-link rounded-md px-3 py-1.5 text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">Tentang</a>
-      <a href="#pengalaman" class="nav-link rounded-md px-3 py-1.5 text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">Pengalaman</a>
-      <a href="#stack" class="nav-link rounded-md px-3 py-1.5 text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">Tech Stack</a>
-      <a href="#modul" class="nav-link rounded-md px-3 py-1.5 text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">Ekosistem Modul</a>
+    <div class="hidden items-center gap-1 text-sm md:flex">
+      <a href="#tentang" class="nav-link rounded-md px-3 py-1.5 text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white" data-i18n="nav_about">About</a>
+      <a href="#pengalaman" class="nav-link rounded-md px-3 py-1.5 text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white" data-i18n="nav_experience">Experience</a>
+      <a href="#stack" class="nav-link rounded-md px-3 py-1.5 text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white" data-i18n="nav_stack">Tech Stack</a>
+      <a href="#modul" class="nav-link rounded-md px-3 py-1.5 text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white" data-i18n="nav_modules">Module Ecosystem</a>
     </div>
     <div class="flex items-center gap-1.5">
-      <a href="profile.json" download="profile.json" class="hidden items-center gap-1.5 rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-medium transition hover:border-cyan-500/50 hover:text-cyan-600 dark:border-zinc-800 dark:hover:text-cyan-300 sm:inline-flex">
-        <i data-lucide="download" class="h-3.5 w-3.5"></i>Export JSON
+      <label class="relative hidden items-center sm:flex">
+        <span class="sr-only" data-i18n="language">Language</span>
+        <i data-lucide="languages" class="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-zinc-400"></i>
+        <select data-lang-select class="lang h-8 rounded-lg border border-zinc-200 bg-transparent pl-8 pr-3 text-xs font-medium text-zinc-600 outline-none transition hover:border-cyan-500/50 focus-visible:ring-2 focus-visible:ring-cyan-500 dark:border-zinc-800 dark:text-zinc-300"></select>
+      </label>
+      <a href="profile.json" download="profile.json" class="hidden items-center gap-1.5 rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-medium transition hover:border-cyan-500/50 hover:text-cyan-600 dark:border-zinc-800 dark:hover:text-cyan-300 lg:inline-flex">
+        <i data-lucide="download" class="h-3.5 w-3.5"></i><span data-i18n="export_json">Export JSON</span>
       </a>
-      <button type="button" id="btn-print" class="hidden items-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 sm:inline-flex">
-        <i data-lucide="printer" class="h-3.5 w-3.5"></i>Print / PDF
+      <button type="button" data-print class="hidden items-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 lg:inline-flex">
+        <i data-lucide="printer" class="h-3.5 w-3.5"></i><span data-i18n="print_pdf">Print / PDF</span>
       </button>
-      <button type="button" id="btn-theme" class="grid h-8 w-8 place-items-center rounded-lg border border-zinc-200 text-zinc-500 transition hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-white" aria-label="Ganti tema terang/gelap">
+      <button type="button" id="btn-theme" class="grid h-8 w-8 place-items-center rounded-lg border border-zinc-200 text-zinc-500 transition hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-white" data-i18n-aria="toggle_theme" aria-label="Toggle light/dark theme">
         <i data-lucide="sun" class="hidden h-4 w-4 dark:block"></i>
         <i data-lucide="moon" class="h-4 w-4 dark:hidden"></i>
       </button>
-      <button type="button" id="btn-menu" class="grid h-8 w-8 place-items-center rounded-lg border border-zinc-200 text-zinc-500 dark:border-zinc-800 dark:text-zinc-400 md:hidden" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
+      <button type="button" id="btn-menu" class="grid h-8 w-8 place-items-center rounded-lg border border-zinc-200 text-zinc-500 dark:border-zinc-800 dark:text-zinc-400 lg:hidden" data-i18n-aria="open_menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <i data-lucide="menu" class="h-4 w-4"></i>
       </button>
     </div>
   </div>
-  <div id="mobile-menu" class="hidden border-t border-zinc-200 px-4 pb-4 pt-2 dark:border-zinc-800 md:hidden">
-    <div class="grid gap-1 text-sm">
-      <a href="#tentang" class="rounded-md px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800/60">Tentang</a>
-      <a href="#pengalaman" class="rounded-md px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800/60">Pengalaman</a>
-      <a href="#stack" class="rounded-md px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800/60">Tech Stack</a>
-      <a href="#modul" class="rounded-md px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800/60">Ekosistem Modul</a>
+  <div id="mobile-menu" class="hidden border-t border-zinc-200 px-4 pb-4 pt-2 dark:border-zinc-800 lg:hidden">
+    <div class="grid gap-1 text-sm md:hidden">
+      <a href="#tentang" class="rounded-md px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800/60" data-i18n="nav_about">About</a>
+      <a href="#pengalaman" class="rounded-md px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800/60" data-i18n="nav_experience">Experience</a>
+      <a href="#stack" class="rounded-md px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800/60" data-i18n="nav_stack">Tech Stack</a>
+      <a href="#modul" class="rounded-md px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800/60" data-i18n="nav_modules">Module Ecosystem</a>
     </div>
+    <label class="mt-3 flex items-center gap-2 sm:hidden">
+      <i data-lucide="languages" class="h-4 w-4 text-zinc-400"></i>
+      <span class="sr-only" data-i18n="language">Language</span>
+      <select data-lang-select class="lang w-full rounded-lg border border-zinc-200 bg-transparent px-3 py-2 text-sm dark:border-zinc-800"></select>
+    </label>
     <div class="mt-3 grid grid-cols-2 gap-2">
-      <a href="profile.json" download="profile.json" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium dark:border-zinc-800"><i data-lucide="download" class="h-3.5 w-3.5"></i>Export JSON</a>
-      <button type="button" data-print class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-2 text-xs font-medium text-white dark:bg-white dark:text-zinc-900"><i data-lucide="printer" class="h-3.5 w-3.5"></i>Print / PDF</button>
+      <a href="profile.json" download="profile.json" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium dark:border-zinc-800"><i data-lucide="download" class="h-3.5 w-3.5"></i><span data-i18n="export_json">Export JSON</span></a>
+      <button type="button" data-print class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-2 text-xs font-medium text-white dark:bg-white dark:text-zinc-900"><i data-lucide="printer" class="h-3.5 w-3.5"></i><span data-i18n="print_pdf">Print / PDF</span></button>
     </div>
   </div>
 </nav>
@@ -114,7 +127,7 @@
 <main class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
 
   <!-- ============ LOADING (skeleton) ============ -->
-  <div id="state-loading" class="animate-pulse pt-20" aria-busy="true" aria-label="Memuat profil">
+  <div id="state-loading" class="animate-pulse pt-20" aria-busy="true" data-i18n-aria="loading" aria-label="Loading profile">
     <div class="h-6 w-56 rounded-full bg-zinc-200 dark:bg-zinc-800"></div>
     <div class="mt-6 h-12 w-3/4 max-w-xl rounded-xl bg-zinc-200 dark:bg-zinc-800"></div>
     <div class="mt-4 h-5 w-1/2 max-w-md rounded-lg bg-zinc-200 dark:bg-zinc-800"></div>
@@ -126,9 +139,9 @@
   <div id="state-error" class="hidden pt-24">
     <div class="mx-auto max-w-md rounded-2xl border border-zinc-200 bg-white p-8 text-center dark:border-zinc-800 dark:bg-card">
       <div class="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-red-500/10 text-red-500"><i data-lucide="circle-alert" class="h-6 w-6"></i></div>
-      <h1 class="mt-4 text-lg font-semibold">Profil gagal dimuat</h1>
-      <p class="mt-2 text-sm text-zinc-500 dark:text-zinc-400">File <code class="font-mono">profile.json</code> tidak bisa diambil. Periksa koneksi atau coba beberapa saat lagi.</p>
-      <button type="button" id="btn-retry" class="mt-6 inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white dark:bg-white dark:text-zinc-900"><i data-lucide="refresh-cw" class="h-4 w-4"></i>Coba lagi</button>
+      <h1 class="mt-4 text-lg font-semibold" data-i18n="error_title">Profile failed to load</h1>
+      <p class="mt-2 text-sm text-zinc-500 dark:text-zinc-400" data-i18n="error_body">The profile.json file could not be fetched.</p>
+      <button type="button" id="btn-retry" class="mt-6 inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white dark:bg-white dark:text-zinc-900"><i data-lucide="refresh-cw" class="h-4 w-4"></i><span data-i18n="retry">Try again</span></button>
     </div>
   </div>
 
@@ -138,19 +151,22 @@
     <!-- HERO -->
     <section id="tentang" class="pt-16 sm:pt-24">
       <div class="reveal">
-        <span id="infra-badge" class="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/60 px-3 py-1 font-mono text-[11px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
+        <span class="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/60 px-3 py-1 font-mono text-[11px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
           <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span></span>
-          v0.2 • Docker Swarm Cluster
+          <span id="infra-badge">v0.2 • Docker Swarm Cluster</span>
         </span>
         <h1 id="hero-name" class="mt-6 bg-gradient-to-br from-zinc-900 via-zinc-700 to-zinc-500 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent dark:from-white dark:via-zinc-200 dark:to-zinc-500 sm:text-6xl"></h1>
         <p id="hero-role" class="mt-4 max-w-3xl bg-gradient-to-r from-cyan-500 to-indigo-500 bg-clip-text text-lg font-semibold text-transparent dark:from-cyan-300 dark:to-indigo-400 sm:text-xl"></p>
         <p id="hero-loc" class="mt-3 flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400"></p>
         <p id="hero-summary" class="mt-6 max-w-3xl leading-relaxed text-zinc-600 dark:text-zinc-400"></p>
-        <div id="hero-links" class="no-print mt-8 flex flex-wrap gap-2"></div>
+        <div class="no-print mt-8">
+          <h2 class="mb-3 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500" data-i18n="connect">Connect</h2>
+          <div id="hero-links" class="flex flex-wrap gap-2"></div>
+        </div>
       </div>
       <dl id="hero-stats" class="reveal mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800 sm:grid-cols-4"></dl>
       <div class="reveal mt-6">
-        <h2 class="mb-3 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500">Core competencies</h2>
+        <h2 class="mb-3 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500" data-i18n="competencies">Core competencies</h2>
         <div id="hero-competencies" class="flex flex-wrap gap-2"></div>
       </div>
     </section>
@@ -158,8 +174,8 @@
     <!-- EXPERIENCE BENTO -->
     <section id="pengalaman" class="pt-24">
       <header class="reveal mb-8">
-        <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400">// Pengalaman & Pendidikan</p>
-        <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Perjalanan karier</h2>
+        <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400" data-i18n="exp_kicker">// Experience & Education</p>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" data-i18n="exp_title">Career journey</h2>
       </header>
       <div id="bento" class="grid gap-4 lg:grid-cols-3"></div>
     </section>
@@ -167,28 +183,26 @@
     <!-- TECH STACK -->
     <section id="stack" class="pt-24">
       <header class="reveal mb-8">
-        <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400">// Tech Stack</p>
-        <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Keahlian teknis</h2>
+        <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400" data-i18n="stack_kicker">// Tech Stack</p>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" data-i18n="stack_title">Technical skills</h2>
       </header>
       <div id="stack-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
 
     <!-- MODULES HUB -->
     <section id="modul" class="pt-24">
-      <header class="reveal mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400">// Ekosistem Modul</p>
-          <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Platform yang sedang dibangun</h2>
-          <p class="mt-2 max-w-2xl text-sm text-zinc-500 dark:text-zinc-400">Satu domain, banyak modul — tiap modul adalah microservice independen di belakang satu gateway. Klik kartu untuk melihat preview.</p>
-        </div>
+      <header class="reveal mb-8">
+        <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400" data-i18n="mod_kicker">// Module Ecosystem</p>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" data-i18n="mod_title">The platform in progress</h2>
+        <p class="mt-2 max-w-2xl text-sm text-zinc-500 dark:text-zinc-400" data-i18n="mod_desc"></p>
       </header>
       <div id="modules-grid" class="grid gap-4 sm:grid-cols-2"></div>
     </section>
   </div>
 </main>
 
-<footer class="border-t border-zinc-200 py-8 text-center font-mono text-xs text-zinc-500 dark:border-zinc-800">
-  Served by nginx on Docker Swarm · deployed via Jenkins &amp; GHCR · <span id="year"></span>
+<footer class="border-t border-zinc-200 px-4 py-8 text-center font-mono text-xs text-zinc-500 dark:border-zinc-800">
+  <span id="footer-text"></span> · <span id="year"></span>
 </footer>
 
 <!-- ============ MODAL ============ -->
@@ -198,7 +212,7 @@
       <div id="modal-icon" class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-cyan-400/20 to-indigo-500/20 text-cyan-600 dark:text-cyan-300"></div>
       <div><h3 id="modal-title" class="font-semibold"></h3><p id="modal-meta" class="font-mono text-[11px] text-zinc-500"></p></div>
     </div>
-    <button type="button" id="modal-close" class="grid h-8 w-8 place-items-center rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-white" aria-label="Tutup"><i data-lucide="x" class="h-4 w-4"></i></button>
+    <button type="button" id="modal-close" class="grid h-8 w-8 place-items-center rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-white" data-i18n-aria="close" aria-label="Close"><i data-lucide="x" class="h-4 w-4"></i></button>
   </div>
   <div id="modal-body" class="p-5"></div>
 </dialog>
@@ -209,6 +223,7 @@
 
   /* ---------- helpers ---------- */
   var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var safeUrl = function (u) { return /^(https:|mailto:)/i.test(String(u)) ? String(u) : '#'; };
   var icon = function (n, c) { return '<i data-lucide="' + esc(n) + '" class="' + (c || 'h-4 w-4') + '"></i>'; };
@@ -216,14 +231,65 @@
   var drawIcons = function () { if (window.lucide) window.lucide.createIcons(); };
   var CARD = 'rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-card';
   var MONO_BADGE = 'inline-flex items-center rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-600 dark:border-zinc-700/70 dark:bg-zinc-900 dark:text-zinc-400';
+  var IS_PAGES = /\.github\.io$/i.test(location.hostname);
+
+  /* ---------- i18n ---------- */
+  var DICT = window.I18N || { en: {} };
+  var LANGS = window.I18N_LANGS || [['en', 'English']];
+  var LOCALE = { zh: 'zh-CN' };
+  var LANG = 'en';
+  try { var saved = localStorage.getItem('lang'); if (saved && DICT[saved]) LANG = saved; } catch (e) {}
+  // ?lang=xx in the URL wins (shareable links)
+  var qLang = (/[?&]lang=([a-z]{2})\b/i.exec(location.search) || [])[1];
+  if (qLang && DICT[qLang.toLowerCase()]) LANG = qLang.toLowerCase();
+
+  // UI string, with {placeholders}
+  function t(key, vars) {
+    var s = (DICT[LANG] && DICT[LANG][key]) || (DICT.en && DICT.en[key]) || key;
+    return s.replace(/\{(\w+)\}/g, function (_, k) { return vars && vars[k] != null ? vars[k] : ''; });
+  }
+  // Content value: plain value, or { en: ..., id: ... } object → value for current language (fallback en)
+  function L(v) {
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      if (v[LANG] != null && v[LANG] !== '') return v[LANG];
+      if (v.en != null) return v.en;
+      for (var k in v) return v[k];
+    }
+    return v;
+  }
+  function fmtMonth(ym) {
+    var m = /^(\d{4})-(\d{2})$/.exec(String(ym || ''));
+    if (!m) return String(ym || '');
+    try { return new Intl.DateTimeFormat(LOCALE[LANG] || LANG, { month: 'short', year: 'numeric' }).format(new Date(+m[1], +m[2] - 1, 1)); }
+    catch (e) { return ym; }
+  }
+  function applyI18n() {
+    document.documentElement.lang = LOCALE[LANG] || LANG;
+    $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+    $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+    $$('[data-lang-select]').forEach(function (s) { s.value = LANG; });
+    $('#footer-text').textContent = t(IS_PAGES ? 'footer_pages' : 'footer_swarm');
+  }
+  function setLang(l) {
+    if (!DICT[l]) return;
+    LANG = l;
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    applyI18n();
+    if (PROFILE) { render(PROFILE); revealAll(); }
+    drawIcons();
+  }
+  $$('[data-lang-select]').forEach(function (s) {
+    s.innerHTML = LANGS.map(function (l) { return '<option value="' + esc(l[0]) + '">' + esc(l[1]) + '</option>'; }).join('');
+    s.addEventListener('change', function () { setLang(s.value); });
+  });
 
   var STATUS = {
     live:    'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
     soon:    'border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400',
-    planned: 'border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300'
+    planned: 'border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300',
+    idea:    'border-zinc-500/30 bg-zinc-500/10 text-zinc-600 dark:text-zinc-300'
   };
   var SKILL_ICON = { 'AI & LLM': 'sparkles', 'DevOps': 'git-branch', 'Infrastructure': 'server', 'Data & Messaging': 'database', 'Data Engineering': 'workflow', 'BI': 'layout-dashboard' };
-  var LINK_ICON = { linkedin: 'linkedin', github: 'github', email: 'mail' };
 
   var PROFILE = null, MODULES = [];
 
@@ -231,14 +297,12 @@
   function setState(s) {
     ['loading', 'error', 'ready'].forEach(function (k) { $('#state-' + k).classList.toggle('hidden', k !== s); });
   }
-
   function getJSON(url) {
     return fetch(url, { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error(url + ' HTTP ' + r.status);
       return r.json();
     });
   }
-
   function load() {
     setState('loading');
     Promise.all([getJSON('profile.json'), getJSON('modules.json').catch(function () { return null; })])
@@ -249,6 +313,9 @@
         setState('ready');
         drawIcons();
         reveal();
+        // Sections exist only after render: honour a #hash in the URL now
+        var target = location.hash && document.getElementById(location.hash.slice(1));
+        if (target) target.scrollIntoView();
       })
       .catch(function (e) {
         console.error(e);
@@ -257,63 +324,75 @@
       });
   }
 
+  /* ---------- links (link-tree) ---------- */
+  // Supports the current format [{label, icon, url}] and the legacy [["Label","url"]]
+  function normLinks(links) {
+    return arr(links).map(function (l) {
+      if (Array.isArray(l)) return { label: l[0], url: l[1], icon: String(l[0] || '').toLowerCase() };
+      return l || {};
+    }).filter(function (l) { return l.url && l.hidden !== true; });
+  }
+
   /* ---------- render ---------- */
   function render(p) {
-    var name = String(p.name || '');
+    var name = String(L(p.name) || '');
     var short = name.split(',')[0].trim();
     var words = short.split(/\s+/);
-    document.title = short + ' — ' + String(p.role || '').split('|')[0].trim();
+    var role = String(L(p.role) || '');
+    document.title = short + ' — ' + role.split('|')[0].trim();
     $('#nav-initials').textContent = ((words[0] || '')[0] || '') + ((words[words.length - 1] || '')[0] || '');
     $('#nav-name').textContent = words.length > 1 ? words[0] + ' ' + words[words.length - 1] : short;
+    $('#infra-badge').textContent = IS_PAGES ? 'v0.3 • GitHub Pages' : 'v0.2 • Docker Swarm Cluster';
 
     // Hero
     $('#hero-name').textContent = short;
-    $('#hero-role').textContent = p.role || '';
-    $('#hero-loc').innerHTML = icon('map-pin', 'h-4 w-4') + esc(p.location);
-    $('#hero-summary').textContent = p.summary || '';
-    $('#hero-links').innerHTML = arr(p.links).map(function (l) {
-      var ic = LINK_ICON[String(l[0]).toLowerCase()] || 'link';
-      return '<a href="' + esc(safeUrl(l[1])) + '" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-medium transition hover:border-cyan-500/50 dark:border-zinc-800 dark:bg-card">'
-        + icon(ic) + esc(l[0]) + icon('arrow-up-right', 'h-3.5 w-3.5 text-zinc-400 transition group-hover:text-cyan-500') + '</a>';
+    $('#hero-role').textContent = role;
+    $('#hero-loc').innerHTML = icon('map-pin', 'h-4 w-4') + esc(L(p.location));
+    $('#hero-summary').textContent = L(p.summary) || '';
+    $('#hero-links').innerHTML = normLinks(p.links).map(function (l) {
+      var u = safeUrl(l.url), ext = /^https:/i.test(u);
+      return '<a href="' + esc(u) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + ' class="group inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-medium transition hover:border-cyan-500/50 hover:text-cyan-700 dark:border-zinc-800 dark:bg-card dark:hover:text-cyan-200">'
+        + window.socialIconHTML(l.icon) + esc(L(l.label) || (window.SOCIAL_ICONS[l.icon] || {}).label || 'Link')
+        + icon('arrow-up-right', 'h-3.5 w-3.5 text-zinc-400 transition group-hover:text-cyan-500') + '</a>';
     }).join('');
 
     var exp = arr(p.experience);
     var roles = exp.reduce(function (n, c) { return n + arr(c.roles).length; }, 0);
     var stats = [
-      ['Perusahaan', exp.length], ['Peran', roles],
-      ['Publikasi & Paten', arr(p.publications).length], ['Penghargaan', arr(p.awards).length]
+      ['stat_companies', exp.length], ['stat_roles', roles],
+      ['stat_publications', arr(p.publications).length], ['stat_awards', arr(p.awards).length]
     ];
     $('#hero-stats').innerHTML = stats.map(function (s) {
-      return '<div class="bg-white p-5 dark:bg-card"><dt class="text-xs text-zinc-500">' + esc(s[0]) + '</dt>'
+      return '<div class="bg-white p-5 dark:bg-card"><dt class="text-xs text-zinc-500">' + esc(t(s[0])) + '</dt>'
         + '<dd class="mt-1 bg-gradient-to-r from-cyan-500 to-indigo-500 bg-clip-text font-mono text-3xl font-semibold text-transparent dark:from-cyan-300 dark:to-indigo-400">' + esc(s[1]) + '</dd></div>';
     }).join('');
 
-    $('#hero-competencies').innerHTML = arr(p.competencies).map(function (c) {
-      return '<span class="rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300">' + esc(c) + '</span>';
+    $('#hero-competencies').innerHTML = arr(L(p.competencies)).map(function (c) {
+      return '<span class="rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300">' + esc(L(c)) + '</span>';
     }).join('');
 
     // Bento
     $('#bento').innerHTML =
-      bentoCard('lg:col-span-2 lg:row-span-3', 'briefcase', 'Pengalaman kerja', timelineExperience(exp)) +
-      bentoCard('', 'graduation-cap', 'Pendidikan', timelineEducation(arr(p.education))) +
-      bentoCard('', 'badge-check', 'Sertifikasi', list(arr(p.certifications))) +
-      bentoCard('', 'languages', 'Bahasa', list(arr(p.languages))) +
-      bentoCard('lg:col-span-2', 'book-open', 'Publikasi & paten', list(arr(p.publications))) +
-      bentoCard('', 'award', 'Penghargaan', list(arr(p.awards)));
+      bentoCard('lg:col-span-2 lg:row-span-3', 'briefcase', t('card_experience'), timelineExperience(exp)) +
+      bentoCard('', 'graduation-cap', t('card_education'), timelineEducation(arr(p.education))) +
+      bentoCard('', 'badge-check', t('card_certifications'), list(arr(L(p.certifications)))) +
+      bentoCard('', 'languages', t('card_languages'), list(arr(L(p.languages)))) +
+      bentoCard('lg:col-span-2', 'book-open', t('card_publications'), list(arr(L(p.publications)))) +
+      bentoCard('', 'award', t('card_awards'), list(arr(L(p.awards))));
 
     // Tech stack
     $('#stack-grid').innerHTML = arr(p.skills).map(function (s) {
-      var items = String(s[1] || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+      var cat = String(L(s[0]) || '');
+      var items = String(L(s[1]) || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
       return '<div class="reveal print-avoid card-hover ' + CARD + ' p-5 hover:border-cyan-500/40">'
-        + '<div class="flex items-center gap-3"><span class="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-cyan-400/15 to-indigo-500/15 text-cyan-600 dark:text-cyan-300">' + icon(SKILL_ICON[s[0]] || 'layers') + '</span>'
-        + '<h3 class="font-semibold">' + esc(s[0]) + '</h3><span class="ml-auto font-mono text-[11px] text-zinc-400">' + items.length + '</span></div>'
+        + '<div class="flex items-center gap-3"><span class="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-cyan-400/15 to-indigo-500/15 text-cyan-600 dark:text-cyan-300">' + icon(SKILL_ICON[cat] || 'layers') + '</span>'
+        + '<h3 class="font-semibold">' + esc(cat) + '</h3><span class="ml-auto font-mono text-[11px] text-zinc-400">' + items.length + '</span></div>'
         + '<div class="mt-4 flex flex-wrap gap-1.5">' + items.map(function (i) {
             return '<span class="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-zinc-50 px-2 py-1 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">'
               + '<span class="h-1 w-1 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400"></span>' + esc(i) + '</span>';
           }).join('') + '</div></div>';
     }).join('');
 
-    // Modules
     renderModules();
     $('#year').textContent = new Date().getFullYear();
   }
@@ -327,25 +406,25 @@
   function list(items) {
     if (!items.length) return '<p class="text-sm text-zinc-500">—</p>';
     return '<ul class="space-y-2.5 text-sm text-zinc-600 dark:text-zinc-400">' + items.map(function (x) {
-      return '<li class="flex gap-2.5"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-cyan-500"></span><span>' + esc(x) + '</span></li>';
+      return '<li class="flex gap-2.5"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-cyan-500"></span><span>' + esc(L(x)) + '</span></li>';
     }).join('') + '</ul>';
   }
 
   function timelineExperience(exp) {
-    return '<ol class="relative space-y-8 border-l border-zinc-200 pl-6 dark:border-zinc-800">' + exp.map(function (c, idx) {
-      var current = /present|sekarang/i.test(c.period || '');
+    return '<ol class="relative space-y-8 border-l border-zinc-200 pl-6 dark:border-zinc-800">' + exp.map(function (c) {
+      var current = /present|sekarang/i.test(L(c.period) || '');
       return '<li class="relative">'
         + '<span class="absolute -left-[31px] top-1 grid h-4 w-4 place-items-center rounded-full border ' + (current ? 'border-cyan-500/60 bg-cyan-500/20' : 'border-zinc-300 bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900') + '">'
         + '<span class="h-1.5 w-1.5 rounded-full ' + (current ? 'bg-cyan-500' : 'bg-zinc-400 dark:bg-zinc-600') + '"></span></span>'
-        + '<div class="flex flex-wrap items-center gap-x-3 gap-y-1"><h4 class="font-semibold">' + esc(c.company) + '</h4>'
-        + '<span class="' + MONO_BADGE + '">' + esc(c.period) + '</span>'
-        + (current ? '<span class="rounded-md bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-cyan-600 dark:text-cyan-300">current</span>' : '') + '</div>'
+        + '<div class="flex flex-wrap items-center gap-x-3 gap-y-1"><h4 class="font-semibold">' + esc(L(c.company)) + '</h4>'
+        + '<span class="' + MONO_BADGE + '">' + esc(L(c.period)) + '</span>'
+        + (current ? '<span class="rounded-md bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-cyan-600 dark:text-cyan-300">' + esc(t('current')) + '</span>' : '') + '</div>'
         + '<div class="mt-3 space-y-4">' + arr(c.roles).map(function (r) {
             return '<div class="rounded-xl border border-zinc-100 bg-zinc-50/70 p-4 dark:border-zinc-800/80 dark:bg-zinc-900/40">'
-              + '<div class="flex flex-wrap items-center justify-between gap-2"><h5 class="text-sm font-medium text-zinc-800 dark:text-zinc-200">' + esc(r.title) + '</h5>'
-              + (r.period ? '<span class="font-mono text-[11px] text-zinc-500">' + esc(r.period) + '</span>' : '') + '</div>'
-              + '<ul class="mt-2.5 space-y-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">' + arr(r.bullets).map(function (b) {
-                  return '<li class="flex gap-2"><span class="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-600"></span><span>' + esc(b) + '</span></li>';
+              + '<div class="flex flex-wrap items-center justify-between gap-2"><h5 class="text-sm font-medium text-zinc-800 dark:text-zinc-200">' + esc(L(r.title)) + '</h5>'
+              + (L(r.period) ? '<span class="font-mono text-[11px] text-zinc-500">' + esc(L(r.period)) + '</span>' : '') + '</div>'
+              + '<ul class="mt-2.5 space-y-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">' + arr(L(r.bullets)).map(function (b) {
+                  return '<li class="flex gap-2"><span class="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-600"></span><span>' + esc(L(b)) + '</span></li>';
                 }).join('') + '</ul></div>';
           }).join('') + '</div></li>';
     }).join('') + '</ol>';
@@ -354,16 +433,23 @@
   function timelineEducation(edu) {
     return '<ol class="relative space-y-6 border-l border-zinc-200 pl-5 dark:border-zinc-800">' + edu.map(function (e) {
       return '<li class="relative"><span class="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-indigo-500 dark:border-card"></span>'
-        + '<span class="' + MONO_BADGE + '">' + esc(e.period) + '</span>'
-        + '<h4 class="mt-2 text-sm font-semibold leading-snug">' + esc(e.title) + '</h4>'
-        + '<p class="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">' + esc(e.detail) + '</p></li>';
+        + '<span class="' + MONO_BADGE + '">' + esc(L(e.period)) + '</span>'
+        + '<h4 class="mt-2 text-sm font-semibold leading-snug">' + esc(L(e.title)) + '</h4>'
+        + '<p class="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">' + esc(L(e.detail)) + '</p></li>';
     }).join('') + '</ol>';
+  }
+
+  function modMeta(m) {
+    var parts = [];
+    if (m.phase != null) parts.push(t('phase', { n: m.phase }));
+    if (m.start) parts.push(fmtMonth(m.start) + (m.end ? ' – ' + fmtMonth(m.end) : ''));
+    return parts.join(' · ');
   }
 
   function renderModules() {
     var grid = $('#modules-grid');
     if (!MODULES.length) {
-      grid.innerHTML = '<p class="text-sm text-zinc-500">Daftar modul belum tersedia.</p>';
+      grid.innerHTML = '<p class="text-sm text-zinc-500">' + esc(t('mod_empty')) + '</p>';
       return;
     }
     grid.innerHTML = MODULES.map(function (m) {
@@ -371,53 +457,54 @@
         + '<div class="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-gradient-to-br from-cyan-400/10 to-indigo-500/10 blur-2xl transition group-hover:from-cyan-400/20 group-hover:to-indigo-500/20"></div>'
         + '<div class="relative flex items-start justify-between gap-3">'
         + '<span class="grid h-11 w-11 place-items-center rounded-xl border border-zinc-200 bg-zinc-50 text-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-cyan-300">' + icon(m.icon || 'box', 'h-5 w-5') + '</span>'
-        + '<span class="rounded-full border px-2.5 py-0.5 font-mono text-[11px] ' + (STATUS[m.status] || STATUS.planned) + '">' + esc(m.statusLabel) + '</span></div>'
-        + '<h3 class="relative mt-5 font-semibold">' + esc(m.name) + '</h3>'
-        + '<p class="relative mt-1.5 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">' + esc(m.tagline) + '</p>'
-        + '<div class="relative mt-5 flex items-center justify-between font-mono text-[11px] text-zinc-500">'
-        + '<span>' + esc(m.phase) + ' · ' + esc(m.period) + '</span>'
-        + '<span class="inline-flex items-center gap-1 text-cyan-600 opacity-80 transition group-hover:opacity-100 dark:text-cyan-400">Preview ' + icon('arrow-right', 'h-3.5 w-3.5') + '</span></div>'
+        + '<span class="rounded-full border px-2.5 py-0.5 font-mono text-[11px] ' + (STATUS[m.status] || STATUS.planned) + '">' + esc(t('status_' + (STATUS[m.status] ? m.status : 'planned'))) + '</span></div>'
+        + '<h3 class="relative mt-5 font-semibold">' + esc(L(m.name)) + '</h3>'
+        + '<p class="relative mt-1.5 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">' + esc(L(m.tagline)) + '</p>'
+        + '<div class="relative mt-5 flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-500">'
+        + '<span>' + esc(modMeta(m)) + '</span>'
+        + '<span class="inline-flex shrink-0 items-center gap-1 text-cyan-600 opacity-80 transition group-hover:opacity-100 dark:text-cyan-400">' + esc(t('preview')) + ' ' + icon('arrow-right', 'h-3.5 w-3.5') + '</span></div>'
         + '</button>';
     }).join('');
   }
 
   /* ---------- modal previews (mock UI) ---------- */
   function mockNote() {
-    return '<p class="mt-4 flex items-center gap-1.5 font-mono text-[11px] text-zinc-500">' + icon('info', 'h-3.5 w-3.5') + 'Mock UI — preview, belum fungsional.</p>';
+    return '<p class="mt-4 flex items-center gap-1.5 font-mono text-[11px] text-zinc-500">' + icon('info', 'h-3.5 w-3.5') + esc(t('mock')) + '</p>';
   }
   function features(m) {
-    return '<h4 class="mt-5 mb-2 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500">Rencana fitur</h4>' + list(arr(m.features));
+    return '<h4 class="mt-5 mb-2 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500">' + esc(t('features')) + '</h4>' + list(arr(L(m.features)));
   }
+  function firstName() { return String(L(PROFILE.name) || '').split(/[\s,]+/)[0]; }
   var PREVIEW = {
     profile: function (m) {
       return '<div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 text-sm text-emerald-700 dark:text-emerald-300">'
-        + '<span class="inline-flex items-center gap-2 font-medium">' + icon('circle-check', 'h-4 w-4') + 'Modul ini sedang Anda lihat.</span></div>' + features(m);
+        + '<span class="inline-flex items-center gap-2 font-medium">' + icon('circle-check', 'h-4 w-4') + esc(t('viewing')) + '</span></div>' + features(m);
     },
     chat: function (m) {
-      var r = (arr(PROFILE.experience)[0] || {}), role = (arr(r.roles)[0] || {});
-      var answer = 'Saat ini beliau menjabat ' + (role.title || '—') + ' di ' + String(r.company || '—').split('—')[0].trim() + ', fokus pada platform Generative AI & Agentic AI end-to-end.';
+      var c = (arr(PROFILE.experience)[0] || {}), r = (arr(c.roles)[0] || {});
+      var answer = t('chat_a', { role: L(r.title) || '—', company: String(L(c.company) || '—').split('—')[0].trim() });
       return '<div class="space-y-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">'
-        + '<div class="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-gradient-to-r from-cyan-500 to-indigo-500 px-3.5 py-2 text-sm text-white">Apa pengalaman utamanya di bidang GenAI?</div>'
+        + '<div class="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-gradient-to-r from-cyan-500 to-indigo-500 px-3.5 py-2 text-sm text-white">' + esc(t('chat_q')) + '</div>'
         + '<div class="flex gap-2"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">' + icon('bot', 'h-4 w-4') + '</span>'
         + '<div class="max-w-[85%] rounded-2xl rounded-tl-sm border border-zinc-200 bg-white px-3.5 py-2 text-sm dark:border-zinc-700 dark:bg-card">' + esc(answer)
-        + '<div class="mt-2 font-mono text-[10px] text-zinc-500">sumber: profile.json · RAG</div></div></div>'
-        + '<div class="flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2 dark:border-zinc-700 dark:bg-card"><input disabled placeholder="Tanya tentang resume…" class="w-full bg-transparent text-sm outline-none placeholder:text-zinc-400">' + icon('send', 'h-4 w-4 text-zinc-400') + '</div>'
+        + '<div class="mt-2 font-mono text-[10px] text-zinc-500">' + esc(t('chat_src')) + '</div></div></div>'
+        + '<div class="flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2 dark:border-zinc-700 dark:bg-card"><input disabled placeholder="' + esc(t('chat_ph')) + '" class="w-full bg-transparent text-sm outline-none placeholder:text-zinc-400">' + icon('send', 'h-4 w-4 text-zinc-400') + '</div>'
         + '</div>' + mockNote() + features(m);
     },
     message: function (m) {
-      var field = function (label, el) { return '<label class="block"><span class="mb-1 block text-xs text-zinc-500">' + label + '</span>' + el + '</label>'; };
+      var field = function (label, el) { return '<label class="block"><span class="mb-1 block text-xs text-zinc-500">' + esc(label) + '</span>' + el + '</label>'; };
       var inp = 'w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-card';
       return '<div class="space-y-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">'
-        + field('Nama', '<input disabled class="' + inp + '" placeholder="Nama Anda">')
-        + field('Pesan', '<textarea disabled rows="3" class="' + inp + '" placeholder="Tulis pesan untuk Hendro…"></textarea>')
-        + '<div class="grid grid-cols-2 gap-3">' + field('Kirim via', '<select disabled class="' + inp + '"><option>Email</option></select>') + field('Jadwal', '<input disabled class="' + inp + '" placeholder="Sekarang">') + '</div>'
-        + '<button disabled class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-3 py-2 text-sm font-medium text-white opacity-60 dark:bg-white dark:text-zinc-900">' + icon('send', 'h-4 w-4') + 'Titip pesan</button>'
+        + field(t('msg_name'), '<input disabled class="' + inp + '" placeholder="' + esc(t('msg_name_ph')) + '">')
+        + field(t('msg_body'), '<textarea disabled rows="3" class="' + inp + '" placeholder="' + esc(t('msg_body_ph', { name: firstName() })) + '"></textarea>')
+        + '<div class="grid grid-cols-2 gap-3">' + field(t('msg_via'), '<select disabled class="' + inp + '"><option>Email</option></select>') + field(t('msg_when'), '<input disabled class="' + inp + '" placeholder="' + esc(t('msg_now')) + '">') + '</div>'
+        + '<button disabled class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-3 py-2 text-sm font-medium text-white opacity-60 dark:bg-white dark:text-zinc-900">' + icon('send', 'h-4 w-4') + esc(t('msg_send')) + '</button>'
         + '</div>' + mockNote() + features(m);
     },
     stocks: function (m) {
       var rows = [['AAAA', '+2.4%', 'M 0 14 L 10 12 L 20 13 L 30 8 L 40 9 L 50 4 L 60 2'], ['BBBB', '-1.1%', 'M 0 4 L 10 6 L 20 5 L 30 9 L 40 8 L 50 12 L 60 11'], ['CCCC', '+0.7%', 'M 0 10 L 10 9 L 20 11 L 30 7 L 40 8 L 50 6 L 60 6']];
       return '<div class="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800"><table class="w-full text-sm">'
-        + '<thead class="bg-zinc-50 font-mono text-[11px] uppercase text-zinc-500 dark:bg-zinc-900"><tr><th class="px-4 py-2 text-left">Kode</th><th class="px-4 py-2 text-left">Tren</th><th class="px-4 py-2 text-right">P/L</th></tr></thead><tbody>'
+        + '<thead class="bg-zinc-50 font-mono text-[11px] uppercase text-zinc-500 dark:bg-zinc-900"><tr><th class="px-4 py-2 text-left">' + esc(t('st_code')) + '</th><th class="px-4 py-2 text-left">' + esc(t('st_trend')) + '</th><th class="px-4 py-2 text-right">' + esc(t('st_pl')) + '</th></tr></thead><tbody>'
         + rows.map(function (r) {
             var up = r[1][0] === '+';
             return '<tr class="border-t border-zinc-200 dark:border-zinc-800"><td class="px-4 py-2.5 font-mono">' + r[0] + '</td>'
@@ -425,20 +512,24 @@
               + '<td class="px-4 py-2.5 text-right font-mono ' + (up ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400') + '">' + r[1] + '</td></tr>';
           }).join('')
         + '</tbody></table></div>'
-        + '<p class="mt-2 font-mono text-[10px] text-zinc-500">Kode & angka adalah data ilustrasi, bukan rekomendasi.</p>' + mockNote() + features(m);
+        + '<p class="mt-2 font-mono text-[10px] text-zinc-500">' + esc(t('st_note')) + '</p>' + mockNote() + features(m);
     }
   };
 
-  var lastFocus = null;
+  var lastFocus = null, openId = null;
+  function fillModal(m) {
+    $('#modal-icon').innerHTML = icon(m.icon || 'box', 'h-5 w-5');
+    $('#modal-title').textContent = L(m.name);
+    $('#modal-meta').textContent = t('status_' + (STATUS[m.status] ? m.status : 'planned')) + ' · ' + modMeta(m);
+    $('#modal-body').innerHTML = (PREVIEW[m.preview] || features)(m);
+    drawIcons();
+  }
   function openModal(id) {
     var m = MODULES.filter(function (x) { return x.id === id; })[0];
     if (!m) return;
+    openId = id;
+    fillModal(m);
     var dlg = $('#modal');
-    $('#modal-icon').innerHTML = icon(m.icon || 'box', 'h-5 w-5');
-    $('#modal-title').textContent = m.name;
-    $('#modal-meta').textContent = m.statusLabel + ' · ' + m.phase + ' · ' + m.period;
-    $('#modal-body').innerHTML = (PREVIEW[m.preview] || function (x) { return features(x); })(m);
-    drawIcons();
     lastFocus = document.activeElement;
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
@@ -448,17 +539,18 @@
   }
 
   /* ---------- UI wiring ---------- */
+  var io = null, spy = null;
+  function revealAll() { $$('.reveal').forEach(function (e) { e.classList.add('in'); }); }
   function reveal() {
-    var els = document.querySelectorAll('.reveal:not(.in)');
-    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-    var io = new IntersectionObserver(function (entries) {
+    if (!('IntersectionObserver' in window)) { revealAll(); return; }
+    if (!io) io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (e) { io.observe(e); });
+    $$('.reveal:not(.in)').forEach(function (e) { io.observe(e); });
 
-    // Highlight nav link section yang aktif
-    var links = document.querySelectorAll('.nav-link');
-    var spy = new IntersectionObserver(function (entries) {
+    if (spy) return;
+    var links = $$('.nav-link');
+    spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         links.forEach(function (a) {
@@ -476,35 +568,37 @@
     try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
   }
 
-  // Print selalu dalam tema terang, lalu kembalikan tema semula
+  // Always print in light theme, then restore
   var wasDark = false;
   window.addEventListener('beforeprint', function () {
     wasDark = document.documentElement.classList.contains('dark');
     document.documentElement.classList.remove('dark');
-    document.querySelectorAll('.reveal').forEach(function (e) { e.classList.add('in'); });
+    revealAll();
   });
   window.addEventListener('afterprint', function () { if (wasDark) document.documentElement.classList.add('dark'); });
 
   document.addEventListener('click', function (e) {
-    var t = e.target;
-    var mod = t.closest('[data-module]');
+    var tg = e.target;
+    var mod = tg.closest('[data-module]');
     if (mod) { openModal(mod.getAttribute('data-module')); return; }
-    if (t.closest('#btn-print') || t.closest('[data-print]')) { window.print(); return; }
-    if (t.closest('#btn-theme')) { setTheme(!document.documentElement.classList.contains('dark')); return; }
-    if (t.closest('#btn-retry')) { load(); return; }
-    if (t.closest('#modal-close')) { closeModal(); return; }
-    if (t.closest('#btn-menu')) {
-      var menu = $('#mobile-menu'), open = menu.classList.toggle('hidden') === false;
+    if (tg.closest('[data-print]')) { window.print(); return; }
+    if (tg.closest('#btn-theme')) { setTheme(!document.documentElement.classList.contains('dark')); return; }
+    if (tg.closest('#btn-retry')) { load(); return; }
+    if (tg.closest('#modal-close')) { closeModal(); return; }
+    if (tg.closest('#btn-menu')) {
+      var open = $('#mobile-menu').classList.toggle('hidden') === false;
       $('#btn-menu').setAttribute('aria-expanded', String(open));
       return;
     }
-    if (t.closest('#mobile-menu a')) { $('#mobile-menu').classList.add('hidden'); $('#btn-menu').setAttribute('aria-expanded', 'false'); }
+    if (tg.closest('#mobile-menu a[href^="#"]')) { $('#mobile-menu').classList.add('hidden'); $('#btn-menu').setAttribute('aria-expanded', 'false'); }
   });
-  // Klik di backdrop menutup modal
   $('#modal').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
-  $('#modal').addEventListener('close', function () { if (lastFocus && lastFocus.focus) lastFocus.focus(); });
+  $('#modal').addEventListener('close', function () { openId = null; if (lastFocus && lastFocus.focus) lastFocus.focus(); });
+  // Keep an open modal in the selected language
+  $$('[data-lang-select]').forEach(function (s) { s.addEventListener('change', function () { if (openId) { var m = MODULES.filter(function (x) { return x.id === openId; })[0]; if (m) fillModal(m); } }); });
 
   window.addEventListener('load', drawIcons);
+  applyI18n();
   load();
 })();
 </script>

@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Back office — HERO Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  if (window.tailwind) tailwind.config = { darkMode: 'class', theme: { extend: {
+    colors: { ink: '#09090b', card: '#18181b' },
+    fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] }
+  } } };
+</script>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+<script src="../assets/social-icons.js"></script>
+<script src="../assets/i18n.js"></script>
+<style>
+  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+  .inp { width: 100%; border-radius: .5rem; border: 1px solid #27272a; background: #09090b; padding: .5rem .75rem; font-size: .875rem; color: #f4f4f5; outline: none; }
+  .inp:focus { border-color: rgba(34,211,238,.6); box-shadow: 0 0 0 2px rgba(34,211,238,.15); }
+  .inp.bad { border-color: #f43f5e; }
+  .tab[aria-selected="true"] { background: #27272a; color: #fff; }
+</style>
+</head>
+<body class="min-h-screen bg-ink text-zinc-100 antialiased">
+
+<!-- ============ LOGIN ============ -->
+<section id="view-login" class="grid min-h-screen place-items-center px-4 py-10">
+  <form id="login-form" class="w-full max-w-md rounded-2xl border border-zinc-800 bg-card p-6 shadow-2xl sm:p-8">
+    <div class="flex items-center gap-3">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-500 text-white"><i data-lucide="shield-check" class="h-5 w-5"></i></span>
+      <div><h1 class="font-semibold">Back office</h1><p class="text-xs text-zinc-500">Sign in with a GitHub token to edit the site.</p></div>
+    </div>
+    <label class="mt-6 block"><span class="mb-1 block text-xs text-zinc-400">GitHub token</span>
+      <input id="in-token" type="password" autocomplete="off" required class="inp font-mono" placeholder="github_pat_…"></label>
+    <div class="mt-3 grid grid-cols-3 gap-3">
+      <label class="col-span-2 block"><span class="mb-1 block text-xs text-zinc-400">Repository</span>
+        <input id="in-repo" class="inp font-mono" value="hendrosaragih/HERO-Platform" required></label>
+      <label class="block"><span class="mb-1 block text-xs text-zinc-400">Branch</span>
+        <input id="in-branch" class="inp font-mono" value="main" required></label>
+    </div>
+    <label class="mt-4 flex items-center gap-2 text-sm text-zinc-400"><input id="in-remember" type="checkbox" class="accent-cyan-500"> Remember on this device</label>
+    <p id="login-error" class="mt-3 hidden rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-300"></p>
+    <button id="btn-login" class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-zinc-900 hover:bg-zinc-200 disabled:opacity-60"><i data-lucide="log-in" class="h-4 w-4"></i>Sign in</button>
+    <details class="mt-5 text-xs text-zinc-500">
+      <summary class="cursor-pointer text-zinc-400">How do I get a token?</summary>
+      <ol class="mt-2 list-decimal space-y-1 pl-4">
+        <li>Open <a class="text-cyan-400 underline" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens → Generate new token</a>.</li>
+        <li>Repository access: <b>Only select repositories</b> → this repository.</li>
+        <li>Permissions → Repository → <b>Contents: Read and write</b>.</li>
+        <li>Generate and paste it here. The token stays in this browser only and is sent only to api.github.com.</li>
+      </ol>
+    </details>
+  </form>
+</section>
+
+<!-- ============ APP ============ -->
+<section id="view-app" class="hidden">
+  <header class="sticky top-0 z-30 border-b border-zinc-800 bg-ink/80 backdrop-blur-md">
+    <div class="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4">
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-cyan-400 to-indigo-500 text-white"><i data-lucide="shield-check" class="h-4 w-4"></i></span>
+      <div class="min-w-0">
+        <p class="text-sm font-semibold leading-tight">Back office</p>
+        <p id="who" class="truncate font-mono text-[11px] text-zinc-500"></p>
+      </div>
+      <div class="ml-auto flex items-center gap-2">
+        <span id="dirty" class="hidden rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] text-amber-300">unsaved</span>
+        <a id="lnk-site" target="_blank" rel="noopener" class="hidden items-center gap-1.5 rounded-lg border border-zinc-800 px-3 py-1.5 text-xs hover:border-zinc-600 sm:inline-flex"><i data-lucide="external-link" class="h-3.5 w-3.5"></i>View site</a>
+        <button id="btn-save" disabled class="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-zinc-900 hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-40"><i data-lucide="save" class="h-3.5 w-3.5"></i>Save &amp; publish</button>
+        <button id="btn-logout" class="grid h-8 w-8 place-items-center rounded-lg border border-zinc-800 text-zinc-400 hover:text-white" aria-label="Sign out"><i data-lucide="log-out" class="h-4 w-4"></i></button>
+      </div>
+    </div>
+    <nav class="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 pb-2 text-sm" role="tablist">
+      <button class="tab rounded-md px-3 py-1.5 text-zinc-400" role="tab" data-tab="links" aria-selected="true">Links</button>
+      <button class="tab rounded-md px-3 py-1.5 text-zinc-400" role="tab" data-tab="profile" aria-selected="false">Profile</button>
+      <button class="tab rounded-md px-3 py-1.5 text-zinc-400" role="tab" data-tab="modules" aria-selected="false">Modules</button>
+      <button class="tab rounded-md px-3 py-1.5 text-zinc-400" role="tab" data-tab="json" aria-selected="false">Raw JSON</button>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 py-6">
+    <!-- LINKS -->
+    <div data-panel="links">
+      <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div><h2 class="text-lg font-semibold">Links</h2><p class="text-sm text-zinc-500">Shown as buttons in the “Connect” row, in this order. URLs must start with <code class="font-mono">https://</code> or <code class="font-mono">mailto:</code>.</p></div>
+        <button id="btn-add-link" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-1.5 text-sm hover:border-cyan-500/60"><i data-lucide="plus" class="h-4 w-4"></i>Add link</button>
+      </div>
+      <div id="links-list" class="space-y-2"></div>
+    </div>
+
+    <!-- PROFILE -->
+    <div data-panel="profile" class="hidden space-y-5">
+      <div><h2 class="text-lg font-semibold">Profile</h2><p class="text-sm text-zinc-500">Headline and summary can be written per language; empty languages fall back to English.</p></div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="block"><span class="mb-1 block text-xs text-zinc-400">Full name</span><input id="pf-name" class="inp"></label>
+        <label class="block"><span class="mb-1 block text-xs text-zinc-400">Location</span><input id="pf-location" class="inp"></label>
+      </div>
+      <div class="rounded-2xl border border-zinc-800 bg-card p-4">
+        <div class="mb-3 flex flex-wrap items-center gap-2">
+          <span class="text-xs text-zinc-400">Language</span>
+          <div id="pf-langs" class="flex flex-wrap gap-1"></div>
+        </div>
+        <label class="block"><span class="mb-1 block text-xs text-zinc-400">Headline (role)</span><input id="pf-role" class="inp"></label>
+        <label class="mt-3 block"><span class="mb-1 block text-xs text-zinc-400">Summary</span><textarea id="pf-summary" rows="6" class="inp"></textarea></label>
+      </div>
+      <label class="block"><span class="mb-1 block text-xs text-zinc-400">Core competencies (one per line)</span><textarea id="pf-comp" rows="8" class="inp font-mono text-xs"></textarea></label>
+      <p class="text-xs text-zinc-500">Experience, education, skills, certifications, publications, awards: edit in <b>Raw JSON</b>.</p>
+    </div>
+
+    <!-- MODULES -->
+    <div data-panel="modules" class="hidden">
+      <div class="mb-4"><h2 class="text-lg font-semibold">Modules</h2><p class="text-sm text-zinc-500">Status and timeline of the module cards. Texts per language: edit in Raw JSON.</p></div>
+      <div id="mod-list" class="grid gap-3 sm:grid-cols-2"></div>
+    </div>
+
+    <!-- RAW JSON -->
+    <div data-panel="json" class="hidden space-y-6">
+      <div><h2 class="text-lg font-semibold">Raw JSON</h2><p class="text-sm text-zinc-500">Full control over the data. Click <b>Apply</b> to validate and load it into the editor, then <b>Save &amp; publish</b>.</p></div>
+      <div data-json="profile">
+        <div class="mb-2 flex items-center justify-between"><span class="font-mono text-xs text-zinc-400">profile.json</span><button class="apply inline-flex items-center gap-1 rounded-md border border-zinc-700 px-2.5 py-1 text-xs hover:border-cyan-500/60"><i data-lucide="check" class="h-3.5 w-3.5"></i>Apply</button></div>
+        <textarea rows="18" spellcheck="false" class="inp font-mono text-xs leading-relaxed"></textarea>
+        <p class="err mt-1 hidden text-xs text-rose-400"></p>
+      </div>
+      <div data-json="modules">
+        <div class="mb-2 flex items-center justify-between"><span class="font-mono text-xs text-zinc-400">modules.json</span><button class="apply inline-flex items-center gap-1 rounded-md border border-zinc-700 px-2.5 py-1 text-xs hover:border-cyan-500/60"><i data-lucide="check" class="h-3.5 w-3.5"></i>Apply</button></div>
+        <textarea rows="18" spellcheck="false" class="inp font-mono text-xs leading-relaxed"></textarea>
+        <p class="err mt-1 hidden text-xs text-rose-400"></p>
+      </div>
+    </div>
+  </main>
+</section>
+
+<div id="toast" class="pointer-events-none fixed inset-x-0 bottom-4 z-50 hidden px-4">
+  <div class="pointer-events-auto mx-auto max-w-md rounded-xl border border-zinc-700 bg-card px-4 py-3 text-sm shadow-2xl"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var drawIcons = function () { if (window.lucide) window.lucide.createIcons(); };
+  var ICONS = window.SOCIAL_ICONS || {};
+  var LANGS = window.I18N_LANGS || [['en', 'English']];
+  var FILES = { profile: 'apps/web/public/profile.json', modules: 'apps/web/public/modules.json' };
+  var STORE = 'hero_admin';
+
+  var S = { token: '', owner: '', repo: '', branch: 'main', files: {}, lang: 'en' };
+
+  /* ---------- toast ---------- */
+  var toastTimer;
+  function toast(html, kind) {
+    var box = $('#toast'), inner = box.firstElementChild;
+    inner.className = 'pointer-events-auto mx-auto max-w-md rounded-xl border px-4 py-3 text-sm shadow-2xl ' +
+      (kind === 'err' ? 'border-rose-500/40 bg-rose-950 text-rose-200' : kind === 'ok' ? 'border-emerald-500/40 bg-emerald-950 text-emerald-200' : 'border-zinc-700 bg-card');
+    inner.innerHTML = html;
+    box.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { box.classList.add('hidden'); }, kind === 'err' ? 9000 : 6000);
+  }
+
+  /* ---------- GitHub API ---------- */
+  function b64enc(str) {
+    var bytes = new TextEncoder().encode(str), bin = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+  function b64dec(b64) {
+    var bin = atob(String(b64).replace(/\s/g, '')), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function gh(path, opts) {
+    opts = opts || {};
+    var headers = { Authorization: 'Bearer ' + S.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+    if (opts.body) headers['Content-Type'] = 'application/json';
+    return fetch('https://api.github.com' + path, { method: opts.method || 'GET', headers: headers, body: opts.body, cache: 'no-store' })
+      .then(function (r) {
+        return r.text().then(function (txt) {
+          var data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
+          if (!r.ok) { var err = new Error((data && data.message) || ('HTTP ' + r.status)); err.status = r.status; throw err; }
+          return data;
+        });
+      });
+  }
+  var repoPath = function () { return '/repos/' + encodeURIComponent(S.owner) + '/' + encodeURIComponent(S.repo); };
+  function loadFile(key) {
+    return gh(repoPath() + '/contents/' + FILES[key] + '?ref=' + encodeURIComponent(S.branch)).then(function (f) {
+      var data = JSON.parse(b64dec(f.content));
+      // Baseline = normalized form, so formatting differences don't count as unsaved changes
+      S.files[key] = { sha: f.sha, data: data, orig: '' };
+      S.files[key].orig = serialize(key);
+    });
+  }
+  function serialize(key) { return JSON.stringify(S.files[key].data, null, 2) + '\n'; }
+
+  /* ---------- login ---------- */
+  function saveSession(remember) {
+    var v = JSON.stringify({ token: S.token, repo: S.owner + '/' + S.repo, branch: S.branch });
+    try {
+      sessionStorage.setItem(STORE, v);
+      if (remember) localStorage.setItem(STORE, v); else localStorage.removeItem(STORE);
+    } catch (e) {}
+  }
+  function readSession() {
+    try { return JSON.parse(sessionStorage.getItem(STORE) || localStorage.getItem(STORE) || 'null'); } catch (e) { return null; }
+  }
+  function signIn(token, repo, branch, remember) {
+    var parts = String(repo).trim().split('/');
+    if (parts.length !== 2) return Promise.reject(new Error('Repository must be "owner/name".'));
+    S.token = String(token).trim(); S.owner = parts[0]; S.repo = parts[1]; S.branch = String(branch).trim() || 'main';
+    return Promise.all([gh(repoPath()), gh('/user').catch(function () { return null; })]).then(function (res) {
+      var repoInfo = res[0], user = res[1];
+      if (repoInfo.permissions && repoInfo.permissions.push === false) throw new Error('This account cannot push to ' + repo + '.');
+      return Promise.all([loadFile('profile'), loadFile('modules')]).then(function () {
+        saveSession(remember);
+        $('#who').textContent = (user ? '@' + user.login + ' · ' : '') + S.owner + '/' + S.repo + ' @ ' + S.branch;
+        var site = 'https://' + S.owner.toLowerCase() + '.github.io/' + S.repo + '/';
+        $('#lnk-site').href = site; $('#lnk-site').classList.remove('hidden'); $('#lnk-site').classList.add('sm:inline-flex');
+        $('#view-login').classList.add('hidden'); $('#view-app').classList.remove('hidden');
+        renderAll(); drawIcons();
+      });
+    });
+  }
+  function signOut() {
+    try { sessionStorage.removeItem(STORE); localStorage.removeItem(STORE); } catch (e) {}
+    location.reload();
+  }
+
+  $('#login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = $('#btn-login'), errBox = $('#login-error');
+    btn.disabled = true; errBox.classList.add('hidden');
+    signIn($('#in-token').value, $('#in-repo').value, $('#in-branch').value, $('#in-remember').checked)
+      .catch(function (err) {
+        errBox.textContent = err.status === 401 ? 'Invalid or expired token.' : err.status === 404 ? 'Repository or files not found (check the repo name and token access).' : err.message;
+        errBox.classList.remove('hidden');
+      })
+      .then(function () { btn.disabled = false; });
+  });
+
+  /* ---------- dirty state ---------- */
+  function isDirty() { return Object.keys(S.files).some(function (k) { return serialize(k) !== S.files[k].orig; }); }
+  function linksValid() { return getLinks().every(function (l) { return /^(https:\/\/|mailto:)\S+$/i.test(String(l.url || '')); }); }
+  function refreshDirty() {
+    var d = isDirty();
+    $('#dirty').classList.toggle('hidden', !d);
+    $('#btn-save').disabled = !d;
+  }
+  window.addEventListener('beforeunload', function (e) { if (S.files.profile && isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* ---------- tabs ---------- */
+  $$('[data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var tab = b.getAttribute('data-tab');
+      $$('[data-tab]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+      $$('[data-panel]').forEach(function (p) { p.classList.toggle('hidden', p.getAttribute('data-panel') !== tab); });
+      if (tab === 'json') renderJSON();
+    });
+  });
+
+  /* ---------- LINKS ---------- */
+  function getLinks() {
+    var p = S.files.profile.data;
+    if (!Array.isArray(p.links)) p.links = [];
+    // migrate legacy [["Label","url"]] entries
+    p.links = p.links.map(function (l) { return Array.isArray(l) ? { label: l[0], icon: String(l[0] || '').toLowerCase(), url: l[1] } : l; });
+    return p.links;
+  }
+  var iconOptions = Object.keys(ICONS).map(function (k) { return '<option value="' + k + '">' + esc(ICONS[k].label) + '</option>'; }).join('') + '<option value="__custom">Custom image URL…</option>';
+  function renderLinks() {
+    var links = getLinks();
+    if (!links.length) { $('#links-list').innerHTML = '<p class="rounded-xl border border-dashed border-zinc-800 p-6 text-center text-sm text-zinc-500">No links yet. Click “Add link”.</p>'; return; }
+    $('#links-list').innerHTML = links.map(function (l, i) {
+      var custom = /^https:\/\//i.test(String(l.icon || ''));
+      var urlOk = /^(https:\/\/|mailto:)\S+$/i.test(String(l.url || ''));
+      return '<div class="flex flex-wrap items-center gap-2 rounded-xl border border-zinc-800 bg-card p-3' + (l.hidden ? ' opacity-50' : '') + '" data-i="' + i + '">'
+        + '<span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-zinc-800 bg-ink text-zinc-200">' + window.socialIconHTML(l.icon, 'h-4 w-4') + '</span>'
+        + '<select data-f="icon" class="inp w-40 shrink-0">' + iconOptions + '</select>'
+        + (custom ? '<input data-f="iconUrl" class="inp w-48 flex-1 font-mono text-xs" placeholder="https://…/icon.svg" value="' + esc(l.icon) + '">' : '')
+        + '<input data-f="label" class="inp w-36 flex-1" placeholder="Label" value="' + esc(l.label) + '">'
+        + '<input data-f="url" class="inp min-w-[14rem] flex-[2] font-mono text-xs' + (urlOk ? '' : ' bad') + '" placeholder="https://…" value="' + esc(l.url) + '">'
+        + '<div class="flex shrink-0 items-center gap-1">'
+        + '<button data-act="toggle" title="' + (l.hidden ? 'Show' : 'Hide') + '" class="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white"><i data-lucide="' + (l.hidden ? 'eye-off' : 'eye') + '" class="h-4 w-4"></i></button>'
+        + '<button data-act="up" title="Move up" class="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white"' + (i === 0 ? ' disabled' : '') + '><i data-lucide="arrow-up" class="h-4 w-4"></i></button>'
+        + '<button data-act="down" title="Move down" class="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white"' + (i === links.length - 1 ? ' disabled' : '') + '><i data-lucide="arrow-down" class="h-4 w-4"></i></button>'
+        + '<button data-act="del" title="Delete" class="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-rose-500/10 hover:text-rose-400"><i data-lucide="trash-2" class="h-4 w-4"></i></button>'
+        + '</div></div>';
+    }).join('');
+    $$('#links-list [data-i]').forEach(function (row) {
+      var l = links[+row.getAttribute('data-i')];
+      $('select[data-f="icon"]', row).value = /^https:\/\//i.test(String(l.icon || '')) ? '__custom' : (ICONS[l.icon] ? l.icon : 'link');
+    });
+    drawIcons();
+  }
+  $('#links-list').addEventListener('input', function (e) {
+    var row = e.target.closest('[data-i]'); if (!row) return;
+    var l = getLinks()[+row.getAttribute('data-i')], f = e.target.getAttribute('data-f');
+    if (f === 'label') l.label = e.target.value;
+    if (f === 'url') { l.url = e.target.value.trim(); e.target.classList.toggle('bad', !/^(https:\/\/|mailto:)\S+$/i.test(l.url)); }
+    if (f === 'iconUrl') { l.icon = e.target.value.trim(); }
+    refreshDirty();
+  });
+  $('#links-list').addEventListener('change', function (e) {
+    var row = e.target.closest('[data-i]'); if (!row) return;
+    var l = getLinks()[+row.getAttribute('data-i')];
+    if (e.target.getAttribute('data-f') === 'icon') {
+      var prevLabel = ICONS[l.icon] && ICONS[l.icon].label;
+      l.icon = e.target.value === '__custom' ? 'https://' : e.target.value;
+      if (ICONS[l.icon] && (!l.label || l.label === prevLabel)) l.label = ICONS[l.icon].label;
+      renderLinks(); refreshDirty();
+    }
+    if (e.target.getAttribute('data-f') === 'iconUrl') renderLinks();
+  });
+  $('#links-list').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var links = getLinks(), i = +b.closest('[data-i]').getAttribute('data-i'), act = b.getAttribute('data-act');
+    if (act === 'del') links.splice(i, 1);
+    if (act === 'up' && i > 0) links.splice(i - 1, 0, links.splice(i, 1)[0]);
+    if (act === 'down' && i < links.length - 1) links.splice(i + 1, 0, links.splice(i, 1)[0]);
+    if (act === 'toggle') { if (links[i].hidden) delete links[i].hidden; else links[i].hidden = true; }
+    renderLinks(); refreshDirty();
+  });
+  $('#btn-add-link').addEventListener('click', function () {
+    getLinks().push({ label: '', icon: 'link', url: 'https://' });
+    renderLinks(); refreshDirty();
+    var rows = $$('#links-list [data-i]'); var last = rows[rows.length - 1];
+    if (last) $('select[data-f="icon"]', last).focus();
+  });
+
+  /* ---------- PROFILE ---------- */
+  function asLocalized(obj, key) {
+    if (!obj[key] || typeof obj[key] !== 'object' || Array.isArray(obj[key])) obj[key] = { en: obj[key] || '' };
+    return obj[key];
+  }
+  function renderProfile() {
+    var p = S.files.profile.data;
+    $('#pf-name').value = p.name || '';
+    $('#pf-location').value = typeof p.location === 'string' ? p.location : (p.location && p.location.en) || '';
+    $('#pf-comp').value = (Array.isArray(p.competencies) ? p.competencies : []).join('\n');
+    $('#pf-langs').innerHTML = LANGS.map(function (l) {
+      var on = l[0] === S.lang;
+      return '<button type="button" data-lang="' + l[0] + '" class="rounded-md px-2.5 py-1 font-mono text-xs ' + (on ? 'bg-cyan-500/15 text-cyan-300' : 'text-zinc-400 hover:bg-zinc-800') + '">' + l[0] + '</button>';
+    }).join('');
+    var role = asLocalized(p, 'role'), sum = asLocalized(p, 'summary');
+    $('#pf-role').value = role[S.lang] || ''; $('#pf-role').placeholder = S.lang === 'en' ? '' : (role.en || '');
+    $('#pf-summary').value = sum[S.lang] || ''; $('#pf-summary').placeholder = S.lang === 'en' ? '' : (sum.en || '');
+  }
+  $('#pf-langs').addEventListener('click', function (e) { var b = e.target.closest('[data-lang]'); if (b) { S.lang = b.getAttribute('data-lang'); renderProfile(); } });
+  function setLocalized(obj, key, val) {
+    var o = asLocalized(obj, key);
+    if (val === '' && S.lang !== 'en') delete o[S.lang]; else o[S.lang] = val;
+  }
+  $('#pf-name').addEventListener('input', function (e) { S.files.profile.data.name = e.target.value; refreshDirty(); });
+  $('#pf-location').addEventListener('input', function (e) { S.files.profile.data.location = e.target.value; refreshDirty(); });
+  $('#pf-role').addEventListener('input', function (e) { setLocalized(S.files.profile.data, 'role', e.target.value); refreshDirty(); });
+  $('#pf-summary').addEventListener('input', function (e) { setLocalized(S.files.profile.data, 'summary', e.target.value); refreshDirty(); });
+  $('#pf-comp').addEventListener('input', function (e) {
+    S.files.profile.data.competencies = e.target.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean); refreshDirty();
+  });
+
+  /* ---------- MODULES ---------- */
+  var STATUSES = [['live', 'Live'], ['soon', 'Coming Soon'], ['planned', 'Planned'], ['idea', 'Idea']];
+  function renderModules() {
+    var mods = (S.files.modules.data.modules = Array.isArray(S.files.modules.data.modules) ? S.files.modules.data.modules : []);
+    var name = function (m) { return m.name && typeof m.name === 'object' ? (m.name.en || '') : (m.name || m.id); };
+    $('#mod-list').innerHTML = mods.map(function (m, i) {
+      return '<div class="rounded-xl border border-zinc-800 bg-card p-4" data-m="' + i + '">'
+        + '<p class="font-semibold">' + esc(name(m)) + ' <span class="font-mono text-[11px] text-zinc-500">#' + esc(m.id) + '</span></p>'
+        + '<div class="mt-3 grid grid-cols-2 gap-2">'
+        + '<label class="block"><span class="mb-1 block text-[11px] text-zinc-500">Status</span><select data-f="status" class="inp">' + STATUSES.map(function (s) { return '<option value="' + s[0] + '"' + (m.status === s[0] ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label>'
+        + '<label class="block"><span class="mb-1 block text-[11px] text-zinc-500">Phase</span><input data-f="phase" type="number" min="0" max="9" class="inp" value="' + esc(m.phase) + '"></label>'
+        + '<label class="block"><span class="mb-1 block text-[11px] text-zinc-500">Start</span><input data-f="start" type="month" class="inp" value="' + esc(m.start) + '"></label>'
+        + '<label class="block"><span class="mb-1 block text-[11px] text-zinc-500">End</span><input data-f="end" type="month" class="inp" value="' + esc(m.end) + '"></label>'
+        + '</div></div>';
+    }).join('') || '<p class="text-sm text-zinc-500">No modules.</p>';
+  }
+  $('#mod-list').addEventListener('input', function (e) {
+    var card = e.target.closest('[data-m]'); if (!card) return;
+    var m = S.files.modules.data.modules[+card.getAttribute('data-m')], f = e.target.getAttribute('data-f');
+    m[f] = f === 'phase' ? (e.target.value === '' ? null : +e.target.value) : e.target.value;
+    refreshDirty();
+  });
+
+  /* ---------- RAW JSON ---------- */
+  function renderJSON() {
+    $$('[data-json]').forEach(function (box) {
+      var k = box.getAttribute('data-json');
+      $('textarea', box).value = serialize(k);
+      $('textarea', box).classList.remove('bad'); $('.err', box).classList.add('hidden');
+    });
+  }
+  $$('[data-json]').forEach(function (box) {
+    var k = box.getAttribute('data-json');
+    $('.apply', box).addEventListener('click', function () {
+      try {
+        var data = JSON.parse($('textarea', box).value);
+        if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Top level must be an object.');
+        S.files[k].data = data;
+        $('textarea', box).classList.remove('bad'); $('.err', box).classList.add('hidden');
+        renderAll(); refreshDirty();
+        toast('Applied ' + esc(k) + '.json to the editor. Remember to Save &amp; publish.', 'ok');
+      } catch (err) {
+        $('textarea', box).classList.add('bad');
+        $('.err', box).textContent = 'Invalid JSON: ' + err.message; $('.err', box).classList.remove('hidden');
+      }
+    });
+  });
+
+  /* ---------- SAVE ---------- */
+  function saveFile(key) {
+    var f = S.files[key], text = serialize(key);
+    if (text === f.orig) return Promise.resolve(false);
+    return gh(repoPath() + '/contents/' + FILES[key], {
+      method: 'PUT',
+      body: JSON.stringify({ message: 'content: update ' + key + '.json via back office', content: b64enc(text), sha: f.sha, branch: S.branch })
+    }).then(function (res) { f.sha = res.content.sha; f.orig = text; return true; });
+  }
+  $('#btn-save').addEventListener('click', function () {
+    if (!linksValid()) { toast('Fix the highlighted link URLs first (must start with https:// or mailto:).', 'err'); $('[data-tab="links"]').click(); return; }
+    var btn = $('#btn-save'); btn.disabled = true;
+    // sequential: two commits on the same branch must not race
+    saveFile('profile').then(function (a) { return saveFile('modules').then(function (b) { return a || b; }); })
+      .then(function (changed) {
+        refreshDirty();
+        if (changed) toast('Saved to GitHub. The site redeploys in about a minute — <a class="underline" target="_blank" rel="noopener" href="https://github.com/' + esc(S.owner) + '/' + esc(S.repo) + '/actions">view deploy</a>.', 'ok');
+      })
+      .catch(function (err) {
+        refreshDirty();
+        var msg = err.status === 409 || err.status === 422 ? 'The file changed on GitHub since you loaded it. Copy your changes, reload the page, and apply them again.'
+          : err.status === 403 || err.status === 404 ? 'The token is not allowed to write to this repository (needs Contents: Read and write).'
+          : err.status === 401 ? 'Token expired or revoked. Sign in again.' : err.message;
+        toast(esc(msg), 'err');
+      });
+  });
+
+  function renderAll() { renderLinks(); renderProfile(); renderModules(); refreshDirty(); }
+
+  $('#btn-logout').addEventListener('click', function () {
+    if (isDirty() && !window.confirm('Discard unsaved changes and sign out?')) return;
+    signOut();
+  });
+
+  // Resume an existing session
+  var sess = readSession();
+  if (sess && sess.token) {
+    $('#in-repo').value = sess.repo || $('#in-repo').value; $('#in-branch').value = sess.branch || 'main';
+    $('#btn-login').disabled = true;
+    var remembered = false; try { remembered = !!localStorage.getItem(STORE); } catch (e) {}
+    signIn(sess.token, sess.repo, sess.branch, remembered)
+      .catch(function () { try { sessionStorage.removeItem(STORE); localStorage.removeItem(STORE); } catch (e) {} })
+      .then(function () { $('#btn-login').disabled = false; });
+  }
+  window.addEventListener('load', drawIcons);
+})();
+</script>
+</body>
+</html>
