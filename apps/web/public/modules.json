@@ -2,9 +2,51 @@
   "updated": "2026-12-15",
   "modules": [
     {
-      "id": "profile", "icon": "user-round", "preview": "profile",
-      "status": "live", "phase": 1, "start": "2027-01", "end": "2027-03",
-      "name": { "en": "Profile / Resume", "id": "Profil / Resume", "zh": "个人简介 / 简历", "es": "Perfil / Currículum", "de": "Profil / Lebenslauf", "fr": "Profil / CV", "ja": "プロフィール / 履歴書" },
+      "id": "kaleidoscope",
+      "icon": "images",
+      "preview": "gallery",
+      "status": "live",
+      "phase": null,
+      "start": null,
+      "end": null,
+      "featured": true,
+      "name": {
+        "en": "Kaleidoscope"
+      },
+      "tagline": {
+        "en": "A photo gallery of moments, places and projects — curated from the back office.",
+        "id": "Galeri foto momen, tempat, dan proyek — dikurasi dari back office.",
+        "zh": "记录时刻、地点与项目的相册——由后台精选。",
+        "es": "Una galería de momentos, lugares y proyectos, curada desde el back office.",
+        "de": "Eine Fotogalerie mit Momenten, Orten und Projekten – kuratiert im Backoffice.",
+        "fr": "Une galerie de moments, de lieux et de projets — gérée depuis le back-office.",
+        "ja": "瞬間・場所・プロジェクトのフォトギャラリー。管理画面から更新されます。"
+      },
+      "features": {
+        "en": [
+          "Photo uploads from the back office",
+          "Captions & dates",
+          "Full-screen lightbox"
+        ]
+      }
+    },
+    {
+      "id": "profile",
+      "icon": "user-round",
+      "preview": "profile",
+      "status": "live",
+      "phase": 1,
+      "start": "2027-01",
+      "end": "2027-03",
+      "name": {
+        "en": "Profile / Resume",
+        "id": "Profil / Resume",
+        "zh": "个人简介 / 简历",
+        "es": "Perfil / Currículum",
+        "de": "Profil / Lebenslauf",
+        "fr": "Profil / CV",
+        "ja": "プロフィール / 履歴書"
+      },
       "tagline": {
         "en": "Public resume page with JSON & PDF export. Phase 1 adds a Profile API, database, and admin CRUD.",
         "id": "Halaman CV publik dengan export JSON & PDF. Fase 1 menambah Profile API, database, dan CRUD admin.",
@@ -15,19 +57,67 @@
         "ja": "JSON・PDF エクスポート対応の公開履歴書ページ。フェーズ1で Profile API、データベース、管理画面を追加します。"
       },
       "features": {
-        "en": ["Public profile page", "JSON export & Print/PDF", "Back office for links & content", "Profile API + PostgreSQL (Phase 1)"],
-        "id": ["Halaman profil publik", "Export JSON & Cetak/PDF", "Back office untuk link & konten", "Profile API + PostgreSQL (Fase 1)"],
-        "zh": ["公开个人主页", "JSON 导出与打印/PDF", "链接与内容后台管理", "Profile API + PostgreSQL（第一阶段）"],
-        "es": ["Página de perfil pública", "Exportación JSON e Imprimir/PDF", "Back office para enlaces y contenido", "Profile API + PostgreSQL (Fase 1)"],
-        "de": ["Öffentliche Profilseite", "JSON-Export & Drucken/PDF", "Backoffice für Links & Inhalte", "Profile API + PostgreSQL (Phase 1)"],
-        "fr": ["Page de profil publique", "Export JSON & Impression/PDF", "Back-office pour liens et contenu", "Profile API + PostgreSQL (Phase 1)"],
-        "ja": ["公開プロフィールページ", "JSON エクスポートと印刷/PDF", "リンクとコンテンツの管理画面", "Profile API + PostgreSQL（フェーズ1）"]
+        "en": [
+          "Public profile page",
+          "JSON export & Print/PDF",
+          "Back office for links & content",
+          "Profile API + PostgreSQL (Phase 1)"
+        ],
+        "id": [
+          "Halaman profil publik",
+          "Export JSON & Cetak/PDF",
+          "Back office untuk link & konten",
+          "Profile API + PostgreSQL (Fase 1)"
+        ],
+        "zh": [
+          "公开个人主页",
+          "JSON 导出与打印/PDF",
+          "链接与内容后台管理",
+          "Profile API + PostgreSQL（第一阶段）"
+        ],
+        "es": [
+          "Página de perfil pública",
+          "Exportación JSON e Imprimir/PDF",
+          "Back office para enlaces y contenido",
+          "Profile API + PostgreSQL (Fase 1)"
+        ],
+        "de": [
+          "Öffentliche Profilseite",
+          "JSON-Export & Drucken/PDF",
+          "Backoffice für Links & Inhalte",
+          "Profile API + PostgreSQL (Phase 1)"
+        ],
+        "fr": [
+          "Page de profil publique",
+          "Export JSON & Impression/PDF",
+          "Back-office pour liens et contenu",
+          "Profile API + PostgreSQL (Phase 1)"
+        ],
+        "ja": [
+          "公開プロフィールページ",
+          "JSON エクスポートと印刷/PDF",
+          "リンクとコンテンツの管理画面",
+          "Profile API + PostgreSQL（フェーズ1）"
+        ]
       }
     },
     {
-      "id": "chatbot", "icon": "bot", "preview": "chat",
-      "status": "planned", "phase": 3, "start": "2027-07", "end": "2027-12",
-      "name": { "en": "AI Chatbot: Ask My Resume", "id": "AI Chatbot: Tanya-Resume", "zh": "AI 聊天机器人：简历问答", "es": "Chatbot IA: Pregúntale al CV", "de": "KI-Chatbot: Frag den Lebenslauf", "fr": "Chatbot IA : Interrogez le CV", "ja": "AIチャットボット：履歴書に質問" },
+      "id": "chatbot",
+      "icon": "bot",
+      "preview": "chat",
+      "status": "planned",
+      "phase": 3,
+      "start": "2027-07",
+      "end": "2027-12",
+      "name": {
+        "en": "AI Chatbot: Ask My Resume",
+        "id": "AI Chatbot: Tanya-Resume",
+        "zh": "AI 聊天机器人：简历问答",
+        "es": "Chatbot IA: Pregúntale al CV",
+        "de": "KI-Chatbot: Frag den Lebenslauf",
+        "fr": "Chatbot IA : Interrogez le CV",
+        "ja": "AIチャットボット：履歴書に質問"
+      },
       "tagline": {
         "en": "Ask anything about experience and skills — answered by RAG over the profile data.",
         "id": "Tanyakan apa saja tentang pengalaman & keahlian — dijawab oleh RAG di atas data profil.",
@@ -38,19 +128,60 @@
         "ja": "経験やスキルについて何でも質問できます。プロフィールデータ上の RAG が回答します。"
       },
       "features": {
-        "en": ["RAG with pgvector", "n8n workflow orchestration", "Use cases: Financial & Travel Planner"],
-        "id": ["RAG dengan pgvector", "Orkestrasi workflow n8n", "Use case: Financial & Travel Planner"],
-        "zh": ["基于 pgvector 的 RAG", "n8n 工作流编排", "用例：理财与旅行规划"],
-        "es": ["RAG con pgvector", "Orquestación de flujos con n8n", "Casos de uso: planificador financiero y de viajes"],
-        "de": ["RAG mit pgvector", "Workflow-Orchestrierung mit n8n", "Anwendungsfälle: Finanz- & Reiseplaner"],
-        "fr": ["RAG avec pgvector", "Orchestration de workflows n8n", "Cas d'usage : planificateur financier et de voyage"],
-        "ja": ["pgvector による RAG", "n8n ワークフローのオーケストレーション", "ユースケース：資産・旅行プランナー"]
+        "en": [
+          "RAG with pgvector",
+          "n8n workflow orchestration",
+          "Use cases: Financial & Travel Planner"
+        ],
+        "id": [
+          "RAG dengan pgvector",
+          "Orkestrasi workflow n8n",
+          "Use case: Financial & Travel Planner"
+        ],
+        "zh": [
+          "基于 pgvector 的 RAG",
+          "n8n 工作流编排",
+          "用例：理财与旅行规划"
+        ],
+        "es": [
+          "RAG con pgvector",
+          "Orquestación de flujos con n8n",
+          "Casos de uso: planificador financiero y de viajes"
+        ],
+        "de": [
+          "RAG mit pgvector",
+          "Workflow-Orchestrierung mit n8n",
+          "Anwendungsfälle: Finanz- & Reiseplaner"
+        ],
+        "fr": [
+          "RAG avec pgvector",
+          "Orchestration de workflows n8n",
+          "Cas d'usage : planificateur financier et de voyage"
+        ],
+        "ja": [
+          "pgvector による RAG",
+          "n8n ワークフローのオーケストレーション",
+          "ユースケース：資産・旅行プランナー"
+        ]
       }
     },
     {
-      "id": "pesan", "icon": "mail", "preview": "message",
-      "status": "soon", "phase": 4, "start": "2028-01", "end": "2028-06",
-      "name": { "en": "Leave a Message", "id": "Titip Pesan", "zh": "留言", "es": "Deja un mensaje", "de": "Nachricht hinterlassen", "fr": "Laisser un message", "ja": "メッセージを残す" },
+      "id": "pesan",
+      "icon": "mail",
+      "preview": "message",
+      "status": "soon",
+      "phase": 4,
+      "start": "2028-01",
+      "end": "2028-06",
+      "name": {
+        "en": "Leave a Message",
+        "id": "Titip Pesan",
+        "zh": "留言",
+        "es": "Deja un mensaje",
+        "de": "Nachricht hinterlassen",
+        "fr": "Laisser un message",
+        "ja": "メッセージを残す"
+      },
       "tagline": {
         "en": "Visitors leave a message; it is moderated, then delivered instantly or on a schedule.",
         "id": "Pengunjung menitipkan pesan; dimoderasi lalu dikirim langsung atau terjadwal.",
@@ -61,19 +192,64 @@
         "ja": "訪問者がメッセージを残し、モデレーション後に即時または予約配信されます。"
       },
       "features": {
-        "en": ["Message moderation", "Email / WhatsApp / Telegram notifications", "Scheduled messages"],
-        "id": ["Moderasi pesan", "Notifikasi email / WA / Telegram", "Pesan terjadwal"],
-        "zh": ["留言审核", "邮件 / WhatsApp / Telegram 通知", "定时消息"],
-        "es": ["Moderación de mensajes", "Notificaciones por email / WhatsApp / Telegram", "Mensajes programados"],
-        "de": ["Nachrichtenmoderation", "Benachrichtigung per E-Mail / WhatsApp / Telegram", "Geplante Nachrichten"],
-        "fr": ["Modération des messages", "Notifications e-mail / WhatsApp / Telegram", "Messages programmés"],
-        "ja": ["メッセージのモデレーション", "メール / WhatsApp / Telegram 通知", "予約メッセージ"]
+        "en": [
+          "Message moderation",
+          "Email / WhatsApp / Telegram notifications",
+          "Scheduled messages"
+        ],
+        "id": [
+          "Moderasi pesan",
+          "Notifikasi email / WA / Telegram",
+          "Pesan terjadwal"
+        ],
+        "zh": [
+          "留言审核",
+          "邮件 / WhatsApp / Telegram 通知",
+          "定时消息"
+        ],
+        "es": [
+          "Moderación de mensajes",
+          "Notificaciones por email / WhatsApp / Telegram",
+          "Mensajes programados"
+        ],
+        "de": [
+          "Nachrichtenmoderation",
+          "Benachrichtigung per E-Mail / WhatsApp / Telegram",
+          "Geplante Nachrichten"
+        ],
+        "fr": [
+          "Modération des messages",
+          "Notifications e-mail / WhatsApp / Telegram",
+          "Messages programmés"
+        ],
+        "ja": [
+          "メッセージのモデレーション",
+          "メール / WhatsApp / Telegram 通知",
+          "予約メッセージ"
+        ]
+      },
+      "form": {
+        "provider": "",
+        "endpoint": ""
       }
     },
     {
-      "id": "saham", "icon": "trending-up", "preview": "stocks",
-      "status": "planned", "phase": 4, "start": "2028-01", "end": "2028-06",
-      "name": { "en": "IDX Stock Journal", "id": "Jurnal Saham IDX", "zh": "IDX 股票日志", "es": "Diario de acciones IDX", "de": "IDX-Aktienjournal", "fr": "Journal boursier IDX", "ja": "IDX 株式ジャーナル" },
+      "id": "saham",
+      "icon": "trending-up",
+      "preview": "stocks",
+      "status": "planned",
+      "phase": 4,
+      "start": "2028-01",
+      "end": "2028-06",
+      "name": {
+        "en": "IDX Stock Journal",
+        "id": "Jurnal Saham IDX",
+        "zh": "IDX 股票日志",
+        "es": "Diario de acciones IDX",
+        "de": "IDX-Aktienjournal",
+        "fr": "Journal boursier IDX",
+        "ja": "IDX 株式ジャーナル"
+      },
       "tagline": {
         "en": "Trading journal for the Indonesia Stock Exchange (IDX) with a performance dashboard and price alerts.",
         "id": "Jurnal trading saham IDX dengan dashboard performa dan alert harga.",
@@ -84,13 +260,41 @@
         "ja": "インドネシア証券取引所（IDX）向けトレード日誌。パフォーマンスダッシュボードと価格アラート付き。"
       },
       "features": {
-        "en": ["IDX stock journal integration", "Portfolio dashboard", "Price & volume alerts"],
-        "id": ["Integrasi jurnal saham IDX", "Dashboard portofolio", "Alert harga & volume"],
-        "zh": ["IDX 股票日志集成", "投资组合看板", "价格与成交量提醒"],
-        "es": ["Integración del diario de acciones IDX", "Panel de cartera", "Alertas de precio y volumen"],
-        "de": ["Integration des IDX-Aktienjournals", "Portfolio-Dashboard", "Preis- & Volumenalarme"],
-        "fr": ["Intégration du journal boursier IDX", "Tableau de bord du portefeuille", "Alertes de prix et de volume"],
-        "ja": ["IDX 株式ジャーナル連携", "ポートフォリオダッシュボード", "価格・出来高アラート"]
+        "en": [
+          "IDX stock journal integration",
+          "Portfolio dashboard",
+          "Price & volume alerts"
+        ],
+        "id": [
+          "Integrasi jurnal saham IDX",
+          "Dashboard portofolio",
+          "Alert harga & volume"
+        ],
+        "zh": [
+          "IDX 股票日志集成",
+          "投资组合看板",
+          "价格与成交量提醒"
+        ],
+        "es": [
+          "Integración del diario de acciones IDX",
+          "Panel de cartera",
+          "Alertas de precio y volumen"
+        ],
+        "de": [
+          "Integration des IDX-Aktienjournals",
+          "Portfolio-Dashboard",
+          "Preis- & Volumenalarme"
+        ],
+        "fr": [
+          "Intégration du journal boursier IDX",
+          "Tableau de bord du portefeuille",
+          "Alertes de prix et de volume"
+        ],
+        "ja": [
+          "IDX 株式ジャーナル連携",
+          "ポートフォリオダッシュボード",
+          "価格・出来高アラート"
+        ]
       }
     }
   ]

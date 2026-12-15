@@ -1,5 +1,6 @@
 {
   "name": "Hendro Pratama Saragih, S.Kom., M.Kom.",
+  "avatar": "assets/avatar.svg",
   "role": {
     "en": "AI & Data Engineer | Generative AI, MLOps & Cloud-Native Infrastructure",
     "id": "AI & Data Engineer | Generative AI, MLOps & Infrastruktur Cloud-Native",
@@ -30,6 +31,11 @@
       "label": "Medium",
       "icon": "medium",
       "url": "https://hendrosaragih.medium.com/"
+    },
+    {
+      "label": "X (Twitter)",
+      "icon": "x",
+      "url": "https://x.com/SaragihHendro"
     }
   ],
   "summary": {
@@ -164,6 +170,45 @@
           ]
         }
       ]
+    },
+    {
+      "company": "Telkom Indonesia",
+      "period": "Aug 2020 – Dec 2020",
+      "roles": [
+        {
+          "title": "Software Quality Assurance (contract)",
+          "period": "",
+          "bullets": [
+            "Tested web applications, including Selenium-based automation testing for Digiclinic.id."
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Vallet",
+      "period": "May 2019 – Aug 2019",
+      "roles": [
+        {
+          "title": "Software Developer Intern",
+          "period": "",
+          "bullets": [
+            "Built an ordering-management application as the internship project."
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Telkom University",
+      "period": "2018 – 2019",
+      "roles": [
+        {
+          "title": "Teaching & Laboratory Assistant",
+          "period": "",
+          "bullets": [
+            "Assisted courses and laboratory sessions for informatics students."
+          ]
+        }
+      ]
     }
   ],
   "education": [
@@ -191,8 +236,9 @@
     "33+ certifications in total on LinkedIn"
   ],
   "publications": [
-    "Saragih, H.P., Sitanggang, I.S., & Rahmawan, H. (2026). Analysis of PM2.5 Pollutant Sources in Jakarta Using Deep Learning Models and Back Trajectory Approach. IJEECS 43(1), 325–334. DOI 10.11591/ijeecs.v43.i1.pp325-334",
-    "Patent: MoSV-1D (Momentum Conservation Saint-Venant 1 Dimensional), issued May 2020"
+    "Saragih, H.P., Sitanggang, I.S., & Rahmawan, H. (2026). Analysis of PM2.5 Pollutant Sources in Jakarta Using Deep Learning Models and Back Trajectory Approach. Indonesian Journal of Electrical Engineering and Computer Science (IJEECS) 43(1), 325–334. DOI 10.11591/ijeecs.v43.i1.pp325-334",
+    "Master's thesis (IPB University, 2026): Analisis Sumber Polutan PM2.5 di Jakarta menggunakan Model Deep Learning dan Pendekatan Backward Trajectory — LSTM + HYSPLIT + Sentinel-2; best R² 75.87%, lowest MAPE 13.34%.",
+    "Registered copyright (computer program): MoSV-1D — Momentum Conservation Saint-Venant 1 Dimensional, Telkom University IP registry (Nov 2020), with Didit Adytia & Dede Tarwidi."
   ],
   "awards": [
     "Top 5 Participant — Mandiri Data Challenge (Nov 2023)",
@@ -203,5 +249,115 @@
   "languages": [
     "Bahasa Indonesia — Native",
     "English — Professional working proficiency"
+  ],
+  "projects": [
+    {
+      "name": "HERO Platform",
+      "desc": "This site: modular AI platform — static profile on GitHub Pages, Docker Swarm + Jenkins CI/CD, back office.",
+      "url": "https://github.com/hendrosaragih/HERO-Platform",
+      "tags": [
+        "Docker Swarm",
+        "Jenkins",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "name": "PM2.5 Source Analysis — Jakarta",
+      "desc": "Thesis code: LSTM forecasting and HYSPLIT back-trajectory analysis of PM2.5 pollutant sources.",
+      "url": "https://github.com/hendrosaragih/IPBU_PM25_AnalysisSourcePollution_Jakarta",
+      "tags": [
+        "LSTM",
+        "HYSPLIT",
+        "Python"
+      ]
+    },
+    {
+      "name": "MoSV-1D",
+      "desc": "One-dimensional Saint-Venant wave simulation with momentum conservation (registered copyright).",
+      "url": "https://github.com/hendrosaragih/MoSV-1D-MOmentum-conservation-Saint-Venant-1-Dimension-",
+      "tags": [
+        "Numerical methods",
+        "Python"
+      ]
+    },
+    {
+      "name": "Credit Risk Classification",
+      "desc": "Loan credit-risk classification models.",
+      "url": "https://github.com/hendrosaragih/US_CreditRiskLoan_Classification",
+      "tags": [
+        "Machine Learning",
+        "Jupyter"
+      ]
+    },
+    {
+      "name": "Loan Interest Rate Prediction",
+      "desc": "Regression models to predict loan interest rates.",
+      "url": "https://github.com/hendrosaragih/US_Loan-Interest-Rate-Prediction_DS",
+      "tags": [
+        "Machine Learning",
+        "Jupyter"
+      ]
+    },
+    {
+      "name": "Bayesian QSAR",
+      "desc": "Naive Bayes QSAR study to identify CDK2 inhibitors as anti-cancer candidates.",
+      "url": "https://github.com/hendrosaragih/TU_FinalProject2_Bayesian-QSAR",
+      "tags": [
+        "Naive Bayes",
+        "Chemoinformatics"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "title": "New Submission Journal — IJEECS",
+      "date": "2025-12-23",
+      "url": "https://hendrosaragih.medium.com/new-submission-journal-ijeecs-d3eb29195595"
+    },
+    {
+      "title": "Upgrading FTO to SFTP MBOX",
+      "date": "2024-03-15",
+      "url": "https://hendrosaragih.medium.com/upgrading-fto-to-sftp-mbox-8457b1217f12"
+    },
+    {
+      "title": "Guidebook Merge File CSV from Command Line",
+      "date": "2022-10-16",
+      "url": "https://hendrosaragih.medium.com/guidebook-merge-file-csv-from-command-line-793410455ab1"
+    },
+    {
+      "title": "GuideBook Implementasi Web Scraper",
+      "date": "2022-10-11",
+      "url": "https://hendrosaragih.medium.com/implementasi-web-scraper-75c1cc0253e"
+    },
+    {
+      "title": "Guidebook Instalasi Web Scraper",
+      "date": "2022-10-11",
+      "url": "https://hendrosaragih.medium.com/guidebook-instalasi-web-scraper-7abac49567d2"
+    },
+    {
+      "title": "Migration Python2 to Python3",
+      "date": "2021-10-04",
+      "url": "https://hendrosaragih.medium.com/migration-python-2-to-python-3-8a6217318ebc"
+    },
+    {
+      "title": "Parallel Computing of LU Decomposition",
+      "date": "2021-01-23",
+      "url": "https://hendrosaragih.medium.com/parallel-computing-of-lu-decomposition-be83816d7d6d"
+    },
+    {
+      "title": "Simulasi Gelombang dengan menggunakan Momentum Konservasi Saint-Venant 1 Dimensi",
+      "date": "2020-07-19",
+      "url": "https://hendrosaragih.medium.com/simulasi-gelombang-dengan-menggunakan-momentum-konservasi-saint-venant-1-dimensi-8af929d3797"
+    },
+    {
+      "title": "Implementasi Naive Bayes Pada Studi QSAR untuk Identifikasi Inhibitor CDK2 sebagai Anti-Kanker",
+      "date": "2020-07-19",
+      "url": "https://hendrosaragih.medium.com/implementasi-naive-bayes-pada-studi-qsar-untuk-identifikasi-inhibitor-cdk2-sebagai-anti-kanker-b8e41b2058ac"
+    },
+    {
+      "title": "Persamaan Saint Venant",
+      "date": "2020-06-07",
+      "url": "https://hendrosaragih.medium.com/persamaan-saint-venant-8f23b22cce66"
+    }
   ]
 }

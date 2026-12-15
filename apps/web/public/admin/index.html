@@ -77,6 +77,7 @@
     <nav class="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 pb-2 text-sm" role="tablist">
       <button class="tab rounded-md px-3 py-1.5 text-zinc-400" role="tab" data-tab="links" aria-selected="true">Links</button>
       <button class="tab rounded-md px-3 py-1.5 text-zinc-400" role="tab" data-tab="profile" aria-selected="false">Profile</button>
+      <button class="tab rounded-md px-3 py-1.5 text-zinc-400" role="tab" data-tab="gallery" aria-selected="false">Gallery</button>
       <button class="tab rounded-md px-3 py-1.5 text-zinc-400" role="tab" data-tab="modules" aria-selected="false">Modules</button>
       <button class="tab rounded-md px-3 py-1.5 text-zinc-400" role="tab" data-tab="json" aria-selected="false">Raw JSON</button>
     </nav>
@@ -111,6 +112,17 @@
       <p class="text-xs text-zinc-500">Experience, education, skills, certifications, publications, awards: edit in <b>Raw JSON</b>.</p>
     </div>
 
+    <!-- GALLERY -->
+    <div data-panel="gallery" class="hidden">
+      <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div><h2 class="text-lg font-semibold">Kaleidoscope gallery</h2><p class="text-sm text-zinc-500">Photos are resized in your browser (max 1920 px, WebP) and committed with <b>Save &amp; publish</b>. Drag &amp; drop works too.</p></div>
+        <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-1.5 text-sm hover:border-cyan-500/60"><i data-lucide="image-plus" class="h-4 w-4"></i>Add photos<input id="gal-input" type="file" accept="image/*" multiple class="hidden"></label>
+      </div>
+      <div id="gal-drop" class="rounded-2xl border border-dashed border-zinc-800 p-3">
+        <div id="gal-list" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </div>
+
     <!-- MODULES -->
     <div data-panel="modules" class="hidden">
       <div class="mb-4"><h2 class="text-lg font-semibold">Modules</h2><p class="text-sm text-zinc-500">Status and timeline of the module cards. Texts per language: edit in Raw JSON.</p></div>
@@ -123,6 +135,11 @@
       <div data-json="profile">
         <div class="mb-2 flex items-center justify-between"><span class="font-mono text-xs text-zinc-400">profile.json</span><button class="apply inline-flex items-center gap-1 rounded-md border border-zinc-700 px-2.5 py-1 text-xs hover:border-cyan-500/60"><i data-lucide="check" class="h-3.5 w-3.5"></i>Apply</button></div>
         <textarea rows="18" spellcheck="false" class="inp font-mono text-xs leading-relaxed"></textarea>
+        <p class="err mt-1 hidden text-xs text-rose-400"></p>
+      </div>
+      <div data-json="gallery">
+        <div class="mb-2 flex items-center justify-between"><span class="font-mono text-xs text-zinc-400">gallery.json</span><button class="apply inline-flex items-center gap-1 rounded-md border border-zinc-700 px-2.5 py-1 text-xs hover:border-cyan-500/60"><i data-lucide="check" class="h-3.5 w-3.5"></i>Apply</button></div>
+        <textarea rows="10" spellcheck="false" class="inp font-mono text-xs leading-relaxed"></textarea>
         <p class="err mt-1 hidden text-xs text-rose-400"></p>
       </div>
       <div data-json="modules">
@@ -147,10 +164,12 @@
   var drawIcons = function () { if (window.lucide) window.lucide.createIcons(); };
   var ICONS = window.SOCIAL_ICONS || {};
   var LANGS = window.I18N_LANGS || [['en', 'English']];
-  var FILES = { profile: 'apps/web/public/profile.json', modules: 'apps/web/public/modules.json' };
+  var ROOT = 'apps/web/public/';
+  var FILES = { profile: ROOT + 'profile.json', modules: ROOT + 'modules.json', gallery: ROOT + 'gallery.json' };
+  var OPTIONAL = { gallery: { items: [] } };
   var STORE = 'hero_admin';
 
-  var S = { token: '', owner: '', repo: '', branch: 'main', files: {}, lang: 'en' };
+  var S = { token: '', owner: '', repo: '', branch: 'main', files: {}, lang: 'en', uploads: {}, removals: {} };
 
   /* ---------- toast ---------- */
   var toastTimer;
@@ -190,10 +209,14 @@
   }
   var repoPath = function () { return '/repos/' + encodeURIComponent(S.owner) + '/' + encodeURIComponent(S.repo); };
   function loadFile(key) {
-    return gh(repoPath() + '/contents/' + FILES[key] + '?ref=' + encodeURIComponent(S.branch)).then(function (f) {
-      var data = JSON.parse(b64dec(f.content));
+    return gh(repoPath() + '/contents/' + FILES[key] + '?ref=' + encodeURIComponent(S.branch) + '&_=' + Date.now()).then(function (f) {
+      return { sha: f.sha, data: JSON.parse(b64dec(f.content)) };
+    }, function (err) {
+      if (err.status === 404 && OPTIONAL[key]) return { sha: null, data: JSON.parse(JSON.stringify(OPTIONAL[key])) };
+      throw err;
+    }).then(function (f) {
       // Baseline = normalized form, so formatting differences don't count as unsaved changes
-      S.files[key] = { sha: f.sha, data: data, orig: '' };
+      S.files[key] = { sha: f.sha, data: f.data, orig: '' };
       S.files[key].orig = serialize(key);
     });
   }
@@ -217,7 +240,7 @@
     return Promise.all([gh(repoPath()), gh('/user').catch(function () { return null; })]).then(function (res) {
       var repoInfo = res[0], user = res[1];
       if (repoInfo.permissions && repoInfo.permissions.push === false) throw new Error('This account cannot push to ' + repo + '.');
-      return Promise.all([loadFile('profile'), loadFile('modules')]).then(function () {
+      return Promise.all(Object.keys(FILES).map(loadFile)).then(function () {
         saveSession(remember);
         $('#who').textContent = (user ? '@' + user.login + ' · ' : '') + S.owner + '/' + S.repo + ' @ ' + S.branch;
         var site = 'https://' + S.owner.toLowerCase() + '.github.io/' + S.repo + '/';
@@ -245,7 +268,7 @@
   });
 
   /* ---------- dirty state ---------- */
-  function isDirty() { return Object.keys(S.files).some(function (k) { return serialize(k) !== S.files[k].orig; }); }
+  function isDirty() { return Object.keys(S.uploads).length > 0 || Object.keys(S.removals).length > 0 || Object.keys(S.files).some(function (k) { return serialize(k) !== S.files[k].orig; }); }
   function linksValid() { return getLinks().every(function (l) { return /^(https:\/\/|mailto:)\S+$/i.test(String(l.url || '')); }); }
   function refreshDirty() {
     var d = isDirty();
@@ -377,15 +400,116 @@
         + '<label class="block"><span class="mb-1 block text-[11px] text-zinc-500">Phase</span><input data-f="phase" type="number" min="0" max="9" class="inp" value="' + esc(m.phase) + '"></label>'
         + '<label class="block"><span class="mb-1 block text-[11px] text-zinc-500">Start</span><input data-f="start" type="month" class="inp" value="' + esc(m.start) + '"></label>'
         + '<label class="block"><span class="mb-1 block text-[11px] text-zinc-500">End</span><input data-f="end" type="month" class="inp" value="' + esc(m.end) + '"></label>'
-        + '</div></div>';
+        + '</div>'
+        + (m.preview === 'message' ? formSettings(m) : '')
+        + '</div>';
     }).join('') || '<p class="text-sm text-zinc-500">No modules.</p>';
+  }
+  var PROVIDERS = [['', 'Not connected (form disabled)'], ['formsubmit', 'FormSubmit.co → email'], ['api', 'Own API (Message service)']];
+  function formSettings(m) {
+    var c = m.form || {};
+    return '<div class="mt-3 rounded-lg border border-zinc-800 bg-ink p-3">'
+      + '<p class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Message form</p>'
+      + '<label class="block"><span class="mb-1 block text-[11px] text-zinc-500">Delivery</span><select data-f="form.provider" class="inp">' + PROVIDERS.map(function (p) { return '<option value="' + p[0] + '"' + ((c.provider || '') === p[0] ? ' selected' : '') + '>' + p[1] + '</option>'; }).join('') + '</select></label>'
+      + '<label class="mt-2 block"><span class="mb-1 block text-[11px] text-zinc-500">Endpoint (https)</span><input data-f="form.endpoint" class="inp font-mono text-xs" placeholder="https://formsubmit.co/ajax/…" value="' + esc(c.endpoint || '') + '"></label>'
+      + '<p class="mt-2 text-[11px] leading-relaxed text-zinc-500">FormSubmit: endpoint <code>https://formsubmit.co/ajax/&lt;your email&gt;</code>; the first message sends an activation email — confirm it, then replace the email with the random alias FormSubmit gives you. “Own API” = the future Postgres-backed message service.</p></div>';
   }
   $('#mod-list').addEventListener('input', function (e) {
     var card = e.target.closest('[data-m]'); if (!card) return;
     var m = S.files.modules.data.modules[+card.getAttribute('data-m')], f = e.target.getAttribute('data-f');
-    m[f] = f === 'phase' ? (e.target.value === '' ? null : +e.target.value) : e.target.value;
+    if (!f) return;
+    if (f.indexOf('form.') === 0) {
+      m.form = m.form || {}; m.form[f.slice(5)] = e.target.value.trim();
+      if (f === 'form.endpoint') e.target.classList.toggle('bad', !!m.form.endpoint && !/^https:\/\/\S+$/i.test(m.form.endpoint));
+    } else m[f] = f === 'phase' ? (e.target.value === '' ? null : +e.target.value) : e.target.value;
     refreshDirty();
   });
+  $('#mod-list').addEventListener('change', function (e) { if (e.target.tagName === 'SELECT') e.target.dispatchEvent(new Event('input', { bubbles: true })); });
+
+  /* ---------- GALLERY ---------- */
+  function gItems() { var g = S.files.gallery.data; if (!Array.isArray(g.items)) g.items = []; return g.items; }
+  var rawBase = function () { return 'https://raw.githubusercontent.com/' + S.owner + '/' + S.repo + '/' + S.branch + '/' + ROOT; };
+  var PREVIEWS = {}; // keeps local previews after saving, until the raw CDN catches up
+  function imgURL(rel) { var p = ROOT + rel; return S.uploads[p] ? S.uploads[p].preview : PREVIEWS[p] || rawBase() + rel; }
+  function renderGallery() {
+    var items = gItems();
+    $('#gal-list').innerHTML = items.length ? items.map(function (g, i) {
+      return '<div class="overflow-hidden rounded-xl border border-zinc-800 bg-card" data-g="' + i + '">'
+        + '<div class="relative aspect-[4/3] bg-ink"><img src="' + esc(imgURL(g.thumb || g.src)) + '" alt="" class="h-full w-full object-cover" loading="lazy">'
+        + (S.uploads[ROOT + g.src] ? '<span class="absolute left-2 top-2 rounded bg-amber-500/90 px-1.5 py-0.5 font-mono text-[10px] text-black">new</span>' : '') + '</div>'
+        + '<div class="space-y-2 p-3">'
+        + '<input data-f="caption" class="inp" placeholder="Caption (English)" value="' + esc(typeof g.caption === 'object' ? (g.caption && g.caption.en) || '' : g.caption || '') + '">'
+        + '<div class="flex items-center gap-1"><input data-f="date" type="date" class="inp" value="' + esc(g.date || '') + '">'
+        + '<button data-act="up" title="Move earlier" class="grid h-8 w-8 shrink-0 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800"' + (i === 0 ? ' disabled' : '') + '><i data-lucide="arrow-left" class="h-4 w-4"></i></button>'
+        + '<button data-act="down" title="Move later" class="grid h-8 w-8 shrink-0 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800"' + (i === items.length - 1 ? ' disabled' : '') + '><i data-lucide="arrow-right" class="h-4 w-4"></i></button>'
+        + '<button data-act="del" title="Delete" class="grid h-8 w-8 shrink-0 place-items-center rounded-md text-zinc-400 hover:bg-rose-500/10 hover:text-rose-400"><i data-lucide="trash-2" class="h-4 w-4"></i></button></div>'
+        + '<p class="font-mono text-[10px] text-zinc-500">' + esc(g.w && g.h ? g.w + '×' + g.h : '') + '</p></div></div>';
+    }).join('') : '<p class="col-span-full p-8 text-center text-sm text-zinc-500">No photos yet. Click “Add photos” or drop images here.</p>';
+    drawIcons();
+  }
+  $('#gal-list').addEventListener('input', function (e) {
+    var c = e.target.closest('[data-g]'); if (!c) return;
+    var g = gItems()[+c.getAttribute('data-g')], f = e.target.getAttribute('data-f');
+    if (f === 'caption') g.caption = e.target.value; if (f === 'date') g.date = e.target.value;
+    refreshDirty();
+  });
+  $('#gal-list').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var items = gItems(), i = +b.closest('[data-g]').getAttribute('data-g'), act = b.getAttribute('data-act');
+    if (act === 'del') {
+      if (!window.confirm('Remove this photo from the gallery?')) return;
+      var g = items.splice(i, 1)[0];
+      [g.src, g.thumb].filter(Boolean).forEach(function (rel) {
+        var p = ROOT + rel;
+        if (S.uploads[p]) delete S.uploads[p]; else S.removals[p] = true;
+      });
+    }
+    if (act === 'up' && i > 0) items.splice(i - 1, 0, items.splice(i, 1)[0]);
+    if (act === 'down' && i < items.length - 1) items.splice(i + 1, 0, items.splice(i, 1)[0]);
+    renderGallery(); refreshDirty();
+  });
+  function loadImage(file) {
+    return new Promise(function (ok, bad) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () { ok(img); }; img.onerror = function () { bad(new Error('Not an image: ' + file.name)); };
+      img.src = url;
+    });
+  }
+  function encode(img, max, q) {
+    var s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    var c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    var data = c.toDataURL('image/webp', q);
+    if (data.indexOf('data:image/webp') !== 0) data = c.toDataURL('image/jpeg', q);
+    return { dataUrl: data, w: c.width, h: c.height, ext: data.indexOf('image/webp') > 0 ? 'webp' : 'jpg' };
+  }
+  function addPhotos(files) {
+    files = Array.prototype.filter.call(files || [], function (f) { return /^image\//.test(f.type); });
+    if (!files.length) return;
+    toast('Processing ' + files.length + ' photo(s)…');
+    var today = new Date().toISOString().slice(0, 10);
+    Promise.all(files.map(function (file, n) {
+      return loadImage(file).then(function (img) {
+        var full = encode(img, 1920, 0.82), th = encode(img, 640, 0.75);
+        var slug = file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'photo';
+        var id = Date.now().toString(36) + n + '-' + slug;
+        var src = 'gallery/' + id + '.' + full.ext, thumb = 'gallery/thumbs/' + id + '.' + th.ext;
+        S.uploads[ROOT + src] = { b64: full.dataUrl.split(',')[1], preview: full.dataUrl };
+        S.uploads[ROOT + thumb] = { b64: th.dataUrl.split(',')[1], preview: th.dataUrl };
+        URL.revokeObjectURL(img.src);
+        return { src: src, thumb: thumb, w: full.w, h: full.h, caption: '', date: today };
+      });
+    })).then(function (added) {
+      Array.prototype.unshift.apply(gItems(), added);
+      renderGallery(); refreshDirty();
+      toast(added.length + ' photo(s) ready. Add captions, then Save &amp; publish.', 'ok');
+    }).catch(function (err) { toast(esc(err.message), 'err'); });
+  }
+  $('#gal-input').addEventListener('change', function (e) { addPhotos(e.target.files); e.target.value = ''; });
+  var drop = $('#gal-drop');
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('border-cyan-500'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('border-cyan-500'); }); });
+  drop.addEventListener('drop', function (e) { addPhotos(e.dataTransfer.files); });
 
   /* ---------- RAW JSON ---------- */
   function renderJSON() {
@@ -412,34 +536,81 @@
     });
   });
 
-  /* ---------- SAVE ---------- */
-  function saveFile(key) {
-    var f = S.files[key], text = serialize(key);
-    if (text === f.orig) return Promise.resolve(false);
-    return gh(repoPath() + '/contents/' + FILES[key], {
-      method: 'PUT',
-      body: JSON.stringify({ message: 'content: update ' + key + '.json via back office', content: b64enc(text), sha: f.sha, branch: S.branch })
-    }).then(function (res) { f.sha = res.content.sha; f.orig = text; return true; });
+  /* ---------- SAVE (one atomic commit via Git Data API) ---------- */
+  function remoteFile(key, commitSha) {
+    return gh(repoPath() + '/contents/' + FILES[key] + '?ref=' + commitSha).then(function (f) {
+      return { sha: f.sha, text: JSON.stringify(JSON.parse(b64dec(f.content)), null, 2) + '\n' };
+    }, function (err) { if (err.status === 404) return { sha: null, text: null }; throw err; });
+  }
+  function commitAll(changedKeys, attempt) {
+    var head, baseTree, overwritten = [];
+    return gh(repoPath() + '/git/ref/heads/' + encodeURIComponent(S.branch) + '?_=' + Date.now()).then(function (ref) {
+      head = ref.object.sha;
+      return gh(repoPath() + '/git/commits/' + head);
+    }).then(function (c) {
+      baseTree = c.tree.sha;
+      // Conflict check: was any file we edit changed on GitHub by someone else?
+      return Promise.all(changedKeys.map(function (k) {
+        return remoteFile(k, head).then(function (r) {
+          var f = S.files[k];
+          if (r.sha === f.sha) return;                       // untouched remotely
+          if (r.text === f.orig || r.text === serialize(k)) return; // same content / formatting only
+          overwritten.push(k);
+        });
+      }));
+    }).then(function () {
+      if (overwritten.length && !window.confirm(overwritten.map(function (k) { return k + '.json'; }).join(', ') + ' changed on GitHub after you loaded it (another tab or a commit).\n\nOK = overwrite with your version.\nCancel = keep GitHub\'s version (reload the page to see it).')) {
+        var e = new Error('Save cancelled — nothing was changed.'); e.cancelled = true; throw e;
+      }
+      var blobs = Object.keys(S.uploads).map(function (path) {
+        return gh(repoPath() + '/git/blobs', { method: 'POST', body: JSON.stringify({ content: S.uploads[path].b64, encoding: 'base64' }) })
+          .then(function (b) { return { path: path, mode: '100644', type: 'blob', sha: b.sha }; });
+      });
+      return Promise.all(blobs);
+    }).then(function (tree) {
+      changedKeys.forEach(function (k) { tree.push({ path: FILES[k], mode: '100644', type: 'blob', content: serialize(k) }); });
+      Object.keys(S.removals).forEach(function (p) { tree.push({ path: p, mode: '100644', type: 'blob', sha: null }); });
+      return gh(repoPath() + '/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: baseTree, tree: tree }) });
+    }).then(function (t) {
+      var what = changedKeys.map(function (k) { return k + '.json'; });
+      var n = Object.keys(S.uploads).filter(function (p) { return p.indexOf('/thumbs/') < 0; }).length;
+      if (n) what.push(n + ' photo(s)');
+      return gh(repoPath() + '/git/commits', { method: 'POST', body: JSON.stringify({ message: 'content: update ' + what.join(', ') + ' via back office', tree: t.sha, parents: [head] }) });
+    }).then(function (commit) {
+      return gh(repoPath() + '/git/refs/heads/' + encodeURIComponent(S.branch), { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: false }) })
+        .then(function () { return commit.sha; });
+    }).catch(function (err) {
+      // Branch moved between reading the ref and updating it: retry on the new head
+      if ((err.status === 422 || err.status === 409) && !err.cancelled && (attempt || 0) < 2) return commitAll(changedKeys, (attempt || 0) + 1);
+      throw err;
+    });
   }
   $('#btn-save').addEventListener('click', function () {
     if (!linksValid()) { toast('Fix the highlighted link URLs first (must start with https:// or mailto:).', 'err'); $('[data-tab="links"]').click(); return; }
+    var changed = Object.keys(S.files).filter(function (k) { return serialize(k) !== S.files[k].orig; });
+    if (!changed.length && !Object.keys(S.uploads).length && !Object.keys(S.removals).length) return;
     var btn = $('#btn-save'); btn.disabled = true;
-    // sequential: two commits on the same branch must not race
-    saveFile('profile').then(function (a) { return saveFile('modules').then(function (b) { return a || b; }); })
-      .then(function (changed) {
-        refreshDirty();
-        if (changed) toast('Saved to GitHub. The site redeploys in about a minute — <a class="underline" target="_blank" rel="noopener" href="https://github.com/' + esc(S.owner) + '/' + esc(S.repo) + '/actions">view deploy</a>.', 'ok');
-      })
-      .catch(function (err) {
-        refreshDirty();
-        var msg = err.status === 409 || err.status === 422 ? 'The file changed on GitHub since you loaded it. Copy your changes, reload the page, and apply them again.'
-          : err.status === 403 || err.status === 404 ? 'The token is not allowed to write to this repository (needs Contents: Read and write).'
-          : err.status === 401 ? 'Token expired or revoked. Sign in again.' : err.message;
-        toast(esc(msg), 'err');
-      });
+    toast('Saving…');
+    commitAll(changed).then(function (sha) {
+      // New baselines come from the commit we just made (no stale reads)
+      return Promise.all(changed.map(function (k) { return remoteFile(k, sha).then(function (r) { S.files[k].sha = r.sha; S.files[k].orig = serialize(k); }); }));
+    }).then(function () {
+      Object.keys(S.uploads).forEach(function (p) { PREVIEWS[p] = S.uploads[p].preview; });
+      S.uploads = {}; S.removals = {};
+      renderGallery(); refreshDirty();
+      toast('Saved to GitHub in one commit. The site redeploys in about a minute — <a class="underline" target="_blank" rel="noopener" href="https://github.com/' + esc(S.owner) + '/' + esc(S.repo) + '/actions">view deploy</a>.', 'ok');
+    }).catch(function (err) {
+      refreshDirty();
+      var msg = err.cancelled ? err.message
+        : err.status === 403 || err.status === 404 ? 'The token is not allowed to write to this repository (needs Contents: Read and write).'
+        : err.status === 401 ? 'Token expired or revoked. Sign in again.'
+        : err.status === 409 || err.status === 422 ? 'GitHub kept changing while saving. Wait a few seconds and click Save again — your edits are still here.'
+        : err.message;
+      toast(esc(msg), 'err');
+    });
   });
 
-  function renderAll() { renderLinks(); renderProfile(); renderModules(); refreshDirty(); }
+  function renderAll() { renderLinks(); renderProfile(); renderGallery(); renderModules(); refreshDirty(); }
 
   $('#btn-logout').addEventListener('click', function () {
     if (isDirty() && !window.confirm('Discard unsaved changes and sign out?')) return;

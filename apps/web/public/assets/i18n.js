@@ -159,3 +159,73 @@ window.I18N = {
     footer_swarm: 'Docker Swarm 上の nginx で配信 · Jenkins と GHCR でデプロイ', footer_pages: 'GitHub Pages でホスト · GitHub Actions でデプロイ'
   }
 };
+
+/* v0.9: Leave-a-message form + Kaleidoscope gallery */
+(function () {
+  var X = {
+    en: { cta_message: 'Leave a message', msg_intro: 'Your message goes straight to {name}’s inbox.', msg_email: 'Email', msg_email_ph: 'you@example.com',
+      msg_deliver: 'Delivery', msg_deliver_now: 'Send now', msg_deliver_later: 'Schedule', msg_deliver_at: 'Deliver on',
+      msg_consent: 'I agree that my name, email and message are stored to process this message.', msg_sending: 'Sending…',
+      msg_ok_title: 'Message sent', msg_ok: 'Thank you! {name} will reply to your email.', msg_again: 'Send another message',
+      msg_err: 'Sending failed. Please try again later.', msg_offline: 'Messaging is not connected yet — the form will start working once the backend is live.',
+      v_required: 'This field is required.', v_email: 'Enter a valid email address.', v_min: 'At least {n} characters.', v_future: 'Pick a future date and time.',
+      kal_photos: '{n} photos', kal_empty: 'No photos yet — check back soon.', kal_prev: 'Previous', kal_next: 'Next', kal_open: 'Open gallery' },
+    id: { cta_message: 'Titip pesan', msg_intro: 'Pesan Anda langsung masuk ke inbox {name}.', msg_email: 'Email', msg_email_ph: 'anda@contoh.com',
+      msg_deliver: 'Pengiriman', msg_deliver_now: 'Kirim sekarang', msg_deliver_later: 'Jadwalkan', msg_deliver_at: 'Kirim pada',
+      msg_consent: 'Saya setuju nama, email, dan pesan saya disimpan untuk memproses pesan ini.', msg_sending: 'Mengirim…',
+      msg_ok_title: 'Pesan terkirim', msg_ok: 'Terima kasih! {name} akan membalas ke email Anda.', msg_again: 'Kirim pesan lain',
+      msg_err: 'Gagal mengirim. Silakan coba lagi nanti.', msg_offline: 'Fitur pesan belum terhubung — form akan berfungsi begitu backend aktif.',
+      v_required: 'Wajib diisi.', v_email: 'Masukkan alamat email yang valid.', v_min: 'Minimal {n} karakter.', v_future: 'Pilih tanggal dan jam di masa depan.',
+      kal_photos: '{n} foto', kal_empty: 'Belum ada foto — nantikan segera.', kal_prev: 'Sebelumnya', kal_next: 'Berikutnya', kal_open: 'Buka galeri' },
+    zh: { cta_message: '给我留言', msg_intro: '您的留言将直接发送到 {name} 的邮箱。', msg_email: '邮箱', msg_email_ph: 'you@example.com',
+      msg_deliver: '发送方式', msg_deliver_now: '立即发送', msg_deliver_later: '定时发送', msg_deliver_at: '发送时间',
+      msg_consent: '我同意保存我的姓名、邮箱和留言以处理此消息。', msg_sending: '发送中…',
+      msg_ok_title: '留言已发送', msg_ok: '谢谢！{name} 会回复到您的邮箱。', msg_again: '再发一条',
+      msg_err: '发送失败，请稍后重试。', msg_offline: '留言功能尚未接通——后端上线后此表单即可使用。',
+      v_required: '此项为必填。', v_email: '请输入有效的邮箱地址。', v_min: '至少 {n} 个字符。', v_future: '请选择将来的日期和时间。',
+      kal_photos: '{n} 张照片', kal_empty: '暂无照片，敬请期待。', kal_prev: '上一张', kal_next: '下一张', kal_open: '打开相册' },
+    es: { cta_message: 'Déjame un mensaje', msg_intro: 'Tu mensaje llega directamente a la bandeja de entrada de {name}.', msg_email: 'Correo', msg_email_ph: 'tu@ejemplo.com',
+      msg_deliver: 'Entrega', msg_deliver_now: 'Enviar ahora', msg_deliver_later: 'Programar', msg_deliver_at: 'Entregar el',
+      msg_consent: 'Acepto que se guarden mi nombre, correo y mensaje para procesar este mensaje.', msg_sending: 'Enviando…',
+      msg_ok_title: 'Mensaje enviado', msg_ok: '¡Gracias! {name} te responderá por correo.', msg_again: 'Enviar otro mensaje',
+      msg_err: 'No se pudo enviar. Inténtalo de nuevo más tarde.', msg_offline: 'La mensajería aún no está conectada: el formulario funcionará cuando el backend esté activo.',
+      v_required: 'Este campo es obligatorio.', v_email: 'Introduce un correo válido.', v_min: 'Al menos {n} caracteres.', v_future: 'Elige una fecha y hora futuras.',
+      kal_photos: '{n} fotos', kal_empty: 'Aún no hay fotos; vuelve pronto.', kal_prev: 'Anterior', kal_next: 'Siguiente', kal_open: 'Abrir galería' },
+    de: { cta_message: 'Nachricht hinterlassen', msg_intro: 'Ihre Nachricht landet direkt im Posteingang von {name}.', msg_email: 'E-Mail', msg_email_ph: 'sie@beispiel.de',
+      msg_deliver: 'Zustellung', msg_deliver_now: 'Sofort senden', msg_deliver_later: 'Planen', msg_deliver_at: 'Zustellen am',
+      msg_consent: 'Ich stimme zu, dass mein Name, meine E-Mail und meine Nachricht zur Bearbeitung gespeichert werden.', msg_sending: 'Wird gesendet…',
+      msg_ok_title: 'Nachricht gesendet', msg_ok: 'Danke! {name} antwortet Ihnen per E-Mail.', msg_again: 'Weitere Nachricht senden',
+      msg_err: 'Senden fehlgeschlagen. Bitte später erneut versuchen.', msg_offline: 'Nachrichten sind noch nicht angebunden – das Formular funktioniert, sobald das Backend live ist.',
+      v_required: 'Pflichtfeld.', v_email: 'Bitte eine gültige E-Mail-Adresse eingeben.', v_min: 'Mindestens {n} Zeichen.', v_future: 'Bitte Datum und Uhrzeit in der Zukunft wählen.',
+      kal_photos: '{n} Fotos', kal_empty: 'Noch keine Fotos – bald mehr.', kal_prev: 'Zurück', kal_next: 'Weiter', kal_open: 'Galerie öffnen' },
+    fr: { cta_message: 'Laisser un message', msg_intro: 'Votre message arrive directement dans la boîte de réception de {name}.', msg_email: 'E-mail', msg_email_ph: 'vous@exemple.fr',
+      msg_deliver: 'Envoi', msg_deliver_now: 'Envoyer maintenant', msg_deliver_later: 'Programmer', msg_deliver_at: 'Envoyer le',
+      msg_consent: 'J’accepte que mon nom, mon e-mail et mon message soient conservés pour traiter ce message.', msg_sending: 'Envoi…',
+      msg_ok_title: 'Message envoyé', msg_ok: 'Merci ! {name} vous répondra par e-mail.', msg_again: 'Envoyer un autre message',
+      msg_err: 'Échec de l’envoi. Réessayez plus tard.', msg_offline: 'La messagerie n’est pas encore connectée — le formulaire fonctionnera dès que le backend sera en ligne.',
+      v_required: 'Champ obligatoire.', v_email: 'Saisissez une adresse e-mail valide.', v_min: 'Au moins {n} caractères.', v_future: 'Choisissez une date et une heure futures.',
+      kal_photos: '{n} photos', kal_empty: 'Pas encore de photos — revenez bientôt.', kal_prev: 'Précédente', kal_next: 'Suivante', kal_open: 'Ouvrir la galerie' },
+    ja: { cta_message: 'メッセージを残す', msg_intro: 'メッセージは {name} の受信箱に直接届きます。', msg_email: 'メールアドレス', msg_email_ph: 'you@example.com',
+      msg_deliver: '配信', msg_deliver_now: '今すぐ送信', msg_deliver_later: '予約送信', msg_deliver_at: '配信日時',
+      msg_consent: 'このメッセージの処理のため、名前・メールアドレス・メッセージが保存されることに同意します。', msg_sending: '送信中…',
+      msg_ok_title: '送信しました', msg_ok: 'ありがとうございます！{name} からメールで返信します。', msg_again: '別のメッセージを送る',
+      msg_err: '送信に失敗しました。しばらくしてから再試行してください。', msg_offline: 'メッセージ機能はまだ接続されていません。バックエンド公開後に利用できます。',
+      v_required: '必須項目です。', v_email: '有効なメールアドレスを入力してください。', v_min: '{n} 文字以上入力してください。', v_future: '未来の日時を選択してください。',
+      kal_photos: '{n} 枚の写真', kal_empty: 'まだ写真はありません。お楽しみに。', kal_prev: '前へ', kal_next: '次へ', kal_open: 'ギャラリーを開く' }
+  };
+  for (var l in X) { window.I18N[l] = window.I18N[l] || {}; for (var k in X[l]) window.I18N[l][k] = X[l][k]; }
+})();
+
+/* v0.9: projects & writing */
+(function () {
+  var X = {
+    en: { card_projects: 'Selected projects', card_writing: 'Writing on Medium', view_repo: 'View repository' },
+    id: { card_projects: 'Proyek pilihan', card_writing: 'Tulisan di Medium', view_repo: 'Lihat repositori' },
+    zh: { card_projects: '精选项目', card_writing: 'Medium 文章', view_repo: '查看仓库' },
+    es: { card_projects: 'Proyectos destacados', card_writing: 'Artículos en Medium', view_repo: 'Ver repositorio' },
+    de: { card_projects: 'Ausgewählte Projekte', card_writing: 'Artikel auf Medium', view_repo: 'Repository ansehen' },
+    fr: { card_projects: 'Projets choisis', card_writing: 'Articles sur Medium', view_repo: 'Voir le dépôt' },
+    ja: { card_projects: '主なプロジェクト', card_writing: 'Medium の記事', view_repo: 'リポジトリを見る' }
+  };
+  for (var l in X) { window.I18N[l] = window.I18N[l] || {}; for (var k in X[l]) window.I18N[l][k] = X[l][k]; }
+})();

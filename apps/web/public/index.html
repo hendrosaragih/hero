@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hendro Pratama Saragih — AI & Data Engineer</title>
 <meta name="description" content="Portfolio of Hendro Pratama Saragih, AI & Data Engineer in Jakarta: Generative AI, MLOps, and cloud-native infrastructure.">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="assets/avatar.svg" id="favicon">
+<link rel="apple-touch-icon" href="assets/avatar.svg">
 <script>
-  // Apply theme before first paint to avoid a flash
+  // Light by default; dark only if the visitor chose it. Applied before first paint.
   (function () {
-    var d = true;
-    try { var t = localStorage.getItem('theme'); d = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
-    if (d) document.documentElement.classList.add('dark');
+    try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
   })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,14 +38,17 @@
   body { font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   .bg-grid { background-image: linear-gradient(to right, rgba(113,113,122,.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(113,113,122,.08) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 40%, transparent 100%); mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 40%, transparent 100%); }
   .glow { background: radial-gradient(600px circle at 50% -10%, rgba(34,211,238,.14), transparent 60%), radial-gradient(500px circle at 85% 10%, rgba(99,102,241,.14), transparent 60%); }
-  .card-hover { transition: border-color .2s, transform .2s, box-shadow .2s; }
+  .justify { text-align: justify; text-justify: inter-word; -webkit-hyphens: auto; hyphens: auto; }
+    .card-hover { transition: border-color .2s, transform .2s, box-shadow .2s; }
   .card-hover:hover { transform: translateY(-2px); }
   .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
   .reveal.in { opacity: 1; transform: none; }
+  .kal-tile { background: conic-gradient(from var(--a, 0deg), #22d3ee, #6366f1, #f472b6, #facc15, #22d3ee); }
   dialog::backdrop { background: rgba(9,9,11,.7); backdrop-filter: blur(4px); }
   dialog[open] { animation: pop .18s ease-out; }
   @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
   select.lang { -webkit-appearance: none; appearance: none; background-image: none; }
+  .hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
@@ -75,7 +78,7 @@
 <nav class="sticky top-0 z-40 border-b border-zinc-200/70 bg-white/70 backdrop-blur-md dark:border-zinc-800/70 dark:bg-ink/70">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
     <a href="#tentang" class="flex items-center gap-2.5 font-semibold" aria-label="Top">
-      <span id="nav-initials" class="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-cyan-400 to-indigo-500 font-mono text-xs font-bold text-white shadow-lg shadow-cyan-500/20">HS</span>
+      <img id="nav-avatar" src="assets/avatar.svg" alt="" class="h-8 w-8 rounded-lg object-cover shadow-lg shadow-cyan-500/20">
       <span id="nav-name" class="hidden text-sm lg:inline">Hendro Saragih</span>
     </a>
     <div class="hidden items-center gap-1 text-sm md:flex">
@@ -132,7 +135,7 @@
     <div class="mt-6 h-12 w-3/4 max-w-xl rounded-xl bg-zinc-200 dark:bg-zinc-800"></div>
     <div class="mt-4 h-5 w-1/2 max-w-md rounded-lg bg-zinc-200 dark:bg-zinc-800"></div>
     <div class="mt-8 space-y-2"><div class="h-4 max-w-2xl rounded bg-zinc-200 dark:bg-zinc-800"></div><div class="h-4 max-w-xl rounded bg-zinc-200 dark:bg-zinc-800"></div><div class="h-4 max-w-lg rounded bg-zinc-200 dark:bg-zinc-800"></div></div>
-    <div class="mt-16 grid gap-4 lg:grid-cols-3"><div class="h-80 rounded-2xl bg-zinc-200 dark:bg-zinc-800 lg:col-span-2"></div><div class="h-80 rounded-2xl bg-zinc-200 dark:bg-zinc-800"></div></div>
+    <div class="mt-16 h-80 rounded-2xl bg-zinc-200 dark:bg-zinc-800"></div>
   </div>
 
   <!-- ============ ERROR ============ -->
@@ -149,19 +152,29 @@
   <div id="state-ready" class="hidden">
 
     <!-- HERO -->
-    <section id="tentang" class="pt-16 sm:pt-24">
+    <section id="tentang" class="pt-14 sm:pt-20">
       <div class="reveal">
         <span class="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/60 px-3 py-1 font-mono text-[11px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
           <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span></span>
           <span id="infra-badge">v0.2 • Docker Swarm Cluster</span>
         </span>
-        <h1 id="hero-name" class="mt-6 bg-gradient-to-br from-zinc-900 via-zinc-700 to-zinc-500 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent dark:from-white dark:via-zinc-200 dark:to-zinc-500 sm:text-6xl"></h1>
-        <p id="hero-role" class="mt-4 max-w-3xl bg-gradient-to-r from-cyan-500 to-indigo-500 bg-clip-text text-lg font-semibold text-transparent dark:from-cyan-300 dark:to-indigo-400 sm:text-xl"></p>
-        <p id="hero-loc" class="mt-3 flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400"></p>
-        <p id="hero-summary" class="mt-6 max-w-3xl leading-relaxed text-zinc-600 dark:text-zinc-400"></p>
+        <div class="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
+          <img id="hero-avatar" src="assets/avatar.svg" alt="" class="h-20 w-20 shrink-0 rounded-2xl object-cover shadow-xl shadow-cyan-500/10 ring-1 ring-zinc-200 dark:ring-zinc-800 sm:h-24 sm:w-24">
+          <div class="min-w-0">
+            <h1 id="hero-name" class="bg-gradient-to-br from-zinc-900 via-zinc-700 to-zinc-500 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent dark:from-white dark:via-zinc-200 dark:to-zinc-500 sm:text-6xl"></h1>
+            <p id="hero-role" class="mt-3 bg-gradient-to-r from-cyan-600 to-indigo-600 bg-clip-text text-lg font-semibold text-transparent dark:from-cyan-300 dark:to-indigo-400 sm:text-xl"></p>
+          </div>
+        </div>
+        <p id="hero-loc" class="mt-4 flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400"></p>
+        <p id="hero-summary" class="justify mt-6 max-w-3xl leading-relaxed text-zinc-600 dark:text-zinc-400"></p>
         <div class="no-print mt-8">
           <h2 class="mb-3 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500" data-i18n="connect">Connect</h2>
-          <div id="hero-links" class="flex flex-wrap gap-2"></div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-module="pesan" class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:opacity-90">
+              <i data-lucide="send" class="h-4 w-4"></i><span data-i18n="cta_message">Leave a message</span>
+            </button>
+            <div id="hero-links" class="contents"></div>
+          </div>
         </div>
       </div>
       <dl id="hero-stats" class="reveal mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800 sm:grid-cols-4"></dl>
@@ -171,22 +184,25 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE BENTO -->
+    <!-- EXPERIENCE -->
     <section id="pengalaman" class="pt-24">
       <header class="reveal mb-8">
         <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400" data-i18n="exp_kicker">// Experience & Education</p>
         <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" data-i18n="exp_title">Career journey</h2>
       </header>
-      <div id="bento" class="grid gap-4 lg:grid-cols-3"></div>
+      <div id="exp-card"></div>
+      <div id="bento" class="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
     </section>
 
-    <!-- TECH STACK -->
-    <section id="stack" class="pt-24">
+    <!-- TECH STACK + PROJECTS -->
+    <section id="stack" class="pt-20">
       <header class="reveal mb-8">
         <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400" data-i18n="stack_kicker">// Tech Stack</p>
         <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" data-i18n="stack_title">Technical skills</h2>
       </header>
       <div id="stack-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <h3 class="reveal mb-4 mt-8 flex items-center gap-2 text-sm font-semibold"><i data-lucide="folder-git-2" class="h-4 w-4 text-cyan-600 dark:text-cyan-400"></i><span data-i18n="card_projects">Selected projects</span></h3>
+      <div id="projects-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
 
     <!-- MODULES HUB -->
@@ -194,7 +210,7 @@
       <header class="reveal mb-8">
         <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400" data-i18n="mod_kicker">// Module Ecosystem</p>
         <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" data-i18n="mod_title">The platform in progress</h2>
-        <p class="mt-2 max-w-2xl text-sm text-zinc-500 dark:text-zinc-400" data-i18n="mod_desc"></p>
+        <p class="justify mt-2 max-w-2xl text-sm text-zinc-500 dark:text-zinc-400" data-i18n="mod_desc"></p>
       </header>
       <div id="modules-grid" class="grid gap-4 sm:grid-cols-2"></div>
     </section>
@@ -207,7 +223,7 @@
 
 <!-- ============ MODAL ============ -->
 <dialog id="modal" class="w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-zinc-200 bg-white p-0 text-zinc-900 shadow-2xl dark:border-zinc-800 dark:bg-card dark:text-zinc-100" aria-labelledby="modal-title">
-  <div class="flex items-start justify-between gap-4 border-b border-zinc-200 p-5 dark:border-zinc-800">
+  <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-zinc-200 bg-white/95 p-5 backdrop-blur dark:border-zinc-800 dark:bg-card/95">
     <div class="flex items-center gap-3">
       <div id="modal-icon" class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-cyan-400/20 to-indigo-500/20 text-cyan-600 dark:text-cyan-300"></div>
       <div><h3 id="modal-title" class="font-semibold"></h3><p id="modal-meta" class="font-mono text-[11px] text-zinc-500"></p></div>
@@ -215,6 +231,22 @@
     <button type="button" id="modal-close" class="grid h-8 w-8 place-items-center rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-white" data-i18n-aria="close" aria-label="Close"><i data-lucide="x" class="h-4 w-4"></i></button>
   </div>
   <div id="modal-body" class="p-5"></div>
+</dialog>
+
+<!-- ============ LIGHTBOX ============ -->
+<dialog id="lightbox" class="m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 text-white" aria-label="Photo">
+  <div class="flex h-full flex-col bg-black/95">
+    <div class="flex items-center justify-between gap-3 p-3 font-mono text-xs text-zinc-400">
+      <span id="lb-count"></span>
+      <button type="button" id="lb-close" class="grid h-9 w-9 place-items-center rounded-lg hover:bg-white/10" data-i18n-aria="close" aria-label="Close"><i data-lucide="x" class="h-5 w-5"></i></button>
+    </div>
+    <div class="relative flex min-h-0 flex-1 items-center justify-center px-12">
+      <button type="button" id="lb-prev" class="absolute left-2 grid h-10 w-10 place-items-center rounded-full bg-white/10 hover:bg-white/20" data-i18n-aria="kal_prev" aria-label="Previous"><i data-lucide="chevron-left" class="h-5 w-5"></i></button>
+      <img id="lb-img" alt="" class="max-h-full max-w-full rounded-lg object-contain">
+      <button type="button" id="lb-next" class="absolute right-2 grid h-10 w-10 place-items-center rounded-full bg-white/10 hover:bg-white/20" data-i18n-aria="kal_next" aria-label="Next"><i data-lucide="chevron-right" class="h-5 w-5"></i></button>
+    </div>
+    <div class="p-4 text-center"><p id="lb-caption" class="text-sm text-zinc-200"></p><p id="lb-date" class="mt-1 font-mono text-[11px] text-zinc-500"></p></div>
+  </div>
 </dialog>
 
 <script>
@@ -226,11 +258,13 @@
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var safeUrl = function (u) { return /^(https:|mailto:)/i.test(String(u)) ? String(u) : '#'; };
+  var safeSrc = function (u) { u = String(u || ''); return /^(https:\/\/|[\w\-./]+$)/i.test(u) && u.indexOf('..') === -1 ? u : ''; };
   var icon = function (n, c) { return '<i data-lucide="' + esc(n) + '" class="' + (c || 'h-4 w-4') + '"></i>'; };
   var arr = function (a) { return Array.isArray(a) ? a : []; };
   var drawIcons = function () { if (window.lucide) window.lucide.createIcons(); };
   var CARD = 'rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-card';
   var MONO_BADGE = 'inline-flex items-center rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-600 dark:border-zinc-700/70 dark:bg-zinc-900 dark:text-zinc-400';
+  var INPUT = 'w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 dark:border-zinc-700 dark:bg-ink';
   var IS_PAGES = /\.github\.io$/i.test(location.hostname);
 
   /* ---------- i18n ---------- */
@@ -239,16 +273,14 @@
   var LOCALE = { zh: 'zh-CN' };
   var LANG = 'en';
   try { var saved = localStorage.getItem('lang'); if (saved && DICT[saved]) LANG = saved; } catch (e) {}
-  // ?lang=xx in the URL wins (shareable links)
   var qLang = (/[?&]lang=([a-z]{2})\b/i.exec(location.search) || [])[1];
   if (qLang && DICT[qLang.toLowerCase()]) LANG = qLang.toLowerCase();
 
-  // UI string, with {placeholders}
   function t(key, vars) {
     var s = (DICT[LANG] && DICT[LANG][key]) || (DICT.en && DICT.en[key]) || key;
     return s.replace(/\{(\w+)\}/g, function (_, k) { return vars && vars[k] != null ? vars[k] : ''; });
   }
-  // Content value: plain value, or { en: ..., id: ... } object → value for current language (fallback en)
+  // Content value: plain value or { en, id, ... } → current language (fallback en)
   function L(v) {
     if (v && typeof v === 'object' && !Array.isArray(v)) {
       if (v[LANG] != null && v[LANG] !== '') return v[LANG];
@@ -257,14 +289,19 @@
     }
     return v;
   }
+  var loc = function () { return LOCALE[LANG] || LANG; };
   function fmtMonth(ym) {
     var m = /^(\d{4})-(\d{2})$/.exec(String(ym || ''));
     if (!m) return String(ym || '');
-    try { return new Intl.DateTimeFormat(LOCALE[LANG] || LANG, { month: 'short', year: 'numeric' }).format(new Date(+m[1], +m[2] - 1, 1)); }
-    catch (e) { return ym; }
+    try { return new Intl.DateTimeFormat(loc(), { month: 'short', year: 'numeric' }).format(new Date(+m[1], +m[2] - 1, 1)); } catch (e) { return ym; }
+  }
+  function fmtDate(ymd) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ''));
+    if (!m) return String(ymd || '');
+    try { return new Intl.DateTimeFormat(loc(), { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(+m[1], +m[2] - 1, +m[3])); } catch (e) { return ymd; }
   }
   function applyI18n() {
-    document.documentElement.lang = LOCALE[LANG] || LANG;
+    document.documentElement.lang = loc();
     $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
     $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
     $$('[data-lang-select]').forEach(function (s) { s.value = LANG; });
@@ -276,6 +313,7 @@
     try { localStorage.setItem('lang', l); } catch (e) {}
     applyI18n();
     if (PROFILE) { render(PROFILE); revealAll(); }
+    if (openId && !$('#msg-form')) { var m = modById(openId); if (m) fillModal(m); }
     drawIcons();
   }
   $$('[data-lang-select]').forEach(function (s) {
@@ -284,48 +322,46 @@
   });
 
   var STATUS = {
-    live:    'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
-    soon:    'border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400',
-    planned: 'border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300',
+    live:    'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
+    soon:    'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400',
+    planned: 'border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300',
     idea:    'border-zinc-500/30 bg-zinc-500/10 text-zinc-600 dark:text-zinc-300'
   };
+  var statusKey = function (m) { return STATUS[m.status] ? m.status : 'planned'; };
   var SKILL_ICON = { 'AI & LLM': 'sparkles', 'DevOps': 'git-branch', 'Infrastructure': 'server', 'Data & Messaging': 'database', 'Data Engineering': 'workflow', 'BI': 'layout-dashboard' };
 
-  var PROFILE = null, MODULES = [];
+  var PROFILE = null, MODULES = [], GALLERY = [];
+  var modById = function (id) { return MODULES.filter(function (x) { return x.id === id; })[0]; };
 
   /* ---------- state ---------- */
-  function setState(s) {
-    ['loading', 'error', 'ready'].forEach(function (k) { $('#state-' + k).classList.toggle('hidden', k !== s); });
-  }
+  function setState(s) { ['loading', 'error', 'ready'].forEach(function (k) { $('#state-' + k).classList.toggle('hidden', k !== s); }); }
   function getJSON(url) {
-    return fetch(url, { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error(url + ' HTTP ' + r.status);
-      return r.json();
-    });
+    return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(url + ' HTTP ' + r.status); return r.json(); });
   }
   function load() {
     setState('loading');
-    Promise.all([getJSON('profile.json'), getJSON('modules.json').catch(function () { return null; })])
-      .then(function (res) {
-        PROFILE = res[0];
-        MODULES = arr(res[1] && res[1].modules);
-        render(PROFILE);
-        setState('ready');
-        drawIcons();
-        reveal();
-        // Sections exist only after render: honour a #hash in the URL now
-        var target = location.hash && document.getElementById(location.hash.slice(1));
-        if (target) target.scrollIntoView();
-      })
-      .catch(function (e) {
-        console.error(e);
-        setState('error');
-        drawIcons();
-      });
+    Promise.all([
+      getJSON('profile.json'),
+      getJSON('modules.json').catch(function () { return null; }),
+      getJSON('gallery.json').catch(function () { return null; })
+    ]).then(function (res) {
+      PROFILE = res[0];
+      MODULES = arr(res[1] && res[1].modules);
+      GALLERY = arr(res[2] && res[2].items).filter(function (g) { return safeSrc(g.src); });
+      render(PROFILE);
+      setState('ready');
+      drawIcons();
+      reveal();
+      var h = location.hash.slice(1);
+      if (h === 'kaleidoscope' || h === 'message') openModal(h === 'message' ? 'pesan' : 'kaleidoscope');
+      else { var target = h && document.getElementById(h); if (target) target.scrollIntoView(); }
+    }).catch(function (e) {
+      console.error(e);
+      setState('error');
+      drawIcons();
+    });
   }
 
-  /* ---------- links (link-tree) ---------- */
-  // Supports the current format [{label, icon, url}] and the legacy [["Label","url"]]
   function normLinks(links) {
     return arr(links).map(function (l) {
       if (Array.isArray(l)) return { label: l[0], url: l[1], icon: String(l[0] || '').toLowerCase() };
@@ -340,11 +376,12 @@
     var words = short.split(/\s+/);
     var role = String(L(p.role) || '');
     document.title = short + ' — ' + role.split('|')[0].trim();
-    $('#nav-initials').textContent = ((words[0] || '')[0] || '') + ((words[words.length - 1] || '')[0] || '');
     $('#nav-name').textContent = words.length > 1 ? words[0] + ' ' + words[words.length - 1] : short;
     $('#infra-badge').textContent = IS_PAGES ? 'v0.3 • GitHub Pages' : 'v0.2 • Docker Swarm Cluster';
+    var av = safeSrc(p.avatar);
+    if (av) { $('#hero-avatar').src = av; $('#nav-avatar').src = av; $('#favicon').href = av; }
+    $('#hero-avatar').alt = short;
 
-    // Hero
     $('#hero-name').textContent = short;
     $('#hero-role').textContent = role;
     $('#hero-loc').innerHTML = icon('map-pin', 'h-4 w-4') + esc(L(p.location));
@@ -358,33 +395,37 @@
 
     var exp = arr(p.experience);
     var roles = exp.reduce(function (n, c) { return n + arr(c.roles).length; }, 0);
-    var stats = [
-      ['stat_companies', exp.length], ['stat_roles', roles],
-      ['stat_publications', arr(p.publications).length], ['stat_awards', arr(p.awards).length]
-    ];
+    var stats = [['stat_companies', exp.length], ['stat_roles', roles], ['stat_publications', arr(p.publications).length], ['stat_awards', arr(p.awards).length]];
     $('#hero-stats').innerHTML = stats.map(function (s) {
       return '<div class="bg-white p-5 dark:bg-card"><dt class="text-xs text-zinc-500">' + esc(t(s[0])) + '</dt>'
-        + '<dd class="mt-1 bg-gradient-to-r from-cyan-500 to-indigo-500 bg-clip-text font-mono text-3xl font-semibold text-transparent dark:from-cyan-300 dark:to-indigo-400">' + esc(s[1]) + '</dd></div>';
+        + '<dd class="mt-1 bg-gradient-to-r from-cyan-600 to-indigo-600 bg-clip-text font-mono text-3xl font-semibold text-transparent dark:from-cyan-300 dark:to-indigo-400">' + esc(s[1]) + '</dd></div>';
     }).join('');
 
     $('#hero-competencies').innerHTML = arr(L(p.competencies)).map(function (c) {
       return '<span class="rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300">' + esc(L(c)) + '</span>';
     }).join('');
 
-    // Bento
-    $('#bento').innerHTML =
-      bentoCard('lg:col-span-2 lg:row-span-3', 'briefcase', t('card_experience'), timelineExperience(exp)) +
-      bentoCard('', 'graduation-cap', t('card_education'), timelineEducation(arr(p.education))) +
-      bentoCard('', 'badge-check', t('card_certifications'), list(arr(L(p.certifications)))) +
-      bentoCard('', 'languages', t('card_languages'), list(arr(L(p.languages)))) +
-      bentoCard('lg:col-span-2', 'book-open', t('card_publications'), list(arr(L(p.publications)))) +
-      bentoCard('', 'award', t('card_awards'), list(arr(L(p.awards))));
+    // Experience (full width) + masonry cards (no empty space inside cards)
+    $('#exp-card').innerHTML = card('briefcase', t('card_experience'), timelineExperience(exp));
+    var cards = [
+      card('graduation-cap', t('card_education'), timelineEducation(arr(p.education))),
+      card('badge-check', t('card_certifications'), list(arr(L(p.certifications)))),
+      card('book-open', t('card_publications'), list(arr(L(p.publications)), true)),
+      card('award', t('card_awards'), list(arr(L(p.awards)))),
+      card('languages', t('card_languages'), list(arr(L(p.languages))))
+    ];
+    var writing = arr(p.articles).length ? card('pen-line', t('card_writing'), articles(arr(p.articles))) : '';
+    // Three stacked columns; the last card of each column stretches so all columns end flush (no gaps).
+    var cols = [[cards[0], cards[1]], [cards[2], cards[3]], [cards[4], writing]].map(function (c) { return c.filter(Boolean); });
+    $('#bento').innerHTML = cols.map(function (c, i) {
+      return '<div class="flex flex-col gap-4 [&>article:last-child]:flex-1' + (i === 2 ? ' md:col-span-2 lg:col-span-1' : '') + '">' + c.join('') + '</div>';
+    }).join('');
 
-    // Tech stack
+    // Skills (masonry)
     $('#stack-grid').innerHTML = arr(p.skills).map(function (s) {
       var cat = String(L(s[0]) || '');
       var items = String(L(s[1]) || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
-      return '<div class="reveal print-avoid card-hover ' + CARD + ' p-5 hover:border-cyan-500/40">'
+      return '<div class="reveal print-avoid card-hover h-full ' + CARD + ' p-5 hover:border-cyan-500/40">'
         + '<div class="flex items-center gap-3"><span class="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-cyan-400/15 to-indigo-500/15 text-cyan-600 dark:text-cyan-300">' + icon(SKILL_ICON[cat] || 'layers') + '</span>'
         + '<h3 class="font-semibold">' + esc(cat) + '</h3><span class="ml-auto font-mono text-[11px] text-zinc-400">' + items.length + '</span></div>'
         + '<div class="mt-4 flex flex-wrap gap-1.5">' + items.map(function (i) {
@@ -393,20 +434,39 @@
           }).join('') + '</div></div>';
     }).join('');
 
+    // Projects
+    var projects = arr(p.projects);
+    $('#projects-grid').innerHTML = projects.map(function (pr, i) {
+      var wide = projects.length % 3 === 1 && i === projects.length - 1 ? ' lg:col-span-3' : '';
+      return '<a href="' + esc(safeUrl(pr.url)) + '" target="_blank" rel="noopener noreferrer" class="reveal card-hover group flex flex-col ' + CARD + ' p-5 hover:border-cyan-500/40' + wide + '">'
+        + '<div class="flex items-start justify-between gap-3"><h4 class="font-semibold">' + esc(L(pr.name)) + '</h4>' + window.socialIconHTML('github', 'h-4 w-4 shrink-0 text-zinc-400 group-hover:text-cyan-500') + '</div>'
+        + '<p class="mt-2 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">' + esc(L(pr.desc)) + '</p>'
+        + '<div class="mt-4 flex flex-wrap gap-1.5">' + arr(pr.tags).map(function (tg) { return '<span class="' + MONO_BADGE + '">' + esc(tg) + '</span>'; }).join('') + '</div></a>';
+    }).join('');
+    $('#projects-grid').previousElementSibling.classList.toggle('hidden', !projects.length);
+
     renderModules();
     $('#year').textContent = new Date().getFullYear();
   }
 
-  function bentoCard(span, ic, title, body) {
-    return '<article class="reveal print-avoid ' + CARD + ' p-5 sm:p-6 ' + span + '">'
+  function card(ic, title, body) {
+    return '<article class="reveal print-avoid ' + CARD + ' p-5 sm:p-6">'
       + '<h3 class="mb-5 flex items-center gap-2 text-sm font-semibold"><span class="text-cyan-600 dark:text-cyan-400">' + icon(ic) + '</span>' + esc(title) + '</h3>'
       + body + '</article>';
   }
 
-  function list(items) {
+  function list(items, justify) {
     if (!items.length) return '<p class="text-sm text-zinc-500">—</p>';
-    return '<ul class="space-y-2.5 text-sm text-zinc-600 dark:text-zinc-400">' + items.map(function (x) {
-      return '<li class="flex gap-2.5"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-cyan-500"></span><span>' + esc(L(x)) + '</span></li>';
+    return '<ul class="space-y-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">' + items.map(function (x) {
+      return '<li class="flex gap-2.5"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-cyan-500"></span><span' + (justify ? ' class="justify"' : '') + '>' + esc(L(x)) + '</span></li>';
+    }).join('') + '</ul>';
+  }
+
+  function articles(items) {
+    return '<ul class="divide-y divide-zinc-100 text-sm dark:divide-zinc-800">' + items.map(function (a) {
+      return '<li><a href="' + esc(safeUrl(a.url)) + '" target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-3 py-2.5 first:pt-0 last:pb-0">'
+        + '<span class="text-zinc-700 transition group-hover:text-cyan-700 dark:text-zinc-300 dark:group-hover:text-cyan-300">' + esc(L(a.title)) + '</span>'
+        + '<span class="shrink-0 font-mono text-[11px] text-zinc-500">' + esc(fmtDate(a.date)) + '</span></a></li>';
     }).join('') + '</ul>';
   }
 
@@ -418,14 +478,15 @@
         + '<span class="h-1.5 w-1.5 rounded-full ' + (current ? 'bg-cyan-500' : 'bg-zinc-400 dark:bg-zinc-600') + '"></span></span>'
         + '<div class="flex flex-wrap items-center gap-x-3 gap-y-1"><h4 class="font-semibold">' + esc(L(c.company)) + '</h4>'
         + '<span class="' + MONO_BADGE + '">' + esc(L(c.period)) + '</span>'
-        + (current ? '<span class="rounded-md bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-cyan-600 dark:text-cyan-300">' + esc(t('current')) + '</span>' : '') + '</div>'
-        + '<div class="mt-3 space-y-4">' + arr(c.roles).map(function (r) {
+        + (current ? '<span class="rounded-md bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-cyan-700 dark:text-cyan-300">' + esc(t('current')) + '</span>' : '') + '</div>'
+        + '<div class="mt-3 space-y-3">' + arr(c.roles).map(function (r) {
+            var bullets = arr(L(r.bullets));
             return '<div class="rounded-xl border border-zinc-100 bg-zinc-50/70 p-4 dark:border-zinc-800/80 dark:bg-zinc-900/40">'
               + '<div class="flex flex-wrap items-center justify-between gap-2"><h5 class="text-sm font-medium text-zinc-800 dark:text-zinc-200">' + esc(L(r.title)) + '</h5>'
               + (L(r.period) ? '<span class="font-mono text-[11px] text-zinc-500">' + esc(L(r.period)) + '</span>' : '') + '</div>'
-              + '<ul class="mt-2.5 space-y-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">' + arr(L(r.bullets)).map(function (b) {
-                  return '<li class="flex gap-2"><span class="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-600"></span><span>' + esc(L(b)) + '</span></li>';
-                }).join('') + '</ul></div>';
+              + (bullets.length ? '<ul class="mt-2.5 space-y-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">' + bullets.map(function (b) {
+                  return '<li class="flex gap-2"><span class="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-600"></span><span class="justify">' + esc(L(b)) + '</span></li>';
+                }).join('') + '</ul>' : '') + '</div>';
           }).join('') + '</div></li>';
     }).join('') + '</ol>';
   }
@@ -435,7 +496,7 @@
       return '<li class="relative"><span class="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-indigo-500 dark:border-card"></span>'
         + '<span class="' + MONO_BADGE + '">' + esc(L(e.period)) + '</span>'
         + '<h4 class="mt-2 text-sm font-semibold leading-snug">' + esc(L(e.title)) + '</h4>'
-        + '<p class="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">' + esc(L(e.detail)) + '</p></li>';
+        + '<p class="justify mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">' + esc(L(e.detail)) + '</p></li>';
     }).join('') + '</ol>';
   }
 
@@ -443,42 +504,136 @@
     var parts = [];
     if (m.phase != null) parts.push(t('phase', { n: m.phase }));
     if (m.start) parts.push(fmtMonth(m.start) + (m.end ? ' – ' + fmtMonth(m.end) : ''));
+    if (m.id === 'kaleidoscope') parts.push(t('kal_photos', { n: GALLERY.length }));
     return parts.join(' · ');
+  }
+
+  function kalStrip() {
+    var shots = GALLERY.slice(0, 6);
+    var tiles = [];
+    for (var i = 0; i < 6; i++) {
+      var g = shots[i];
+      tiles.push(g
+        ? '<img src="' + esc(safeSrc(g.thumb || g.src)) + '" alt="" loading="lazy" class="h-full w-full rounded-lg object-cover' + (i >= 3 ? ' hidden sm:block' : '') + '">'
+        : '<span class="kal-tile block h-full w-full rounded-lg opacity-' + (i % 2 ? '60' : '80') + (i >= 3 ? ' hidden sm:block' : '') + '" style="--a:' + (i * 60) + 'deg"></span>');
+    }
+    return '<div class="relative mt-5 grid h-24 grid-cols-3 gap-2 sm:grid-cols-6">' + tiles.join('') + '</div>';
   }
 
   function renderModules() {
     var grid = $('#modules-grid');
-    if (!MODULES.length) {
-      grid.innerHTML = '<p class="text-sm text-zinc-500">' + esc(t('mod_empty')) + '</p>';
-      return;
-    }
-    grid.innerHTML = MODULES.map(function (m) {
-      return '<button type="button" data-module="' + esc(m.id) + '" class="reveal card-hover group relative overflow-hidden text-left ' + CARD + ' p-6 hover:border-cyan-500/40 hover:shadow-xl hover:shadow-cyan-500/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500">'
+    if (!MODULES.length) { grid.innerHTML = '<p class="text-sm text-zinc-500">' + esc(t('mod_empty')) + '</p>'; return; }
+    var featured = MODULES.filter(function (m) { return m.featured; });
+    var rest = MODULES.filter(function (m) { return !m.featured; });
+    var ordered = featured.concat(rest);
+    grid.innerHTML = ordered.map(function (m, i) {
+      // Full rows only: featured cards and a trailing odd card span both columns
+      var wide = m.featured || (rest.length % 2 === 1 && i === ordered.length - 1);
+      return '<button type="button" data-module="' + esc(m.id) + '" class="reveal card-hover group relative overflow-hidden text-left ' + CARD + ' p-6 hover:border-cyan-500/40 hover:shadow-xl hover:shadow-cyan-500/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500' + (wide ? ' sm:col-span-2' : '') + '">'
         + '<div class="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-gradient-to-br from-cyan-400/10 to-indigo-500/10 blur-2xl transition group-hover:from-cyan-400/20 group-hover:to-indigo-500/20"></div>'
         + '<div class="relative flex items-start justify-between gap-3">'
         + '<span class="grid h-11 w-11 place-items-center rounded-xl border border-zinc-200 bg-zinc-50 text-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-cyan-300">' + icon(m.icon || 'box', 'h-5 w-5') + '</span>'
-        + '<span class="rounded-full border px-2.5 py-0.5 font-mono text-[11px] ' + (STATUS[m.status] || STATUS.planned) + '">' + esc(t('status_' + (STATUS[m.status] ? m.status : 'planned'))) + '</span></div>'
+        + '<span class="rounded-full border px-2.5 py-0.5 font-mono text-[11px] ' + STATUS[statusKey(m)] + '">' + esc(t('status_' + statusKey(m))) + '</span></div>'
         + '<h3 class="relative mt-5 font-semibold">' + esc(L(m.name)) + '</h3>'
         + '<p class="relative mt-1.5 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">' + esc(L(m.tagline)) + '</p>'
+        + (m.preview === 'gallery' ? kalStrip() : '')
         + '<div class="relative mt-5 flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-500">'
         + '<span>' + esc(modMeta(m)) + '</span>'
-        + '<span class="inline-flex shrink-0 items-center gap-1 text-cyan-600 opacity-80 transition group-hover:opacity-100 dark:text-cyan-400">' + esc(t('preview')) + ' ' + icon('arrow-right', 'h-3.5 w-3.5') + '</span></div>'
+        + '<span class="inline-flex shrink-0 items-center gap-1 text-cyan-700 opacity-80 transition group-hover:opacity-100 dark:text-cyan-400">' + esc(t(m.preview === 'gallery' ? 'kal_open' : m.preview === 'message' ? 'cta_message' : 'preview')) + ' ' + icon('arrow-right', 'h-3.5 w-3.5') + '</span></div>'
         + '</button>';
     }).join('');
   }
 
-  /* ---------- modal previews (mock UI) ---------- */
-  function mockNote() {
-    return '<p class="mt-4 flex items-center gap-1.5 font-mono text-[11px] text-zinc-500">' + icon('info', 'h-3.5 w-3.5') + esc(t('mock')) + '</p>';
-  }
-  function features(m) {
-    return '<h4 class="mt-5 mb-2 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500">' + esc(t('features')) + '</h4>' + list(arr(L(m.features)));
-  }
+  /* ---------- modal content ---------- */
+  function mockNote() { return '<p class="mt-4 flex items-center gap-1.5 font-mono text-[11px] text-zinc-500">' + icon('info', 'h-3.5 w-3.5') + esc(t('mock')) + '</p>'; }
+  function features(m) { return '<h4 class="mt-5 mb-2 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500">' + esc(t('features')) + '</h4>' + list(arr(L(m.features))); }
   function firstName() { return String(L(PROFILE.name) || '').split(/[\s,]+/)[0]; }
+
+  function messageForm(m) {
+    var cfg = m.form || {}, online = !!(cfg.provider && cfg.endpoint);
+    var field = function (id, label, el) { return '<label class="block" for="' + id + '"><span class="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">' + esc(label) + ' <span class="text-rose-500">*</span></span>' + el + '<span class="err mt-1 hidden text-xs text-rose-500" data-err="' + id + '"></span></label>'; };
+    return '<form id="msg-form" novalidate class="space-y-4">'
+      + '<p class="text-sm text-zinc-600 dark:text-zinc-400">' + esc(t('msg_intro', { name: firstName() })) + '</p>'
+      + (online ? '' : '<p class="flex gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-300">' + icon('plug-zap', 'h-4 w-4 shrink-0') + esc(t('msg_offline')) + '</p>')
+      + '<div class="grid gap-4 sm:grid-cols-2">'
+      + field('m-name', t('msg_name'), '<input id="m-name" name="name" autocomplete="name" maxlength="80" class="' + INPUT + '" placeholder="' + esc(t('msg_name_ph')) + '">')
+      + field('m-email', t('msg_email'), '<input id="m-email" name="email" type="email" autocomplete="email" maxlength="120" class="' + INPUT + '" placeholder="' + esc(t('msg_email_ph')) + '">')
+      + '</div>'
+      + field('m-body', t('msg_body'), '<textarea id="m-body" name="message" rows="5" maxlength="2000" class="' + INPUT + ' resize-y" placeholder="' + esc(t('msg_body_ph', { name: firstName() })) + '"></textarea><span class="mt-1 block text-right font-mono text-[10px] text-zinc-400"><span id="m-count">0</span>/2000</span>')
+      + '<fieldset><legend class="mb-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">' + esc(t('msg_deliver')) + '</legend>'
+      + '<div class="flex flex-wrap gap-2">'
+      + '<label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-zinc-200 px-3 py-2 text-sm has-[:checked]:border-cyan-500 has-[:checked]:bg-cyan-500/5 dark:border-zinc-700"><input type="radio" name="when" value="now" checked class="accent-cyan-600">' + esc(t('msg_deliver_now')) + '</label>'
+      + '<label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-zinc-200 px-3 py-2 text-sm has-[:checked]:border-cyan-500 has-[:checked]:bg-cyan-500/5 dark:border-zinc-700"><input type="radio" name="when" value="later" class="accent-cyan-600">' + esc(t('msg_deliver_later')) + '</label>'
+      + '</div>'
+      + '<div id="m-at-wrap" class="mt-3 hidden">' + field('m-at', t('msg_deliver_at'), '<input id="m-at" name="deliver_at" type="datetime-local" class="' + INPUT + '">') + '</div></fieldset>'
+      + '<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>'
+      + '<label class="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-400"><input id="m-consent" type="checkbox" class="mt-0.5 accent-cyan-600"><span>' + esc(t('msg_consent')) + '</span></label>'
+      + '<span class="err -mt-2 hidden text-xs text-rose-500" data-err="m-consent"></span>'
+      + '<p id="m-status" class="hidden rounded-lg p-3 text-sm" role="status"></p>'
+      + '<button id="m-submit" type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"' + (online ? '' : ' disabled') + '>' + icon('send', 'h-4 w-4') + '<span>' + esc(t('msg_send')) + '</span></button>'
+      + '</form>';
+  }
+
+  function bindMessageForm(m) {
+    var f = $('#msg-form'); if (!f) return;
+    var cfg = m.form || {};
+    var showErr = function (id, msg) { var e = f.querySelector('[data-err="' + id + '"]'); if (e) { e.textContent = msg || ''; e.classList.toggle('hidden', !msg); } var i = document.getElementById(id); if (i) i.setAttribute('aria-invalid', msg ? 'true' : 'false'); };
+    $('#m-body').addEventListener('input', function () { $('#m-count').textContent = this.value.length; });
+    f.addEventListener('change', function (e) {
+      if (e.target.name === 'when') $('#m-at-wrap').classList.toggle('hidden', e.target.value !== 'later');
+    });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('#m-name').value.trim(), email = $('#m-email').value.trim(), body = $('#m-body').value.trim();
+      var later = f.querySelector('input[name="when"]:checked').value === 'later', at = $('#m-at').value;
+      var ok = true;
+      var check = function (id, msg) { showErr(id, msg); if (msg) ok = false; };
+      check('m-name', !name ? t('v_required') : name.length < 2 ? t('v_min', { n: 2 }) : '');
+      check('m-email', !email ? t('v_required') : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? t('v_email') : '');
+      check('m-body', !body ? t('v_required') : body.length < 10 ? t('v_min', { n: 10 }) : '');
+      check('m-at', later && (!at || new Date(at) <= new Date()) ? t('v_future') : '');
+      check('m-consent', $('#m-consent').checked ? '' : t('v_required'));
+      if (!ok) { var first = f.querySelector('[aria-invalid="true"]'); if (first) first.focus(); return; }
+
+      var status = $('#m-status'), btn = $('#m-submit');
+      var setStatus = function (kind, msg) {
+        status.className = 'rounded-lg p-3 text-sm ' + (kind === 'ok' ? 'border border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300' : kind === 'err' ? 'border border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300' : 'text-zinc-500');
+        status.textContent = msg;
+      };
+      if (f.website.value) { return done(); } // honeypot: silently accept bots
+      if (!cfg.provider || !cfg.endpoint) { setStatus('err', t('msg_offline')); return; }
+
+      var deliverAt = later ? new Date(at).toISOString() : null;
+      var payload = cfg.provider === 'formsubmit'
+        ? { name: name, email: email, message: body, deliver_at: deliverAt || 'now', language: LANG, _subject: 'HERO Platform — new message from ' + name, _template: 'table', _captcha: 'false' }
+        : { name: name, email: email, message: body, deliver_at: deliverAt, lang: LANG, page: location.href };
+      btn.disabled = true; setStatus('info', t('msg_sending'));
+      fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false || j.success === 'false') throw new Error(j.message || ('HTTP ' + r.status)); }); })
+        .then(done)
+        .catch(function (err) { console.error(err); setStatus('err', t('msg_err')); btn.disabled = false; });
+
+      function done() {
+        f.outerHTML = '<div class="py-6 text-center"><div class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-emerald-500/10 text-emerald-600">' + icon('check', 'h-6 w-6') + '</div>'
+          + '<h4 class="mt-4 font-semibold">' + esc(t('msg_ok_title')) + '</h4><p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">' + esc(t('msg_ok', { name: firstName() })) + '</p>'
+          + '<button type="button" data-module="pesan" class="mt-5 inline-flex items-center gap-2 rounded-lg border border-zinc-200 px-4 py-2 text-sm dark:border-zinc-700">' + icon('rotate-ccw', 'h-4 w-4') + esc(t('msg_again')) + '</button></div>';
+        drawIcons();
+      }
+    });
+  }
+
+  function galleryView() {
+    if (!GALLERY.length) return '<div class="py-10 text-center"><div class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-zinc-100 text-zinc-500 dark:bg-zinc-800">' + icon('images', 'h-6 w-6') + '</div><p class="mt-3 text-sm text-zinc-500">' + esc(t('kal_empty')) + '</p></div>';
+    return '<div class="columns-2 gap-3 md:columns-3">' + GALLERY.map(function (g, i) {
+      return '<button type="button" data-photo="' + i + '" class="group mb-3 block w-full break-inside-avoid overflow-hidden rounded-xl border border-zinc-200 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:border-zinc-800">'
+        + '<img src="' + esc(safeSrc(g.thumb || g.src)) + '" alt="' + esc(L(g.caption) || 'Kaleidoscope ' + (i + 1)) + '" loading="lazy"' + (g.w && g.h ? ' width="' + (+g.w) + '" height="' + (+g.h) + '"' : '') + ' class="h-auto w-full transition duration-300 group-hover:scale-[1.03]">'
+        + (L(g.caption) ? '<span class="block px-3 py-2 text-xs text-zinc-600 dark:text-zinc-400">' + esc(L(g.caption)) + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+
   var PREVIEW = {
     profile: function (m) {
-      return '<div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 text-sm text-emerald-700 dark:text-emerald-300">'
-        + '<span class="inline-flex items-center gap-2 font-medium">' + icon('circle-check', 'h-4 w-4') + esc(t('viewing')) + '</span></div>' + features(m);
+      return '<div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 text-sm text-emerald-700 dark:text-emerald-300"><span class="inline-flex items-center gap-2 font-medium">' + icon('circle-check', 'h-4 w-4') + esc(t('viewing')) + '</span></div>' + features(m);
     },
     chat: function (m) {
       var c = (arr(PROFILE.experience)[0] || {}), r = (arr(c.roles)[0] || {});
@@ -486,21 +641,12 @@
       return '<div class="space-y-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">'
         + '<div class="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-gradient-to-r from-cyan-500 to-indigo-500 px-3.5 py-2 text-sm text-white">' + esc(t('chat_q')) + '</div>'
         + '<div class="flex gap-2"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">' + icon('bot', 'h-4 w-4') + '</span>'
-        + '<div class="max-w-[85%] rounded-2xl rounded-tl-sm border border-zinc-200 bg-white px-3.5 py-2 text-sm dark:border-zinc-700 dark:bg-card">' + esc(answer)
-        + '<div class="mt-2 font-mono text-[10px] text-zinc-500">' + esc(t('chat_src')) + '</div></div></div>'
+        + '<div class="max-w-[85%] rounded-2xl rounded-tl-sm border border-zinc-200 bg-white px-3.5 py-2 text-sm dark:border-zinc-700 dark:bg-card">' + esc(answer) + '<div class="mt-2 font-mono text-[10px] text-zinc-500">' + esc(t('chat_src')) + '</div></div></div>'
         + '<div class="flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2 dark:border-zinc-700 dark:bg-card"><input disabled placeholder="' + esc(t('chat_ph')) + '" class="w-full bg-transparent text-sm outline-none placeholder:text-zinc-400">' + icon('send', 'h-4 w-4 text-zinc-400') + '</div>'
         + '</div>' + mockNote() + features(m);
     },
-    message: function (m) {
-      var field = function (label, el) { return '<label class="block"><span class="mb-1 block text-xs text-zinc-500">' + esc(label) + '</span>' + el + '</label>'; };
-      var inp = 'w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-card';
-      return '<div class="space-y-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">'
-        + field(t('msg_name'), '<input disabled class="' + inp + '" placeholder="' + esc(t('msg_name_ph')) + '">')
-        + field(t('msg_body'), '<textarea disabled rows="3" class="' + inp + '" placeholder="' + esc(t('msg_body_ph', { name: firstName() })) + '"></textarea>')
-        + '<div class="grid grid-cols-2 gap-3">' + field(t('msg_via'), '<select disabled class="' + inp + '"><option>Email</option></select>') + field(t('msg_when'), '<input disabled class="' + inp + '" placeholder="' + esc(t('msg_now')) + '">') + '</div>'
-        + '<button disabled class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-3 py-2 text-sm font-medium text-white opacity-60 dark:bg-white dark:text-zinc-900">' + icon('send', 'h-4 w-4') + esc(t('msg_send')) + '</button>'
-        + '</div>' + mockNote() + features(m);
-    },
+    message: function (m) { return messageForm(m); },
+    gallery: function () { return galleryView(); },
     stocks: function (m) {
       var rows = [['AAAA', '+2.4%', 'M 0 14 L 10 12 L 20 13 L 30 8 L 40 9 L 50 4 L 60 2'], ['BBBB', '-1.1%', 'M 0 4 L 10 6 L 20 5 L 30 9 L 40 8 L 50 12 L 60 11'], ['CCCC', '+0.7%', 'M 0 10 L 10 9 L 20 11 L 30 7 L 40 8 L 50 6 L 60 6']];
       return '<div class="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800"><table class="w-full text-sm">'
@@ -511,32 +657,43 @@
               + '<td class="px-4 py-2.5"><svg viewBox="0 0 60 16" class="h-4 w-16" aria-hidden="true"><path d="' + r[2] + '" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="' + (up ? 'stroke-emerald-500' : 'stroke-rose-500') + '"/></svg></td>'
               + '<td class="px-4 py-2.5 text-right font-mono ' + (up ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400') + '">' + r[1] + '</td></tr>';
           }).join('')
-        + '</tbody></table></div>'
-        + '<p class="mt-2 font-mono text-[10px] text-zinc-500">' + esc(t('st_note')) + '</p>' + mockNote() + features(m);
+        + '</tbody></table></div><p class="mt-2 font-mono text-[10px] text-zinc-500">' + esc(t('st_note')) + '</p>' + mockNote() + features(m);
     }
   };
 
   var lastFocus = null, openId = null;
   function fillModal(m) {
+    var dlg = $('#modal'), wide = m.preview === 'gallery';
+    dlg.classList.toggle('max-w-lg', !wide); dlg.classList.toggle('max-w-5xl', wide);
     $('#modal-icon').innerHTML = icon(m.icon || 'box', 'h-5 w-5');
     $('#modal-title').textContent = L(m.name);
-    $('#modal-meta').textContent = t('status_' + (STATUS[m.status] ? m.status : 'planned')) + ' · ' + modMeta(m);
+    $('#modal-meta').textContent = t('status_' + statusKey(m)) + (modMeta(m) ? ' · ' + modMeta(m) : '');
     $('#modal-body').innerHTML = (PREVIEW[m.preview] || features)(m);
+    if (m.preview === 'message') bindMessageForm(m);
     drawIcons();
   }
   function openModal(id) {
-    var m = MODULES.filter(function (x) { return x.id === id; })[0];
-    if (!m) return;
-    openId = id;
-    fillModal(m);
+    var m = modById(id); if (!m) return;
+    openId = id; fillModal(m);
     var dlg = $('#modal');
-    lastFocus = document.activeElement;
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    if (!dlg.open) { lastFocus = document.activeElement; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
   }
-  function closeModal() {
-    var dlg = $('#modal');
-    if (dlg.close) dlg.close(); else dlg.removeAttribute('open');
+  function closeModal() { var dlg = $('#modal'); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+
+  /* ---------- lightbox ---------- */
+  var lbIndex = 0;
+  function showPhoto(i) {
+    if (!GALLERY.length) return;
+    lbIndex = (i + GALLERY.length) % GALLERY.length;
+    var g = GALLERY[lbIndex];
+    $('#lb-img').src = safeSrc(g.src); $('#lb-img').alt = L(g.caption) || 'Kaleidoscope ' + (lbIndex + 1);
+    $('#lb-caption').textContent = L(g.caption) || '';
+    $('#lb-date').textContent = g.date ? fmtDate(g.date) : '';
+    $('#lb-count').textContent = (lbIndex + 1) + ' / ' + GALLERY.length;
+    var multi = GALLERY.length > 1; $('#lb-prev').classList.toggle('hidden', !multi); $('#lb-next').classList.toggle('hidden', !multi);
   }
+  function openPhoto(i) { showPhoto(i); var lb = $('#lightbox'); if (!lb.open) { if (lb.showModal) lb.showModal(); else lb.setAttribute('open', ''); } }
+  $('#lightbox').addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') showPhoto(lbIndex + 1); if (e.key === 'ArrowLeft') showPhoto(lbIndex - 1); });
 
   /* ---------- UI wiring ---------- */
   var io = null, spy = null;
@@ -547,7 +704,6 @@
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
     $$('.reveal:not(.in)').forEach(function (e) { io.observe(e); });
-
     if (spy) return;
     var links = $$('.nav-link');
     spy = new IntersectionObserver(function (entries) {
@@ -567,18 +723,17 @@
     document.documentElement.classList.toggle('dark', dark);
     try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
   }
-
-  // Always print in light theme, then restore
   var wasDark = false;
-  window.addEventListener('beforeprint', function () {
-    wasDark = document.documentElement.classList.contains('dark');
-    document.documentElement.classList.remove('dark');
-    revealAll();
-  });
+  window.addEventListener('beforeprint', function () { wasDark = document.documentElement.classList.contains('dark'); document.documentElement.classList.remove('dark'); revealAll(); });
   window.addEventListener('afterprint', function () { if (wasDark) document.documentElement.classList.add('dark'); });
 
   document.addEventListener('click', function (e) {
     var tg = e.target;
+    var photo = tg.closest('[data-photo]');
+    if (photo) { openPhoto(+photo.getAttribute('data-photo')); return; }
+    if (tg.closest('#lb-prev')) { showPhoto(lbIndex - 1); return; }
+    if (tg.closest('#lb-next')) { showPhoto(lbIndex + 1); return; }
+    if (tg.closest('#lb-close')) { $('#lightbox').close(); return; }
     var mod = tg.closest('[data-module]');
     if (mod) { openModal(mod.getAttribute('data-module')); return; }
     if (tg.closest('[data-print]')) { window.print(); return; }
@@ -594,8 +749,7 @@
   });
   $('#modal').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
   $('#modal').addEventListener('close', function () { openId = null; if (lastFocus && lastFocus.focus) lastFocus.focus(); });
-  // Keep an open modal in the selected language
-  $$('[data-lang-select]').forEach(function (s) { s.addEventListener('change', function () { if (openId) { var m = MODULES.filter(function (x) { return x.id === openId; })[0]; if (m) fillModal(m); } }); });
+  $('#lightbox').addEventListener('click', function (e) { if (e.target === this || e.target === this.firstElementChild) this.close(); });
 
   window.addEventListener('load', drawIcons);
   applyI18n();
