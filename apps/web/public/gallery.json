@@ -1,3 +1,20 @@
 {
-  "items": []
+  "items": [
+    {
+      "src": "gallery/mxoms8rw0-20241214-151945.webp",
+      "thumb": "gallery/thumbs/mxoms8rw0-20241214-151945.webp",
+      "w": 1920,
+      "h": 1080,
+      "caption": "IPB University - MKOM 2024",
+      "date": "2026-12-15"
+    },
+    {
+      "src": "gallery/mxomrvdf0-bank-mandiri.webp",
+      "thumb": "gallery/thumbs/mxomrvdf0-bank-mandiri.webp",
+      "w": 1600,
+      "h": 900,
+      "caption": "Bank Mandiri - IT DSD 2025",
+      "date": "2026-12-15"
+    }
+  ]
 }
