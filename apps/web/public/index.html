@@ -38,6 +38,17 @@
 <style>
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   body { font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  html, body { overflow-x: clip; max-width: 100%; }
+  dialog { overflow-x: hidden; }
+  /* Hero-AI chat: big panel; full-screen on phones, no sideways scroll */
+  dialog.chat-dlg { max-width: 48rem; }
+  .chat-box { height: min(72dvh, 42rem); }
+  .chat-msg { overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
+  @media (max-width: 639px) {
+    dialog.chat-dlg { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; border: 0; }
+    dialog.chat-dlg #modal-body { padding: .75rem; }
+    .chat-box { height: calc(100dvh - 9.5rem); }
+  }
   .bg-grid { background-image: linear-gradient(to right, rgba(113,113,122,.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(113,113,122,.08) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 40%, transparent 100%); mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 40%, transparent 100%); }
   .glow { background: radial-gradient(600px circle at 50% -10%, rgba(34,211,238,.14), transparent 60%), radial-gradient(500px circle at 85% 10%, rgba(99,102,241,.14), transparent 60%); }
   .justify { text-align: justify; text-justify: inter-word; -webkit-hyphens: auto; hyphens: auto; }
@@ -190,7 +201,7 @@
               <i data-lucide="send" class="h-4 w-4"></i><span data-i18n="cta_message">Leave a message</span>
             </button>
             <button type="button" data-module="chatbot" class="inline-flex items-center gap-2 rounded-lg border border-cyan-500/40 bg-white px-4 py-2 text-sm font-semibold text-cyan-700 shadow-sm transition hover:border-cyan-500 hover:bg-cyan-50 dark:bg-card dark:text-cyan-300 dark:hover:bg-cyan-500/10">
-              <i data-lucide="sparkles" class="h-4 w-4"></i><span data-i18n="ask_ai">Ask AI Hero</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.2 7.5 10 4.4-1.8 7.5-5.4 7.5-10v-6z"/><path d="m12 7.5 1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="currentColor" stroke="none"/></svg><span data-i18n="ask_ai">Hero-AI</span>
             </button>
             <div id="hero-links" class="contents"></div>
           </div>
@@ -236,10 +247,9 @@
   </div>
 </main>
 
-<button type="button" data-module="chatbot" id="ai-fab" aria-label="Ask AI Hero" title="Ask AI Hero" class="no-print fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-cyan-500 to-indigo-500 text-white shadow-xl shadow-indigo-500/30 transition hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-400/50">
-  <span class="absolute inset-0 animate-ping rounded-full bg-cyan-400/30 motion-reduce:hidden" style="animation-duration:2.6s"></span>
-  <i data-lucide="bot" class="relative h-6 w-6"></i>
-  <span class="absolute -top-1 -right-1 rounded-full bg-white px-1.5 py-px font-mono text-[9px] font-bold text-indigo-600 shadow">AI</span>
+<button type="button" data-module="chatbot" id="ai-fab" aria-label="Hero-AI" title="Hero-AI" class="no-print fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full bg-gradient-to-br from-cyan-500 to-indigo-500 py-3 pl-3.5 pr-4 text-white shadow-xl shadow-indigo-500/30 transition hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-400/50">
+  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.2 7.5 10 4.4-1.8 7.5-5.4 7.5-10v-6z"/><path d="m12 7.5 1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="currentColor" stroke="none"/></svg>
+  <span class="text-sm font-bold tracking-tight">Hero-AI</span>
 </button>
 <footer class="border-t border-zinc-200 px-4 py-10 text-center dark:border-zinc-800">
   <p class="mb-4 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500" data-i18n="follow">Follow</p>
@@ -250,7 +260,7 @@
 <!-- ============ MODAL ============ -->
 <dialog id="modal" class="w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-zinc-200 bg-white p-0 text-zinc-900 shadow-2xl dark:border-zinc-800 dark:bg-card dark:text-zinc-100" aria-labelledby="modal-title">
   <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-zinc-200 bg-white/95 p-5 backdrop-blur dark:border-zinc-800 dark:bg-card/95">
-    <div class="flex items-center gap-3">
+    <div class="flex min-w-0 items-center gap-3">
       <div id="modal-icon" class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-cyan-400/20 to-indigo-500/20 text-cyan-600 dark:text-cyan-300"></div>
       <div><h3 id="modal-title" class="font-semibold"></h3><p id="modal-meta" class="font-mono text-[11px] text-zinc-500"></p></div>
     </div>
@@ -285,7 +295,8 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var safeUrl = function (u) { return /^(https:|mailto:)/i.test(String(u)) ? String(u) : '#'; };
   var safeSrc = function (u) { u = String(u || ''); return /^(https:\/\/|[\w\-./]+$)/i.test(u) && u.indexOf('..') === -1 ? u : ''; };
-  var icon = function (n, c) { return '<i data-lucide="' + esc(n) + '" class="' + (c || 'h-4 w-4') + '"></i>'; };
+  var HERO_AI = '<svg class="%C" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.2 7.5 10 4.4-1.8 7.5-5.4 7.5-10v-6z"/><path d="m12 7.5 1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="currentColor" stroke="none"/></svg>';
+  var icon = function (n, c) { return n === 'hero-ai' ? HERO_AI.replace('%C', c || 'h-4 w-4') : '<i data-lucide="' + esc(n) + '" class="' + (c || 'h-4 w-4') + '"></i>'; };
   var arr = function (a) { return Array.isArray(a) ? a : []; };
   var drawIcons = function () { if (window.lucide) window.lucide.createIcons(); };
   var CARD = 'rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-card';
@@ -722,7 +733,7 @@
 
   /* ---------- Ask My Resume: live chat against the n8n webhook API ---------- */
   function chatLive(m) {
-    return '<div class="flex h-[26rem] flex-col rounded-xl border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/60">'
+    return '<div class="chat-box flex flex-col rounded-xl border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/60">'
       + '<div id="chat-log" class="flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">' + chatBubble('bot', t('chat_hello', { name: firstName() })) + '</div>'
       + '<form id="chat-form" class="flex items-center gap-2 border-t border-zinc-200 p-3 dark:border-zinc-800">'
       + '<input id="chat-in" maxlength="500" autocomplete="off" class="' + INPUT + '" placeholder="' + esc(t('chat_ph')) + '">'
@@ -731,9 +742,9 @@
   }
   function chatBubble(who, text) {
     return who === 'me'
-      ? '<div class="ml-auto max-w-[85%] whitespace-pre-line rounded-2xl rounded-br-sm bg-gradient-to-r from-cyan-500 to-indigo-500 px-3.5 py-2 text-sm text-white">' + esc(text) + '</div>'
-      : '<div class="flex gap-2"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">' + icon('bot', 'h-4 w-4') + '</span>'
-        + '<div class="max-w-[85%] whitespace-pre-line rounded-2xl rounded-tl-sm border border-zinc-200 bg-white px-3.5 py-2 text-sm dark:border-zinc-700 dark:bg-card' + (who === 'err' ? ' text-rose-600 dark:text-rose-400' : '') + '">' + esc(text) + '</div></div>';
+      ? '<div class="chat-msg ml-auto max-w-[85%] whitespace-pre-line rounded-2xl rounded-br-sm bg-gradient-to-r from-cyan-500 to-indigo-500 px-3.5 py-2 text-sm text-white">' + esc(text) + '</div>'
+      : '<div class="flex min-w-0 gap-2"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-cyan-500 to-indigo-500 text-white">' + icon('hero-ai', 'h-4 w-4') + '</span>'
+        + '<div class="chat-msg max-w-[85%] whitespace-pre-line rounded-2xl rounded-tl-sm border border-zinc-200 bg-white px-3.5 py-2 text-sm dark:border-zinc-700 dark:bg-card' + (who === 'err' ? ' text-rose-600 dark:text-rose-400' : '') + '">' + esc(text) + '</div></div>';
   }
   function bindChat(m) {
     var f = $('#chat-form'); if (!f) return;
@@ -787,8 +798,9 @@
 
   var lastFocus = null, openId = null;
   function fillModal(m) {
-    var dlg = $('#modal'), wide = m.preview === 'gallery';
-    dlg.classList.toggle('max-w-lg', !wide); dlg.classList.toggle('max-w-5xl', wide);
+    var dlg = $('#modal'), wide = m.preview === 'gallery', chat = m.preview === 'chat' && m.api && /^https?:\/\//.test(m.api.endpoint || '');
+    dlg.classList.toggle('chat-dlg', !!chat);
+    dlg.classList.toggle('max-w-lg', !wide && !chat); dlg.classList.toggle('max-w-5xl', wide);
     $('#modal-icon').innerHTML = icon(m.icon || 'box', 'h-5 w-5');
     $('#modal-title').textContent = L(m.name);
     $('#modal-meta').textContent = t('status_' + statusKey(m)) + (modMeta(m) ? ' · ' + modMeta(m) : '');

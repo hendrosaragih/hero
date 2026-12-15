@@ -165,17 +165,17 @@
     },
     {
       "id": "chatbot",
-      "icon": "bot",
+      "icon": "hero-ai",
       "preview": "chat",
       "status": "soon",
       "name": {
-        "en": "AI Chatbot: Ask My Resume",
-        "id": "AI Chatbot: Tanya-Resume",
-        "zh": "AI 聊天机器人：简历问答",
-        "es": "Chatbot IA: Pregúntale al CV",
-        "de": "KI-Chatbot: Frag den Lebenslauf",
-        "fr": "Chatbot IA : Interrogez le CV",
-        "ja": "AIチャットボット：履歴書に質問"
+        "en": "Hero-AI",
+        "id": "Hero-AI",
+        "zh": "Hero-AI",
+        "es": "Hero-AI",
+        "de": "Hero-AI",
+        "fr": "Hero-AI",
+        "ja": "Hero-AI"
       },
       "tagline": {
         "en": "Ask anything about experience and skills — answered by RAG over the profile data.",

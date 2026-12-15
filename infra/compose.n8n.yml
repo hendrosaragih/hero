@@ -32,7 +32,7 @@ services:
     depends_on: [ollama]
 
   ollama:
-    image: ollama/ollama:${OLLAMA_VERSION:-0.13.5}
+    image: ollama/ollama:${OLLAMA_VERSION:-0.40.22}
     restart: unless-stopped
     environment:
       OLLAMA_KEEP_ALIVE: 24h                 # keep the model in RAM → fast answers
@@ -47,7 +47,7 @@ services:
     image: cloudflare/cloudflared:${CLOUDFLARED_VERSION:-2025.11.1}
     profiles: [tunnel]
     restart: unless-stopped
-    command: tunnel --no-autoupdate --url http://platform_gateway:80
+    command: tunnel --no-autoupdate --protocol http2 --url http://platform_gateway:80   # http2: UDP/QUIC is unstable on this network
     networks: [backend]
 
 volumes:
