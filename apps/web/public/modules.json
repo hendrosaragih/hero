@@ -1,0 +1,9 @@
+{
+"updated":"2026-12-15",
+"modules":[
+{"id":"profile","name":"Profil / Resume","tagline":"Halaman CV publik dengan export JSON & PDF. Fase 1 menambah Profile API, database, dan CRUD admin.","phase":"Fase 1","period":"Jan–Mar 2027","status":"live","statusLabel":"Live","icon":"user-round","preview":"profile","features":["Halaman profil publik (statis)","Export JSON & Print/PDF","Profile API + PostgreSQL (Fase 1)","Bilingual ID/EN (Fase 1)"]},
+{"id":"chatbot","name":"AI Chatbot: Tanya-Resume","tagline":"Tanyakan apa saja tentang pengalaman & keahlian — dijawab oleh RAG di atas data profil.","phase":"Fase 3","period":"Jul–Des 2027","status":"planned","statusLabel":"Planned","icon":"bot","preview":"chat","features":["RAG dengan pgvector","Orkestrasi workflow n8n","Use case: Financial & Travel Planner"]},
+{"id":"pesan","name":"Titip Pesan","tagline":"Pengunjung menitipkan pesan; dimoderasi lalu dikirim langsung atau terjadwal.","phase":"Fase 4","period":"Jan–Jun 2028","status":"soon","statusLabel":"Coming Soon","icon":"mail","preview":"message","features":["Moderasi pesan","Notifikasi email / WA / Telegram","Pesan terjadwal"]},
+{"id":"saham","name":"Jurnal Saham IDX","tagline":"Jurnal trading saham IDX dengan dashboard performa dan alert harga.","phase":"Fase 4","period":"Jan–Jun 2028","status":"planned","statusLabel":"Planned","icon":"trending-up","preview":"stocks","features":["Integrasi jurnal saham IDX","Dashboard portofolio","Alert harga & volume"]}
+]
+}
