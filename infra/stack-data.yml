@@ -1,0 +1,65 @@
+# Data stack: Postgres + Message API ("Titip Pesan").
+# Deploy:  docker stack deploy -c stack-data.yml data
+# Needs (once): network hero_backend + secrets — see infra/README-data.md
+version: "3.8"
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: hero
+      POSTGRES_USER: hero_owner
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+      TZ: Asia/Jakarta
+    secrets: [pg_password, pg_app_password, pg_dbeaver_password]
+    configs:
+      - source: pg_init
+        target: /docker-entrypoint-initdb.d/01-init.sh
+        mode: 0555
+    volumes: [pgdata:/var/lib/postgresql/data]
+    # No Swarm port: published Swarm ports are unreachable from Windows on Docker Desktop.
+    # DBeaver goes through infra/compose.dbeaver.yml (localhost:5433 -> data_postgres:5432).
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hero_owner -d hero"]
+      interval: 10s
+      retries: 5
+    deploy:
+      replicas: 1
+      placement: { constraints: [node.hostname == docker-desktop] }   # volume lives here
+      restart_policy: { condition: any }
+
+  message-api:
+    image: ${MESSAGE_API_IMAGE:-hero/message-api:local}
+    environment:
+      DB_HOST: postgres
+      DB_NAME: hero
+      DB_USER: message_app
+      DB_PASSWORD_FILE: /run/secrets/pg_app_password
+      IP_SALT_FILE: /run/secrets/ip_salt
+      SMTP_PASSWORD_FILE: /run/secrets/smtp_password
+      SMTP_USER: ${SMTP_USER:-}
+      OWNER_EMAIL: ${OWNER_EMAIL:-}
+      ALLOWED_ORIGINS: https://hendrosaragih.github.io${EXTRA_ORIGINS:-}
+      RATE_PER_HOUR: "5"
+    secrets: [pg_app_password, ip_salt, smtp_password]
+    networks: [backend]
+    deploy:
+      replicas: 1
+      placement: { constraints: [node.hostname == docker-desktop] }
+      update_config: { order: start-first, failure_action: rollback }
+      restart_policy: { condition: any }
+
+networks:
+  backend: { external: true, name: hero_backend }
+volumes:
+  pgdata:
+configs:
+  pg_init:
+    name: pg_init_${PG_INIT_VER:-1}
+    file: ./postgres/init/01-init.sh
+secrets:
+  pg_password: { external: true }
+  pg_app_password: { external: true }
+  pg_dbeaver_password: { external: true }
+  ip_salt: { external: true }
+  smtp_password: { external: true }

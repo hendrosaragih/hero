@@ -10,7 +10,7 @@ services:
   gateway:
     image: nginx:1.27-alpine
     ports: ["8080:80"]
-    networks: [platform]
+    networks: [platform, backend]
     configs:
       - source: gateway_conf
         target: /etc/nginx/conf.d/default.conf
@@ -19,6 +19,7 @@ services:
       restart_policy: { condition: on-failure }
 networks:
   platform: { driver: overlay }
+  backend: { external: true, name: hero_backend }   # shared with stack "data" / "tunnel"
 configs:
   gateway_conf:
     name: gateway_conf_${GATEWAY_CONF_VER:-1}

@@ -1,0 +1,21 @@
+# Cloudflare Tunnel: public HTTPS without opening ports.
+# Token from Cloudflare Zero Trust → Networks → Tunnels → (tunnel) → Docker; store it as a secret:
+#   docker secret create cf_tunnel_token token.txt   (then delete token.txt)
+# Public hostname in Cloudflare: api.<your-domain>  →  http://platform_gateway:80
+# Deploy: docker stack deploy -c stack-tunnel.yml tunnel
+version: "3.8"
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.0
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN_FILE: /run/secrets/cf_tunnel_token
+    secrets: [cf_tunnel_token]
+    networks: [backend]
+    deploy:
+      replicas: 1
+      restart_policy: { condition: any }
+networks:
+  backend: { external: true, name: hero_backend }
+secrets:
+  cf_tunnel_token: { external: true }

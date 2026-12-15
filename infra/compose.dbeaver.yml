@@ -1,0 +1,14 @@
+# Local DB access for DBeaver: localhost:5433 -> Swarm service data_postgres:5432.
+# Swarm-published ports don't reach Windows on Docker Desktop, plain compose ports do.
+# Bound to 127.0.0.1 only (not reachable from the LAN).
+# Start: docker compose -f infra/compose.dbeaver.yml up -d
+name: dbeaver-proxy
+services:
+  pg-proxy:
+    image: alpine/socat:1.8.0.1
+    command: tcp-listen:5432,fork,reuseaddr tcp-connect:data_postgres:5432
+    ports: ["127.0.0.1:5433:5432"]
+    networks: [backend]
+    restart: unless-stopped
+networks:
+  backend: { external: true, name: hero_backend }
