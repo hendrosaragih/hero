@@ -21,6 +21,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from psycopg_pool import AsyncConnectionPool
 from pydantic import BaseModel, Field, field_validator
 
+from .email_template import render
 from .sync import sync_loop
 
 log = logging.getLogger("message-api")
@@ -77,13 +78,14 @@ def smtp_ready() -> bool:
 def send_mail(row) -> None:
     mid, name, email, body, lang, created, deliver_at = row
     msg = EmailMessage()
-    msg["Subject"] = f"HERO Platform — new message from {name}"
+    msg["Subject"] = f"✉️ {name} left you a message · HERO"
     msg["From"] = SMTP_USER
     msg["To"] = OWNER_EMAIL
     msg["Reply-To"] = email
     msg.set_content(
         f"{body}\n\n---\nFrom: {name} <{email}>\nLanguage: {lang or '-'}\n"
         f"Written: {created:%Y-%m-%d %H:%M %Z}\nScheduled for: {deliver_at:%Y-%m-%d %H:%M %Z}\nMessage #{mid}\n")
+    msg.add_alternative(render(mid, name, email, body, lang, created, deliver_at), subtype="html")
     with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, context=ssl.create_default_context(), timeout=20) as s:
         s.login(SMTP_USER, SMTP_PASSWORD)
         s.send_message(msg)

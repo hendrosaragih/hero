@@ -643,7 +643,19 @@
 
       var deliverAt = later ? new Date(at).toISOString() : null;
       var payload = cfg.provider === 'formsubmit'
-        ? { name: name, email: email, message: body, deliver_at: deliverAt || 'now', language: LANG, _subject: 'HERO Platform — new message from ' + name, _template: 'table', _captcha: 'false' }
+        ? (function () {
+            var langName = (LANGS.filter(function (l) { return l[0] === LANG; })[0] || [LANG, LANG])[1];
+            var when = later
+              ? new Intl.DateTimeFormat('en-GB', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Asia/Jakarta' }).format(new Date(at)) + ' (WIB)'
+              : 'Deliver immediately';
+            var sentAt = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta' }).format(new Date()) + ' WIB';
+            // FormSubmit renders keys as bold labels in the "box" template
+            return {
+              'Name': name, 'Email': email, 'Message': body, 'Delivery': when,
+              'Language': langName, 'Sent at': sentAt, 'Sent from': location.href.split('#')[0],
+              _replyto: email, _subject: '✉️ ' + name + ' left you a message · HERO', _template: 'box', _captcha: 'false'
+            };
+          })()
         : { name: name, email: email, message: body, deliver_at: deliverAt, lang: LANG, page: location.href };
       btn.disabled = true; setStatus('info', t('msg_sending'));
       fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
