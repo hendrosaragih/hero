@@ -249,3 +249,9 @@ window.I18N = {
   var X = { en: { follow: 'Follow' }, id: { follow: 'Ikuti' }, zh: { follow: '关注' }, es: { follow: 'Sígueme' }, de: { follow: 'Folgen' }, fr: { follow: 'Suivre' }, ja: { follow: 'フォロー' } };
   for (var l in X) { window.I18N[l] = window.I18N[l] || {}; for (var k in X[l]) window.I18N[l][k] = X[l][k]; }
 })();
+
+/* v1.6: CV download label */
+(function () {
+  var X = { en: 'CV / PDF', id: 'CV / PDF', zh: '简历 / PDF', es: 'CV / PDF', de: 'Lebenslauf / PDF', fr: 'CV / PDF', ja: '履歴書 / PDF' };
+  for (var l in X) { window.I18N[l] = window.I18N[l] || {}; window.I18N[l].print_pdf = X[l]; }
+})();

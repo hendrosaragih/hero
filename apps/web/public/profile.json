@@ -11,6 +11,7 @@
     "ja": "AI・データエンジニア | 生成AI、MLOps、クラウドネイティブ基盤"
   },
   "location": "Jakarta, Indonesia",
+  "career_start": "2019-05",
   "links": [
     {
       "label": "LinkedIn",
@@ -25,8 +26,7 @@
     {
       "label": "SoundCloud",
       "icon": "soundcloud",
-      "url": "https://soundcloud.com/hendrosaragih",
-      "hero": false
+      "url": "https://soundcloud.com/hendrosaragih"
     },
     {
       "label": "Email",
@@ -64,13 +64,13 @@
     }
   ],
   "summary": {
-    "en": "AI & Data Engineer with 4+ years of experience architecting and delivering enterprise Generative AI, Agentic AI, and MLOps solutions end-to-end — from CI/CD automation and LLM integration to production deployment. Owns the architecture, infrastructure, and delivery of Bank Mandiri's enterprise AI platform. Built high-throughput data and messaging infrastructure and regulatory-grade systems for Indonesia's Personal Data Protection Law and Anti-Money Laundering compliance.",
-    "id": "AI & Data Engineer dengan pengalaman lebih dari 4 tahun merancang dan menghadirkan solusi Generative AI, Agentic AI, dan MLOps tingkat enterprise secara end-to-end — mulai dari otomasi CI/CD dan integrasi LLM hingga deployment produksi. Memegang arsitektur, infrastruktur, dan delivery platform AI enterprise Bank Mandiri. Membangun infrastruktur data dan messaging berthroughput tinggi serta sistem berstandar regulasi untuk UU Pelindungan Data Pribadi dan Anti Pencucian Uang.",
-    "zh": "AI 与数据工程师，拥有 4 年以上经验，端到端架构并交付企业级生成式 AI、智能体 AI 和 MLOps 解决方案，涵盖 CI/CD 自动化、LLM 集成与生产部署。负责 Bank Mandiri 企业 AI 平台的架构、基础设施与交付。构建了高吞吐量的数据与消息基础设施，以及符合印尼《个人数据保护法》和反洗钱要求的合规系统。",
-    "es": "Ingeniero de IA y Datos con más de 4 años de experiencia diseñando y entregando de extremo a extremo soluciones empresariales de IA generativa, IA agéntica y MLOps, desde la automatización CI/CD y la integración de LLM hasta el despliegue en producción. Responsable de la arquitectura, la infraestructura y la entrega de la plataforma de IA empresarial de Bank Mandiri. Construyó infraestructura de datos y mensajería de alto rendimiento y sistemas de nivel regulatorio para la Ley de Protección de Datos Personales de Indonesia y la prevención del blanqueo de capitales.",
-    "de": "AI & Data Engineer mit über 4 Jahren Erfahrung in Architektur und End-to-End-Umsetzung von Enterprise-Lösungen für Generative AI, Agentic AI und MLOps – von CI/CD-Automatisierung und LLM-Integration bis zum Produktivbetrieb. Verantwortlich für Architektur, Infrastruktur und Delivery der Enterprise-AI-Plattform der Bank Mandiri. Aufbau hochperformanter Daten- und Messaging-Infrastruktur sowie regulatorischer Systeme für Indonesiens Datenschutzgesetz und die Geldwäschebekämpfung.",
-    "fr": "Ingénieur IA & Data avec plus de 4 ans d'expérience dans la conception et la livraison de bout en bout de solutions d'entreprise en IA générative, IA agentique et MLOps — de l'automatisation CI/CD et l'intégration de LLM jusqu'au déploiement en production. Responsable de l'architecture, de l'infrastructure et de la livraison de la plateforme IA d'entreprise de Bank Mandiri. A bâti une infrastructure de données et de messagerie à haut débit ainsi que des systèmes conformes à la loi indonésienne sur la protection des données personnelles et à la lutte anti-blanchiment.",
-    "ja": "4年以上の経験を持つ AI・データエンジニア。CI/CD 自動化や LLM 統合から本番デプロイまで、エンタープライズ向け生成AI・エージェント型AI・MLOps ソリューションをエンドツーエンドで設計・提供。Bank Mandiri のエンタープライズ AI プラットフォームのアーキテクチャ、インフラ、デリバリーを統括。高スループットのデータ／メッセージング基盤と、インドネシア個人データ保護法およびマネーロンダリング対策に準拠したシステムを構築。"
+    "en": "AI & Data Engineer with {years}+ years of experience architecting and delivering enterprise Generative AI, Agentic AI, and MLOps solutions end-to-end — from CI/CD automation and LLM integration to production deployment. Owns the architecture, infrastructure, and delivery of Bank Mandiri's enterprise AI platform. Built high-throughput data and messaging infrastructure and regulatory-grade systems for Indonesia's Personal Data Protection Law and Anti-Money Laundering compliance.",
+    "id": "AI & Data Engineer dengan pengalaman lebih dari {years} tahun merancang dan menghadirkan solusi Generative AI, Agentic AI, dan MLOps tingkat enterprise secara end-to-end — mulai dari otomasi CI/CD dan integrasi LLM hingga deployment produksi. Memegang arsitektur, infrastruktur, dan delivery platform AI enterprise Bank Mandiri. Membangun infrastruktur data dan messaging berthroughput tinggi serta sistem berstandar regulasi untuk UU Pelindungan Data Pribadi dan Anti Pencucian Uang.",
+    "zh": "AI 与数据工程师，拥有 {years} 年以上经验，端到端架构并交付企业级生成式 AI、智能体 AI 和 MLOps 解决方案，涵盖 CI/CD 自动化、LLM 集成与生产部署。负责 Bank Mandiri 企业 AI 平台的架构、基础设施与交付。构建了高吞吐量的数据与消息基础设施，以及符合印尼《个人数据保护法》和反洗钱要求的合规系统。",
+    "es": "Ingeniero de IA y Datos con más de {years} años de experiencia diseñando y entregando de extremo a extremo soluciones empresariales de IA generativa, IA agéntica y MLOps, desde la automatización CI/CD y la integración de LLM hasta el despliegue en producción. Responsable de la arquitectura, la infraestructura y la entrega de la plataforma de IA empresarial de Bank Mandiri. Construyó infraestructura de datos y mensajería de alto rendimiento y sistemas de nivel regulatorio para la Ley de Protección de Datos Personales de Indonesia y la prevención del blanqueo de capitales.",
+    "de": "AI & Data Engineer mit über {years} Jahren Erfahrung in Architektur und End-to-End-Umsetzung von Enterprise-Lösungen für Generative AI, Agentic AI und MLOps – von CI/CD-Automatisierung und LLM-Integration bis zum Produktivbetrieb. Verantwortlich für Architektur, Infrastruktur und Delivery der Enterprise-AI-Plattform der Bank Mandiri. Aufbau hochperformanter Daten- und Messaging-Infrastruktur sowie regulatorischer Systeme für Indonesiens Datenschutzgesetz und die Geldwäschebekämpfung.",
+    "fr": "Ingénieur IA & Data avec plus de {years} ans d'expérience dans la conception et la livraison de bout en bout de solutions d'entreprise en IA générative, IA agentique et MLOps — de l'automatisation CI/CD et l'intégration de LLM jusqu'au déploiement en production. Responsable de l'architecture, de l'infrastructure et de la livraison de la plateforme IA d'entreprise de Bank Mandiri. A bâti une infrastructure de données et de messagerie à haut débit ainsi que des systèmes conformes à la loi indonésienne sur la protection des données personnelles et à la lutte anti-blanchiment.",
+    "ja": "{years}年以上の経験を持つ AI・データエンジニア。CI/CD 自動化や LLM 統合から本番デプロイまで、エンタープライズ向け生成AI・エージェント型AI・MLOps ソリューションをエンドツーエンドで設計・提供。Bank Mandiri のエンタープライズ AI プラットフォームのアーキテクチャ、インフラ、デリバリーを統括。高スループットのデータ／メッセージング基盤と、インドネシア個人データ保護法およびマネーロンダリング対策に準拠したシステムを構築。"
   },
   "competencies": [
     "Agentic AI & Generative AI Architecture",
@@ -124,7 +124,9 @@
             "Build CI/CD and platform automation with Jenkins, Docker, and Kubernetes; orchestrate agentic automations with n8n.",
             "Implement event-driven, real-time data infrastructure with Kafka, RabbitMQ, Redis, and ClickHouse.",
             "Explored and worked hands-on with on-premise GPU servers (NVIDIA H100 & B300) for self-hosted LLM workloads."
-          ]
+          ],
+          "team": "AI & Machine Learning Platform Team – IT Application Delivery",
+          "stack": "Agentic AI, LLM (OpenAI, Gemma, Qwen, Voyager), RAG, MCP, Docker, Kubernetes, Jenkins, n8n, Kafka, RabbitMQ, Redis, Milvus, Clickhouse, HDFS (Hive & Impala), MinIO, AWS S3"
         },
         {
           "title": "Manager – Solution Analyst, Data, Risk & Compliance Development",
@@ -133,7 +135,9 @@
             "Directed delivery of UU PDP (Personal Data Protection) compliance systems: Consent Management, Data Subject Rights, ROPA, DPIA, and Data Breach Management.",
             "Owned solution architecture and integration across 18 banking channels and applications.",
             "Led design and integration of a new Anti-Money Laundering platform: KYC risk scoring, suspicious-activity monitoring, and Enhanced Due Diligence (EDD)."
-          ]
+          ],
+          "team": "IT Compliance Team – Backend Application Development",
+          "stack": "Workflow, IBM DataStage, SSIS, Talend, Kafka, Cloudera Machine Learning, Python, SQL, Power BI"
         },
         {
           "title": "Data Engineer, IT Regulatory Reporting",
@@ -141,9 +145,12 @@
           "bullets": [
             "Developed regulatory reporting products for OJK and Bank Indonesia: SLIK, SCV, MBOX, and LLD.",
             "Supported LBUT reporting and automated data pipelines feeding regulatory submissions."
-          ]
+          ],
+          "team": "IT Regulatory Reporting Team – IT Application Development",
+          "stack": "IBM DataStage, SSIS, Tableau, Power BI, SQL, Python"
         }
-      ]
+      ],
+      "location": "Jakarta, Indonesia"
     },
     {
       "company": "Rakamin Academy (part-time)",
@@ -156,7 +163,8 @@
             "Mentored aspiring data analysts through a bootcamp curriculum and portfolio projects."
           ]
         }
-      ]
+      ],
+      "location": "Jakarta, Indonesia"
     },
     {
       "company": "Shopee International Indonesia",
@@ -169,7 +177,8 @@
             "Designed and built datamarts on GCP BigQuery and Dataflow to serve business analytics.",
             "Automated recurring analytics reports.",
             "Delivered Tableau dashboards for business stakeholders."
-          ]
+          ],
+          "stack": "GCP (BigQuery, Dataflow), Tableau, Python, SQL, Metabase, CleverTap/AppsFlyer"
         },
         {
           "title": "Data Analyst, Risk Management & Fraud",
@@ -177,7 +186,8 @@
           "bullets": [
             "Built scripts for hourly data exports and live checks on transaction activity.",
             "Investigated anomalies to detect fraud patterns and executed follow-up actions according to the Fraud SOP."
-          ]
+          ],
+          "stack": "Tableau, Python, SQL, Risk Analytics, Lumos, Google Suite"
         },
         {
           "title": "Data Engineer, Big Data & Analytics Platform",
@@ -186,19 +196,21 @@
             "Owned data processing and data modeling for the big data analytics platform.",
             "Built ETL pipelines on HDFS with Hive, Impala, and PySpark.",
             "Automated manual data workflows into scheduled, monitored jobs."
-          ]
+          ],
+          "stack": "HDFS, Apache Impala, Hive, PySpark, SSIS, Advanced SQL"
         }
-      ]
+      ],
+      "location": "Jakarta, Indonesia"
     },
     {
       "company": "Telkom Indonesia",
       "period": "Aug 2020 – Dec 2020",
       "roles": [
         {
-          "title": "Software Quality Assurance (contract)",
+          "title": "Software Engineer (contract)",
           "period": "",
           "bullets": [
-            "Tested web applications, including Selenium-based automation testing for Digiclinic.id."
+            "Developed and maintained web application features for Digiclinic.id, PT Telkom Indonesia's healthcare information system."
           ]
         }
       ]

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CV</title>
+<link rel="icon" href="assets/favicon-32.png">
+<style>
+  /* Printable CV — mirrors the owner's Word CV layout (A4, Calibri, navy headings). Data: profile.json */
+  @page { size: A4; margin: 14mm 16mm 14mm 16mm; }
+  :root { --navy: #1f3b5c; --ink: #1a1a1a; --mute: #555; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.32; color: var(--ink); background: #e5e7eb; }
+  .page { width: 210mm; min-height: 297mm; margin: 16px auto; padding: 14mm 16mm; background: #fff; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  a { color: var(--navy); }
+  header { display: flex; justify-content: space-between; gap: 6mm; padding-bottom: 4mm; border-bottom: 1.4pt solid var(--navy); }
+  h1 { margin: 2mm 0 1.2mm; font-size: 19pt; line-height: 1.1; color: var(--navy); letter-spacing: .2pt; }
+  h1 .nm { text-transform: uppercase; }
+  .headline { font-weight: 700; font-size: 11pt; margin-bottom: 1.6mm; }
+  .contact { font-size: 9.5pt; }
+  .contact span + span::before, .contact a + a::before { content: "|"; color: var(--ink); margin: 0 2.2mm; text-decoration: none; display: inline-block; }
+  .photo { width: 30mm; height: 37mm; object-fit: cover; object-position: center 20%; flex: none; }
+  h2 { margin: 4.2mm 0 1.6mm; padding-bottom: .8mm; font-size: 10.5pt; color: var(--navy); text-transform: uppercase; letter-spacing: .6pt; border-bottom: 1.2pt solid var(--navy); break-after: avoid; }
+  p { margin: 0; }
+  .justify { text-align: justify; }
+  ul { margin: .6mm 0 0; padding-left: 6mm; }
+  li { margin: .4mm 0; text-align: justify; break-inside: avoid; }
+  .skills { display: grid; grid-template-columns: 58mm 1fr; row-gap: .6mm; }
+  .skills div:nth-child(odd)::after { content: ""; }
+  .co { margin-top: 2.2mm; }
+  .co.single, .role { break-inside: avoid; }
+  .co-head { break-after: avoid; }
+  .co-name { }
+  .it { font-style: italic; color: var(--mute); }
+  .role { margin-top: 1.8mm; }
+  .row { display: flex; justify-content: space-between; gap: 4mm; break-after: avoid; }
+  .row b { font-weight: 700; }
+  .row .d { font-style: italic; color: var(--mute); white-space: nowrap; }
+  .stack { margin: .6mm 0 0 6mm; font-style: italic; color: var(--mute); font-size: 9.5pt; }
+  .stack b { color: #333; }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; justify-content: center; padding: 10px; background: #111827; }
+  .bar button, .bar a { font: 600 13px system-ui, sans-serif; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; text-decoration: none; }
+  .bar .pri { background: #06b6d4; color: #001018; } .bar .sec { background: #374151; color: #fff; }
+  @media print {
+    body { background: #fff; }
+    .bar { display: none; }
+    .page { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  }
+  @media screen and (max-width: 840px) { .page { width: auto; margin: 0; padding: 6mm; } }
+</style>
+</head>
+<body>
+<div class="bar"><button class="pri" onclick="window.print()">Download PDF</button><a class="sec" href="./">← Back to site</a></div>
+<main class="page" id="cv"><p style="color:#888">Loading…</p></main>
+<script>
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search), LANG = q.get('lang') || 'en';
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var L = function (v) { return v && typeof v === 'object' && !Array.isArray(v) ? (v[LANG] || v.en || '') : (v == null ? '' : v); };
+  var arr = function (v) { v = L(v); return Array.isArray(v) ? v : []; };
+  var dash = function (s) { return String(s || '').replace(/\s—\s/g, ' - '); };
+  var safe = function (u) { u = String(u || ''); return /^(https:|mailto:)/i.test(u) ? u : '#'; };
+
+  function years(p) {
+    var m = /^(\d{4})/.exec(p.career_start || '');
+    return m ? new Date().getFullYear() - +m[1] : '';
+  }
+  function bullets(items) {
+    items = (items || []).filter(Boolean);
+    return items.length ? '<ul>' + items.map(function (b) { return '<li>' + esc(dash(L(b))) + '</li>'; }).join('') + '</ul>' : '';
+  }
+  function stack(s) { return s ? '<p class="stack"><b>Tech Stack:</b> ' + esc(s) + '</p>' : ''; }
+  function section(title, html) { return html ? '<h2>' + title + '</h2>' + html : ''; }
+
+  function experience(exp) {
+    return exp.map(function (c) {
+      var roles = c.roles || [], loc = c.location || '';
+      if (roles.length <= 1) {
+        var r = roles[0] || {};
+        return '<div class="co single"><div class="row"><b>' + esc(dash(r.title)) + ' - ' + esc(dash(c.company)) + '</b><span class="d">' + esc(r.period || c.period) + '</span></div>'
+          + (loc ? '<p class="it">' + esc(loc) + (r.team ? ' &nbsp;|&nbsp; ' + esc(r.team) : '') + '</p>' : '')
+          + bullets(r.bullets) + stack(r.stack) + '</div>';
+      }
+      return '<div class="co"><div class="co-head"><p class="co-name">' + esc(dash(c.company)) + '</p>'
+        + '<p class="it">' + esc(loc) + (loc ? ' &nbsp;|&nbsp; ' : '') + esc(c.period) + '</p></div>'
+        + roles.map(function (r) {
+          return '<div class="role"><div class="row"><b>' + esc(dash(r.title)) + '</b><span class="d">' + esc(r.period) + '</span></div>'
+            + (r.team ? '<p class="it">' + esc(r.team) + '</p>' : '') + bullets(r.bullets) + stack(r.stack) + '</div>';
+        }).join('') + '</div>';
+    }).join('');
+  }
+  function education(edu) {
+    return edu.map(function (e) {
+      var details = String(L(e.detail) || '').split(/(?<=\.)\s+(?=[A-Z])/).filter(Boolean);
+      return '<div class="co single"><div class="row"><b>' + esc(dash(L(e.title))) + '</b><span class="d">' + esc(e.period) + '</span></div>' + bullets(details) + '</div>';
+    }).join('');
+  }
+
+  function render(p) {
+    var links = (p.links || []).filter(function (l) { return !l.hidden; });
+    var pick = function (icon) { return links.filter(function (l) { return l.icon === icon; })[0]; };
+    var contact = ['email', 'linkedin', 'github'].map(pick).filter(Boolean).map(function (l) {
+      var txt = String(l.url).replace(/^mailto:/, '').replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
+      return '<a href="' + esc(safe(l.url)) + '">' + esc(txt) + '</a>';
+    }).join('');
+    var y = years(p);
+    var summary = String(L(p.summary) || '').replace(/\{years\}/g, y);
+    var headline = String(L(p.role) || '');
+    var sumHTML = esc(summary);
+    var lead = headline.split('|')[0].trim();
+    if (lead && summary.indexOf(lead) === 0) sumHTML = '<b>' + esc(lead) + '</b>' + esc(summary.slice(lead.length));
+
+    var comp = arr(p.competencies), pairs = [];
+    for (var i = 0; i < comp.length; i += 2) pairs.push(comp.slice(i, i + 2).join('  |  '));
+    var skills = arr(p.skills).map(function (s) {
+      var label = Array.isArray(s) ? s[0] : (s.label || s.name), val = Array.isArray(s) ? s[1] : (s.items || s.value);
+      return '<div>' + esc(L(label)) + '</div><div>: ' + esc(Array.isArray(val) ? val.join(', ') : L(val)) + '</div>';
+    }).join('');
+
+    document.title = String(p.name || 'CV').split(',')[0].trim().replace(/\s+/g, '_') + '_CV';
+    document.getElementById('cv').innerHTML =
+      '<header><div><h1><span class="nm">' + esc(String(p.name || '').split(',')[0]) + '</span>' + esc(String(p.name || '').slice(String(p.name || '').split(',')[0].length)) + '</h1><div class="headline">' + esc(headline) + '</div>'
+      + '<div class="contact"><span>' + esc(L(p.location)) + '</span></div><div class="contact">' + contact + '</div></div>'
+      + (p.avatar ? '<img class="photo" src="' + esc(p.avatar) + '" alt="">' : '') + '</header>'
+      + section('Professional Summary', '<p class="justify">' + sumHTML + '</p>')
+      + section('Core Competencies', bullets(pairs))
+      + section('Technical Skills', skills ? '<div class="skills">' + skills + '</div>' : '')
+      + section('Work Experience', experience(p.experience || []))
+      + section('Education', education(p.education || []))
+      + section('Certifications &amp; Professional Development', bullets(arr(p.certifications)))
+      + section('Publications &amp; Patents', bullets(arr(p.publications)))
+      + section('Honors &amp; Awards', bullets(arr(p.awards)))
+      + section('Languages', arr(p.languages).length ? '<p>' + arr(p.languages).map(function (l) { return esc(dash(l)); }).join(' &nbsp;&nbsp;|&nbsp;&nbsp; ') + '</p>' : '');
+
+    if (q.get('print') === '1') {
+      var img = document.querySelector('.photo');
+      var go = function () { setTimeout(function () { window.print(); }, 150); };
+      if (img && !img.complete) { img.onload = go; img.onerror = go; } else go();
+    }
+  }
+
+  fetch('profile.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(render).catch(function () {
+    document.getElementById('cv').innerHTML = '<p>Could not load profile.json.</p>';
+  });
+})();
+</script>
+</body>
+</html>

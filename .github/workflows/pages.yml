@@ -27,11 +27,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # full history → commit count for the version badge
       - name: Validate JSON
         run: |
           python3 -m json.tool apps/web/public/profile.json > /dev/null
           python3 -m json.tool apps/web/public/modules.json > /dev/null
           python3 -m json.tool apps/web/public/gallery.json > /dev/null
+      - name: Write version.json (v0.<commit count>)
+        run: |
+          n=$(git rev-list --count HEAD)
+          printf '{"version":"v0.%s","sha":"%s","date":"%s"}\n' "$n" "$GITHUB_SHA" "$(git log -1 --format=%cs)" > apps/web/public/version.json
+          cat apps/web/public/version.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
