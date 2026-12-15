@@ -23,6 +23,12 @@
       "url": "https://github.com/hendrosaragih"
     },
     {
+      "label": "SoundCloud",
+      "icon": "soundcloud",
+      "url": "https://soundcloud.com/hendrosaragih",
+      "hero": false
+    },
+    {
       "label": "Email",
       "icon": "email",
       "url": "mailto:hendrosaragih17@gmail.com"
@@ -48,12 +54,6 @@
       "label": "Threads",
       "icon": "threads",
       "url": "https://www.threads.com/@hendrosaragih",
-      "hero": false
-    },
-    {
-      "label": "SoundCloud",
-      "icon": "soundcloud",
-      "url": "https://soundcloud.com/hendrosaragih",
       "hero": false
     },
     {
