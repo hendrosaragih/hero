@@ -420,7 +420,7 @@
 
     var exp = arr(p.experience);
     var roles = exp.reduce(function (n, c) { return n + arr(c.roles).length; }, 0);
-    var stats = [['stat_companies', exp.length], ['stat_roles', roles], ['stat_publications', arr(p.publications).length], ['stat_awards', arr(p.awards).length]];
+    var stats = [['stat_companies', exp.length], ['stat_roles', roles], ['stat_publications', arr(p.publications).length + arr(p.projects).length], ['stat_awards', arr(p.awards).length + arr(p.certifications).length]];
     $('#hero-stats').innerHTML = stats.map(function (s) {
       return '<div class="bg-white p-5 dark:bg-card"><dt class="text-xs text-zinc-500">' + esc(t(s[0])) + '</dt>'
         + '<dd class="mt-1 bg-gradient-to-r from-cyan-600 to-indigo-600 bg-clip-text font-mono text-3xl font-semibold text-transparent dark:from-cyan-300 dark:to-indigo-400">' + esc(s[1]) + '</dd></div>';
