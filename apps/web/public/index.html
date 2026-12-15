@@ -233,8 +233,10 @@
   </div>
 </main>
 
-<footer class="border-t border-zinc-200 px-4 py-8 text-center font-mono text-xs text-zinc-500 dark:border-zinc-800">
-  <span id="footer-text"></span> · <span id="year"></span>
+<footer class="border-t border-zinc-200 px-4 py-10 text-center dark:border-zinc-800">
+  <p class="mb-4 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500" data-i18n="follow">Follow</p>
+  <div id="footer-social" class="mx-auto mb-6 flex max-w-xl flex-wrap justify-center gap-2.5"></div>
+  <p class="font-mono text-xs text-zinc-500"><span id="footer-text"></span> · <span id="year"></span></p>
 </footer>
 
 <!-- ============ MODAL ============ -->
@@ -403,7 +405,13 @@
     $('#hero-role').textContent = role;
     $('#hero-loc').innerHTML = icon('map-pin', 'h-4 w-4') + esc(L(p.location));
     $('#hero-summary').textContent = L(p.summary) || '';
-    $('#hero-links').innerHTML = normLinks(p.links).map(function (l) {
+    // Footer: every visible link as a round icon button
+    $('#footer-social').innerHTML = normLinks(p.links).map(function (l) {
+      var u = safeUrl(l.url), ext = /^https:/i.test(u), name = L(l.label) || (window.SOCIAL_ICONS[l.icon] || {}).label || 'Link';
+      return '<a href="' + esc(u) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + ' title="' + esc(name) + '" aria-label="' + esc(name) + '" class="grid h-11 w-11 place-items-center rounded-full border border-zinc-200 bg-white text-zinc-600 shadow-sm transition hover:-translate-y-0.5 hover:border-cyan-500/50 hover:text-cyan-600 hover:shadow-md hover:shadow-cyan-500/10 dark:border-zinc-800 dark:bg-card dark:text-zinc-300 dark:hover:text-cyan-300">'
+        + window.socialIconHTML(l.icon, 'h-[18px] w-[18px]') + '</a>';
+    }).join('');
+    $('#hero-links').innerHTML = normLinks(p.links).filter(function (l) { return l.hero !== false; }).map(function (l) {
       var u = safeUrl(l.url), ext = /^https:/i.test(u);
       return '<a href="' + esc(u) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + ' class="group inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-medium transition hover:border-cyan-500/50 hover:text-cyan-700 dark:border-zinc-800 dark:bg-card dark:hover:text-cyan-200">'
         + window.socialIconHTML(l.icon) + esc(L(l.label) || (window.SOCIAL_ICONS[l.icon] || {}).label || 'Link')

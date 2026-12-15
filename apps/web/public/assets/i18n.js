@@ -243,3 +243,9 @@ window.I18N = {
   };
   for (var l in X) { window.I18N[l] = window.I18N[l] || {}; for (var k in X[l]) window.I18N[l][k] = X[l][k]; }
 })();
+
+/* v1.5: footer social */
+(function () {
+  var X = { en: { follow: 'Follow' }, id: { follow: 'Ikuti' }, zh: { follow: '关注' }, es: { follow: 'Sígueme' }, de: { follow: 'Folgen' }, fr: { follow: 'Suivre' }, ja: { follow: 'フォロー' } };
+  for (var l in X) { window.I18N[l] = window.I18N[l] || {}; for (var k in X[l]) window.I18N[l][k] = X[l][k]; }
+})();

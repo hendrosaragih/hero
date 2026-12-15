@@ -35,7 +35,33 @@
     {
       "label": "X (Twitter)",
       "icon": "x",
-      "url": "https://x.com/SaragihHendro"
+      "url": "https://x.com/SaragihHendro",
+      "hero": false
+    },
+    {
+      "label": "Instagram",
+      "icon": "instagram",
+      "url": "https://www.instagram.com/hendrosaragih/",
+      "hero": false
+    },
+    {
+      "label": "Threads",
+      "icon": "threads",
+      "url": "https://www.threads.com/@hendrosaragih",
+      "hero": false
+    },
+    {
+      "label": "SoundCloud",
+      "icon": "soundcloud",
+      "url": "https://soundcloud.com/hendrosaragih",
+      "hero": false
+    },
+    {
+      "label": "Spotify",
+      "icon": "spotify",
+      "url": "https://open.spotify.com/",
+      "hero": false,
+      "hidden": true
     }
   ],
   "summary": {

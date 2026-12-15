@@ -88,7 +88,7 @@
     <!-- LINKS -->
     <div data-panel="links">
       <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div><h2 class="text-lg font-semibold">Links</h2><p class="text-sm text-zinc-500">Shown as buttons in the “Connect” row, in this order. URLs must start with <code class="font-mono">https://</code> or <code class="font-mono">mailto:</code>.</p></div>
+        <div><h2 class="text-lg font-semibold">Links</h2><p class="text-sm text-zinc-500">Visible links appear as icons in the footer; “top+footer” links also appear as buttons in the top Connect row. URLs must start with <code class="font-mono">https://</code> or <code class="font-mono">mailto:</code>.</p></div>
         <button id="btn-add-link" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-1.5 text-sm hover:border-cyan-500/60"><i data-lucide="plus" class="h-4 w-4"></i>Add link</button>
       </div>
       <div id="links-list" class="space-y-2"></div>
@@ -314,6 +314,7 @@
         + '<input data-f="label" class="inp w-36 flex-1" placeholder="Label" value="' + esc(l.label) + '">'
         + '<input data-f="url" class="inp min-w-[14rem] flex-[2] font-mono text-xs' + (urlOk ? '' : ' bad') + '" placeholder="https://…" value="' + esc(l.url) + '">'
         + '<div class="flex shrink-0 items-center gap-1">'
+        + '<button data-act="hero" title="' + (l.hero === false ? 'Footer only — click to also show in the top Connect row' : 'Shown in the top Connect row + footer — click for footer only') + '" class="rounded-md px-2 py-1 font-mono text-[10px] ' + (l.hero === false ? 'text-zinc-500 hover:bg-zinc-800' : 'bg-cyan-500/15 text-cyan-300') + '">' + (l.hero === false ? 'footer' : 'top+footer') + '</button>'
         + '<button data-act="toggle" title="' + (l.hidden ? 'Show' : 'Hide') + '" class="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white"><i data-lucide="' + (l.hidden ? 'eye-off' : 'eye') + '" class="h-4 w-4"></i></button>'
         + '<button data-act="up" title="Move up" class="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white"' + (i === 0 ? ' disabled' : '') + '><i data-lucide="arrow-up" class="h-4 w-4"></i></button>'
         + '<button data-act="down" title="Move down" class="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white"' + (i === links.length - 1 ? ' disabled' : '') + '><i data-lucide="arrow-down" class="h-4 w-4"></i></button>'
@@ -352,6 +353,7 @@
     if (act === 'up' && i > 0) links.splice(i - 1, 0, links.splice(i, 1)[0]);
     if (act === 'down' && i < links.length - 1) links.splice(i + 1, 0, links.splice(i, 1)[0]);
     if (act === 'toggle') { if (links[i].hidden) delete links[i].hidden; else links[i].hidden = true; }
+    if (act === 'hero') { if (links[i].hero === false) delete links[i].hero; else links[i].hero = false; }
     renderLinks(); refreshDirty();
   });
   $('#btn-add-link').addEventListener('click', function () {
