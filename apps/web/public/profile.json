@@ -11,9 +11,26 @@
   },
   "location": "Jakarta, Indonesia",
   "links": [
-    { "label": "LinkedIn", "icon": "linkedin", "url": "https://linkedin.com/in/hendrosaragih" },
-    { "label": "GitHub", "icon": "github", "url": "https://github.com/hendrosaragih" },
-    { "label": "Email", "icon": "email", "url": "mailto:hendrosaragih17@gmail.com" }
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://linkedin.com/in/hendrosaragih"
+    },
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/hendrosaragih"
+    },
+    {
+      "label": "Email",
+      "icon": "email",
+      "url": "mailto:hendrosaragih17@gmail.com"
+    },
+    {
+      "label": "Medium",
+      "icon": "medium",
+      "url": "https://hendrosaragih.medium.com/"
+    }
   ],
   "summary": {
     "en": "AI & Data Engineer with 4+ years of experience architecting and delivering enterprise Generative AI, Agentic AI, and MLOps solutions end-to-end, from on-premise GPU infrastructure and CI/CD automation to LLM integration and production deployment. Owns the architecture, infrastructure, and delivery of Bank Mandiri's enterprise AI platform. Built high-throughput data and messaging infrastructure and regulatory-grade systems for Indonesia's Personal Data Protection Law and Anti-Money Laundering compliance.",
@@ -24,32 +41,167 @@
     "fr": "Ingénieur IA & Data avec plus de 4 ans d'expérience dans la conception et la livraison de bout en bout de solutions d'entreprise en IA générative, IA agentique et MLOps, de l'infrastructure GPU on-premise et de l'automatisation CI/CD jusqu'à l'intégration de LLM et au déploiement en production. Responsable de l'architecture, de l'infrastructure et de la livraison de la plateforme d'IA d'entreprise de Bank Mandiri. A construit une infrastructure de données et de messagerie à haut débit ainsi que des systèmes conformes à la loi indonésienne sur la protection des données personnelles et à la lutte contre le blanchiment d'argent.",
     "ja": "4年以上の経験を持つ AI・データエンジニア。オンプレミス GPU 基盤や CI/CD 自動化から LLM 統合、本番デプロイまで、エンタープライズ向け生成AI・エージェント型AI・MLOps ソリューションをエンドツーエンドで設計・提供。Bank Mandiri のエンタープライズ AI プラットフォームのアーキテクチャ、インフラ、デリバリーを担当。高スループットのデータ・メッセージング基盤と、インドネシア個人データ保護法およびマネーロンダリング対策に準拠した規制対応システムを構築。"
   },
-  "competencies": ["Agentic AI & Generative AI Architecture", "LLM Integration & RAG", "DevOps & CI/CD (Jenkins, Docker, Kubernetes)", "Workflow Automation (n8n)", "On-Premise & GPU Infrastructure (NVIDIA H100/B300)", "Event Streaming (Kafka, RabbitMQ, Redis)", "Vector Databases (Milvus)", "Data Engineering & ETL", "Regulatory & Compliance Systems (PDP Law, AML)", "Solution Architecture & Team Leadership"],
+  "competencies": [
+    "Agentic AI & Generative AI Architecture",
+    "LLM Integration & RAG",
+    "DevOps & CI/CD (Jenkins, Docker, Kubernetes)",
+    "Workflow Automation (n8n)",
+    "On-Premise & GPU Infrastructure (NVIDIA H100/B300)",
+    "Event Streaming (Kafka, RabbitMQ, Redis)",
+    "Vector Databases (Milvus)",
+    "Data Engineering & ETL",
+    "Regulatory & Compliance Systems (PDP Law, AML)",
+    "Solution Architecture & Team Leadership"
+  ],
   "skills": [
-    ["AI & LLM", "Agentic AI, RAG, OpenAI, Gemma, Qwen, Voyager, Model Context Protocol (MCP), Prompt Engineering"],
-    ["DevOps", "Jenkins, Docker, Kubernetes, n8n, CI/CD, Git/GitLab"],
-    ["Infrastructure", "On-premise servers, Google Cloud, GPU provisioning, MinIO, AWS S3"],
-    ["Data & Messaging", "Kafka, RabbitMQ, Redis, Clickhouse, Milvus, HDFS (Hive & Impala), PySpark"],
-    ["Data Engineering", "Python, SQL, Scala, IBM DataStage, SSIS, Talend, Cloudera ML"],
-    ["BI", "Tableau, Power BI, Metabase"]
+    [
+      "AI & LLM",
+      "Agentic AI, RAG, OpenAI, Gemma, Qwen, Voyager, Model Context Protocol (MCP), Prompt Engineering"
+    ],
+    [
+      "DevOps",
+      "Jenkins, Docker, Kubernetes, n8n, CI/CD, Git/GitLab"
+    ],
+    [
+      "Infrastructure",
+      "On-premise servers, Google Cloud, GPU provisioning, MinIO, AWS S3"
+    ],
+    [
+      "Data & Messaging",
+      "Kafka, RabbitMQ, Redis, Clickhouse, Milvus, HDFS (Hive & Impala), PySpark"
+    ],
+    [
+      "Data Engineering",
+      "Python, SQL, Scala, IBM DataStage, SSIS, Talend, Cloudera ML"
+    ],
+    [
+      "BI",
+      "Tableau, Power BI, Metabase"
+    ]
   ],
   "experience": [
-    {"company": "PT Bank Mandiri (Persero) Tbk. — IT Application Development Group", "period": "Sep 2022 – Present", "roles": [
-      {"title": "Manager – AI & Data Engineer, Data Services Development", "period": "Aug 2025 – Present", "bullets": ["Architect and own end-to-end delivery of the enterprise Generative AI & Agentic AI platform (CORE Gen AI, Chatbanking, Call Center, Mobile Banking, Compliance, Enterprise).", "Designed, provisioned, and installed an on-premise AI stack: GPU servers (NVIDIA H100 & B300), application layer, and databases.", "Built CI/CD and automation with Jenkins, Docker, and Kubernetes; agentic automation with n8n.", "Integrated multiple LLMs for RAG and agentic use cases on a Milvus vector database.", "Implemented event-driven, real-time infrastructure with Kafka, RabbitMQ, Redis, and Clickhouse."]},
-      {"title": "Manager – Solution Analyst, Data, Risk & Compliance Development", "period": "Oct 2023 – Aug 2025", "bullets": ["Directed UU PDP compliance systems: Consent Management, Data Subject Rights, ROPA, DPIA, Data Breach Management.", "Owned solution architecture across 18 channels and applications.", "Led design and integration of a new Anti-Money Laundering system (KYC scoring, suspicious activity monitoring, EDD)."]},
-      {"title": "Data Engineer, IT Regulatory Reporting", "period": "Sep 2022 – Oct 2023", "bullets": ["Developed regulatory reporting products: SLIK, SCV, MBOX, LLD; supported LBUT reporting."]}]},
-    {"company": "Rakamin Academy (part-time)", "period": "Aug 2023 – Dec 2023", "roles": [{"title": "Data Analyst Mentor & Instructor", "period": "", "bullets": ["Mentored aspiring data analysts through a bootcamp curriculum and portfolio projects."]}]},
-    {"company": "KoinWorks (PT Lunaria Annua Teknologi)", "period": "Feb 2022 – Sep 2022", "roles": [{"title": "Data Analyst, Analytics Team", "period": "", "bullets": ["Built datamarts, Tableau visualizations, and automated recurring analytics reports (GCP BigQuery, Dataflow)."]}]},
-    {"company": "Shopee International Indonesia", "period": "Feb 2021 – Feb 2022", "roles": [{"title": "Data Analyst, Risk Management", "period": "", "bullets": ["Built scripts for hourly data export and live-checking; investigated anomalies to detect fraud and executed actions per Fraud SOP."]}]},
-    {"company": "Astra Graphia Information Technology", "period": "Apr 2019 – Feb 2021", "roles": [{"title": "Data Engineer, Big Data & Analytics Platform", "period": "", "bullets": ["Owned data processing and modeling; built ETL on HDFS, Impala, Hive, and PySpark; automated manual workflows."]}]}
+    {
+      "company": "PT Bank Mandiri (Persero) Tbk. — IT Application Development Group",
+      "period": "Sep 2022 – Present",
+      "roles": [
+        {
+          "title": "Manager – AI & Data Engineer, Data Services Development",
+          "period": "Aug 2025 – Present",
+          "bullets": [
+            "Architect and own end-to-end delivery of the enterprise Generative AI & Agentic AI platform (CORE Gen AI, Chatbanking, Call Center, Mobile Banking, Compliance, Enterprise).",
+            "Designed, provisioned, and installed an on-premise AI stack: GPU servers (NVIDIA H100 & B300), application layer, and databases.",
+            "Built CI/CD and automation with Jenkins, Docker, and Kubernetes; agentic automation with n8n.",
+            "Integrated multiple LLMs for RAG and agentic use cases on a Milvus vector database.",
+            "Implemented event-driven, real-time infrastructure with Kafka, RabbitMQ, Redis, and Clickhouse."
+          ]
+        },
+        {
+          "title": "Manager – Solution Analyst, Data, Risk & Compliance Development",
+          "period": "Oct 2023 – Aug 2025",
+          "bullets": [
+            "Directed UU PDP compliance systems: Consent Management, Data Subject Rights, ROPA, DPIA, Data Breach Management.",
+            "Owned solution architecture across 18 channels and applications.",
+            "Led design and integration of a new Anti-Money Laundering system (KYC scoring, suspicious activity monitoring, EDD)."
+          ]
+        },
+        {
+          "title": "Data Engineer, IT Regulatory Reporting",
+          "period": "Sep 2022 – Oct 2023",
+          "bullets": [
+            "Developed regulatory reporting products: SLIK, SCV, MBOX, LLD; supported LBUT reporting."
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Rakamin Academy (part-time)",
+      "period": "Aug 2023 – Dec 2023",
+      "roles": [
+        {
+          "title": "Data Analyst Mentor & Instructor",
+          "period": "",
+          "bullets": [
+            "Mentored aspiring data analysts through a bootcamp curriculum and portfolio projects."
+          ]
+        }
+      ]
+    },
+    {
+      "company": "KoinWorks (PT Lunaria Annua Teknologi)",
+      "period": "Feb 2022 – Sep 2022",
+      "roles": [
+        {
+          "title": "Data Analyst, Analytics Team",
+          "period": "",
+          "bullets": [
+            "Built datamarts, Tableau visualizations, and automated recurring analytics reports (GCP BigQuery, Dataflow)."
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Shopee International Indonesia",
+      "period": "Feb 2021 – Feb 2022",
+      "roles": [
+        {
+          "title": "Data Analyst, Risk Management",
+          "period": "",
+          "bullets": [
+            "Built scripts for hourly data export and live-checking; investigated anomalies to detect fraud and executed actions per Fraud SOP."
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Astra Graphia Information Technology",
+      "period": "Apr 2019 – Feb 2021",
+      "roles": [
+        {
+          "title": "Data Engineer, Big Data & Analytics Platform",
+          "period": "",
+          "bullets": [
+            "Owned data processing and modeling; built ETL on HDFS, Impala, Hive, and PySpark; automated manual workflows."
+          ]
+        }
+      ]
+    }
   ],
   "education": [
-    {"title": "WorldQuant University — Master's, Financial Engineering", "period": "Feb 2026 – Present", "detail": "Financial Modeling, Deep Learning"},
-    {"title": "IPB University — Master of Computer Science (Computational Intelligence & Optimization)", "period": "Aug 2024 – Dec 2025", "detail": "GPA 3.71/4.0, Cum Laude. Thesis: PM2.5 pollutant sources in Jakarta using LSTM and back-trajectory analysis."},
-    {"title": "Telkom University — Bachelor of Informatics", "period": "Aug 2016 – Jul 2020", "detail": "GPA 3.65/4.0, Cum Laude."}
+    {
+      "title": "WorldQuant University — Master's, Financial Engineering",
+      "period": "Feb 2026 – Present",
+      "detail": "Financial Modeling, Deep Learning"
+    },
+    {
+      "title": "IPB University — Master of Computer Science (Computational Intelligence & Optimization)",
+      "period": "Aug 2024 – Dec 2025",
+      "detail": "GPA 3.71/4.0, Cum Laude. Thesis: PM2.5 pollutant sources in Jakarta using LSTM and back-trajectory analysis."
+    },
+    {
+      "title": "Telkom University — Bachelor of Informatics",
+      "period": "Aug 2016 – Jul 2020",
+      "detail": "GPA 3.65/4.0, Cum Laude."
+    }
   ],
-  "certifications": ["Agentic AI: Building Data & AI Agents — Mandiri University (Oct 2025)", "Generative AI vs. Traditional AI — LinkedIn Learning (Oct 2025)", "Data Science — DQLab & Coursera; Machine Learning — Coursera", "General Banking & BSMR Lv 4 — LSPP", "33+ certifications in total on LinkedIn"],
-  "publications": ["Saragih, H.P., Sitanggang, I.S., & Rahmawan, H. (2026). Analysis of PM2.5 Pollutant Sources in Jakarta Using Deep Learning Models and Back Trajectory Approach. IJEECS 43(1), 325–334. DOI 10.11591/ijeecs.v43.i1.pp325-334", "Patent: MoSV-1D (Momentum Conservation Saint-Venant 1 Dimensional), issued May 2020"],
-  "awards": ["Top 5 Participant — Mandiri Data Challenge (Nov 2023)", "1st Place (Team) — Visualization Data Challenge, Data Academy (Aug 2023)", "Finalist (Top 10) — Inalyst Data Challenge (Aug 2021)", "Awardee — Yayasan Pendidikan Telkom Scholarship (Aug 2018)"],
-  "languages": ["Bahasa Indonesia — Native", "English — Professional working proficiency"]
+  "certifications": [
+    "Agentic AI: Building Data & AI Agents — Mandiri University (Oct 2025)",
+    "Generative AI vs. Traditional AI — LinkedIn Learning (Oct 2025)",
+    "Data Science — DQLab & Coursera; Machine Learning — Coursera",
+    "General Banking & BSMR Lv 4 — LSPP",
+    "33+ certifications in total on LinkedIn"
+  ],
+  "publications": [
+    "Saragih, H.P., Sitanggang, I.S., & Rahmawan, H. (2026). Analysis of PM2.5 Pollutant Sources in Jakarta Using Deep Learning Models and Back Trajectory Approach. IJEECS 43(1), 325–334. DOI 10.11591/ijeecs.v43.i1.pp325-334",
+    "Patent: MoSV-1D (Momentum Conservation Saint-Venant 1 Dimensional), issued May 2020"
+  ],
+  "awards": [
+    "Top 5 Participant — Mandiri Data Challenge (Nov 2023)",
+    "1st Place (Team) — Visualization Data Challenge, Data Academy (Aug 2023)",
+    "Finalist (Top 10) — Inalyst Data Challenge (Aug 2021)",
+    "Awardee — Yayasan Pendidikan Telkom Scholarship (Aug 2018)"
+  ],
+  "languages": [
+    "Bahasa Indonesia — Native",
+    "English — Professional working proficiency"
+  ]
 }
