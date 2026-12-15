@@ -39,20 +39,20 @@
     }
   ],
   "summary": {
-    "en": "AI & Data Engineer with 4+ years of experience architecting and delivering enterprise Generative AI, Agentic AI, and MLOps solutions end-to-end, from on-premise GPU infrastructure and CI/CD automation to LLM integration and production deployment. Owns the architecture, infrastructure, and delivery of Bank Mandiri's enterprise AI platform. Built high-throughput data and messaging infrastructure and regulatory-grade systems for Indonesia's Personal Data Protection Law and Anti-Money Laundering compliance.",
-    "id": "AI & Data Engineer dengan pengalaman lebih dari 4 tahun merancang dan menghadirkan solusi Generative AI, Agentic AI, dan MLOps tingkat enterprise secara end-to-end, mulai dari infrastruktur GPU on-premise dan otomasi CI/CD hingga integrasi LLM dan deployment produksi. Memegang arsitektur, infrastruktur, dan delivery platform AI enterprise Bank Mandiri. Membangun infrastruktur data dan messaging berthroughput tinggi serta sistem berstandar regulasi untuk UU Pelindungan Data Pribadi dan Anti Pencucian Uang.",
-    "zh": "AI 与数据工程师，拥有 4 年以上经验，端到端架构并交付企业级生成式 AI、智能体 AI 和 MLOps 解决方案，涵盖本地 GPU 基础设施、CI/CD 自动化、LLM 集成与生产部署。负责 Bank Mandiri 企业 AI 平台的架构、基础设施与交付。构建了高吞吐量的数据与消息基础设施，以及符合印尼《个人数据保护法》和反洗钱要求的合规系统。",
-    "es": "Ingeniero de IA y Datos con más de 4 años de experiencia diseñando y entregando de extremo a extremo soluciones empresariales de IA generativa, IA agéntica y MLOps, desde infraestructura GPU on-premise y automatización CI/CD hasta integración de LLM y despliegue en producción. Responsable de la arquitectura, la infraestructura y la entrega de la plataforma de IA empresarial de Bank Mandiri. Construyó infraestructura de datos y mensajería de alto rendimiento y sistemas de nivel regulatorio para la Ley de Protección de Datos Personales de Indonesia y la prevención del blanqueo de capitales.",
-    "de": "AI & Data Engineer mit über 4 Jahren Erfahrung in Architektur und End-to-End-Umsetzung von Enterprise-Lösungen für Generative AI, Agentic AI und MLOps – von On-Premise-GPU-Infrastruktur und CI/CD-Automatisierung bis zu LLM-Integration und Produktivbetrieb. Verantwortlich für Architektur, Infrastruktur und Delivery der Enterprise-AI-Plattform der Bank Mandiri. Aufbau hochperformanter Daten- und Messaging-Infrastruktur sowie regulatorischer Systeme für Indonesiens Datenschutzgesetz und die Geldwäschebekämpfung.",
-    "fr": "Ingénieur IA & Data avec plus de 4 ans d'expérience dans la conception et la livraison de bout en bout de solutions d'entreprise en IA générative, IA agentique et MLOps, de l'infrastructure GPU on-premise et de l'automatisation CI/CD jusqu'à l'intégration de LLM et au déploiement en production. Responsable de l'architecture, de l'infrastructure et de la livraison de la plateforme d'IA d'entreprise de Bank Mandiri. A construit une infrastructure de données et de messagerie à haut débit ainsi que des systèmes conformes à la loi indonésienne sur la protection des données personnelles et à la lutte contre le blanchiment d'argent.",
-    "ja": "4年以上の経験を持つ AI・データエンジニア。オンプレミス GPU 基盤や CI/CD 自動化から LLM 統合、本番デプロイまで、エンタープライズ向け生成AI・エージェント型AI・MLOps ソリューションをエンドツーエンドで設計・提供。Bank Mandiri のエンタープライズ AI プラットフォームのアーキテクチャ、インフラ、デリバリーを担当。高スループットのデータ・メッセージング基盤と、インドネシア個人データ保護法およびマネーロンダリング対策に準拠した規制対応システムを構築。"
+    "en": "AI & Data Engineer with 4+ years of experience architecting and delivering enterprise Generative AI, Agentic AI, and MLOps solutions end-to-end — from CI/CD automation and LLM integration to production deployment. Owns the architecture, infrastructure, and delivery of Bank Mandiri's enterprise AI platform. Built high-throughput data and messaging infrastructure and regulatory-grade systems for Indonesia's Personal Data Protection Law and Anti-Money Laundering compliance.",
+    "id": "AI & Data Engineer dengan pengalaman lebih dari 4 tahun merancang dan menghadirkan solusi Generative AI, Agentic AI, dan MLOps tingkat enterprise secara end-to-end — mulai dari otomasi CI/CD dan integrasi LLM hingga deployment produksi. Memegang arsitektur, infrastruktur, dan delivery platform AI enterprise Bank Mandiri. Membangun infrastruktur data dan messaging berthroughput tinggi serta sistem berstandar regulasi untuk UU Pelindungan Data Pribadi dan Anti Pencucian Uang.",
+    "zh": "AI 与数据工程师，拥有 4 年以上经验，端到端架构并交付企业级生成式 AI、智能体 AI 和 MLOps 解决方案，涵盖 CI/CD 自动化、LLM 集成与生产部署。负责 Bank Mandiri 企业 AI 平台的架构、基础设施与交付。构建了高吞吐量的数据与消息基础设施，以及符合印尼《个人数据保护法》和反洗钱要求的合规系统。",
+    "es": "Ingeniero de IA y Datos con más de 4 años de experiencia diseñando y entregando de extremo a extremo soluciones empresariales de IA generativa, IA agéntica y MLOps, desde la automatización CI/CD y la integración de LLM hasta el despliegue en producción. Responsable de la arquitectura, la infraestructura y la entrega de la plataforma de IA empresarial de Bank Mandiri. Construyó infraestructura de datos y mensajería de alto rendimiento y sistemas de nivel regulatorio para la Ley de Protección de Datos Personales de Indonesia y la prevención del blanqueo de capitales.",
+    "de": "AI & Data Engineer mit über 4 Jahren Erfahrung in Architektur und End-to-End-Umsetzung von Enterprise-Lösungen für Generative AI, Agentic AI und MLOps – von CI/CD-Automatisierung und LLM-Integration bis zum Produktivbetrieb. Verantwortlich für Architektur, Infrastruktur und Delivery der Enterprise-AI-Plattform der Bank Mandiri. Aufbau hochperformanter Daten- und Messaging-Infrastruktur sowie regulatorischer Systeme für Indonesiens Datenschutzgesetz und die Geldwäschebekämpfung.",
+    "fr": "Ingénieur IA & Data avec plus de 4 ans d'expérience dans la conception et la livraison de bout en bout de solutions d'entreprise en IA générative, IA agentique et MLOps — de l'automatisation CI/CD et l'intégration de LLM jusqu'au déploiement en production. Responsable de l'architecture, de l'infrastructure et de la livraison de la plateforme IA d'entreprise de Bank Mandiri. A bâti une infrastructure de données et de messagerie à haut débit ainsi que des systèmes conformes à la loi indonésienne sur la protection des données personnelles et à la lutte anti-blanchiment.",
+    "ja": "4年以上の経験を持つ AI・データエンジニア。CI/CD 自動化や LLM 統合から本番デプロイまで、エンタープライズ向け生成AI・エージェント型AI・MLOps ソリューションをエンドツーエンドで設計・提供。Bank Mandiri のエンタープライズ AI プラットフォームのアーキテクチャ、インフラ、デリバリーを統括。高スループットのデータ／メッセージング基盤と、インドネシア個人データ保護法およびマネーロンダリング対策に準拠したシステムを構築。"
   },
   "competencies": [
     "Agentic AI & Generative AI Architecture",
     "LLM Integration & RAG",
     "DevOps & CI/CD (Jenkins, Docker, Kubernetes)",
     "Workflow Automation (n8n)",
-    "On-Premise & GPU Infrastructure (NVIDIA H100/B300)",
+    "On-Premise AI Infrastructure & MLOps",
     "Event Streaming (Kafka, RabbitMQ, Redis)",
     "Vector Databases (Milvus)",
     "Data Engineering & ETL",
@@ -70,7 +70,7 @@
     ],
     [
       "Infrastructure",
-      "On-premise servers, Google Cloud, GPU provisioning, MinIO, AWS S3"
+      "On-premise servers, Docker Swarm, Google Cloud, MinIO, AWS S3"
     ],
     [
       "Data & Messaging",
@@ -94,27 +94,28 @@
           "title": "Manager – AI & Data Engineer, Data Services Development",
           "period": "Aug 2025 – Present",
           "bullets": [
-            "Architect and own end-to-end delivery of the enterprise Generative AI & Agentic AI platform (CORE Gen AI, Chatbanking, Call Center, Mobile Banking, Compliance, Enterprise).",
-            "Designed, provisioned, and installed an on-premise AI stack: GPU servers (NVIDIA H100 & B300), application layer, and databases.",
-            "Built CI/CD and automation with Jenkins, Docker, and Kubernetes; agentic automation with n8n.",
-            "Integrated multiple LLMs for RAG and agentic use cases on a Milvus vector database.",
-            "Implemented event-driven, real-time infrastructure with Kafka, RabbitMQ, Redis, and Clickhouse."
+            "Lead architecture and end-to-end delivery of Bank Mandiri's enterprise Generative AI & Agentic AI platform, serving CORE Gen AI, Chatbanking, Call Center, Mobile Banking, Compliance, and enterprise use cases.",
+            "Integrate multiple LLMs for RAG and agentic workflows on a Milvus vector database, from prototype to production.",
+            "Build CI/CD and platform automation with Jenkins, Docker, and Kubernetes; orchestrate agentic automations with n8n.",
+            "Implement event-driven, real-time data infrastructure with Kafka, RabbitMQ, Redis, and ClickHouse.",
+            "Explored and worked hands-on with on-premise GPU servers (NVIDIA H100 & B300) for self-hosted LLM workloads."
           ]
         },
         {
           "title": "Manager – Solution Analyst, Data, Risk & Compliance Development",
           "period": "Oct 2023 – Aug 2025",
           "bullets": [
-            "Directed UU PDP compliance systems: Consent Management, Data Subject Rights, ROPA, DPIA, Data Breach Management.",
-            "Owned solution architecture across 18 channels and applications.",
-            "Led design and integration of a new Anti-Money Laundering system (KYC scoring, suspicious activity monitoring, EDD)."
+            "Directed delivery of UU PDP (Personal Data Protection) compliance systems: Consent Management, Data Subject Rights, ROPA, DPIA, and Data Breach Management.",
+            "Owned solution architecture and integration across 18 banking channels and applications.",
+            "Led design and integration of a new Anti-Money Laundering platform: KYC risk scoring, suspicious-activity monitoring, and Enhanced Due Diligence (EDD)."
           ]
         },
         {
           "title": "Data Engineer, IT Regulatory Reporting",
           "period": "Sep 2022 – Oct 2023",
           "bullets": [
-            "Developed regulatory reporting products: SLIK, SCV, MBOX, LLD; supported LBUT reporting."
+            "Developed regulatory reporting products for OJK and Bank Indonesia: SLIK, SCV, MBOX, and LLD.",
+            "Supported LBUT reporting and automated data pipelines feeding regulatory submissions."
           ]
         }
       ]
@@ -133,40 +134,33 @@
       ]
     },
     {
-      "company": "KoinWorks (PT Lunaria Annua Teknologi)",
-      "period": "Feb 2022 – Sep 2022",
+      "company": "Shopee International Indonesia",
+      "period": "Apr 2019 – Sep 2022",
       "roles": [
         {
           "title": "Data Analyst, Analytics Team",
-          "period": "",
+          "period": "Feb 2022 – Sep 2022",
           "bullets": [
-            "Built datamarts, Tableau visualizations, and automated recurring analytics reports (GCP BigQuery, Dataflow)."
+            "Designed and built datamarts on GCP BigQuery and Dataflow to serve business analytics.",
+            "Automated recurring analytics reports.",
+            "Delivered Tableau dashboards for business stakeholders."
           ]
-        }
-      ]
-    },
-    {
-      "company": "Shopee International Indonesia",
-      "period": "Feb 2021 – Feb 2022",
-      "roles": [
+        },
         {
-          "title": "Data Analyst, Risk Management",
-          "period": "",
+          "title": "Data Analyst, Risk Management & Fraud",
+          "period": "Feb 2021 – Feb 2022",
           "bullets": [
-            "Built scripts for hourly data export and live-checking; investigated anomalies to detect fraud and executed actions per Fraud SOP."
+            "Built scripts for hourly data exports and live checks on transaction activity.",
+            "Investigated anomalies to detect fraud patterns and executed follow-up actions according to the Fraud SOP."
           ]
-        }
-      ]
-    },
-    {
-      "company": "Astra Graphia Information Technology",
-      "period": "Apr 2019 – Feb 2021",
-      "roles": [
+        },
         {
           "title": "Data Engineer, Big Data & Analytics Platform",
-          "period": "",
+          "period": "Apr 2019 – Feb 2021",
           "bullets": [
-            "Owned data processing and modeling; built ETL on HDFS, Impala, Hive, and PySpark; automated manual workflows."
+            "Owned data processing and data modeling for the big data analytics platform.",
+            "Built ETL pipelines on HDFS with Hive, Impala, and PySpark.",
+            "Automated manual data workflows into scheduled, monitored jobs."
           ]
         }
       ]
@@ -254,7 +248,7 @@
     {
       "name": "HERO Platform",
       "desc": "This site: modular AI platform — static profile on GitHub Pages, Docker Swarm + Jenkins CI/CD, back office.",
-      "url": "https://github.com/hendrosaragih/HERO-Platform",
+      "url": "https://github.com/hendrosaragih/HERO",
       "tags": [
         "Docker Swarm",
         "Jenkins",

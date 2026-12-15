@@ -502,8 +502,11 @@
 
   function modMeta(m) {
     var parts = [];
-    if (m.phase != null) parts.push(t('phase', { n: m.phase }));
-    if (m.start) parts.push(fmtMonth(m.start) + (m.end ? ' – ' + fmtMonth(m.end) : ''));
+    if (m.release) parts.push(t(m.status === 'live' ? 'live_since' : 'release_on', { d: fmtMonth(m.release) }));
+    else {
+      if (m.phase != null) parts.push(t('phase', { n: m.phase }));
+      if (m.start) parts.push(fmtMonth(m.start) + (m.end ? ' – ' + fmtMonth(m.end) : ''));
+    }
     if (m.id === 'kaleidoscope') parts.push(t('kal_photos', { n: GALLERY.length }));
     return parts.join(' · ');
   }

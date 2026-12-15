@@ -6,9 +6,6 @@
       "icon": "images",
       "preview": "gallery",
       "status": "live",
-      "phase": null,
-      "start": null,
-      "end": null,
       "featured": true,
       "name": {
         "en": "Kaleidoscope"
@@ -28,16 +25,14 @@
           "Captions & dates",
           "Full-screen lightbox"
         ]
-      }
+      },
+      "release": "2026-12"
     },
     {
       "id": "profile",
       "icon": "user-round",
       "preview": "profile",
       "status": "live",
-      "phase": 1,
-      "start": "2027-01",
-      "end": "2027-03",
       "name": {
         "en": "Profile / Resume",
         "id": "Profil / Resume",
@@ -99,80 +94,14 @@
           "リンクとコンテンツの管理画面",
           "Profile API + PostgreSQL（フェーズ1）"
         ]
-      }
-    },
-    {
-      "id": "chatbot",
-      "icon": "bot",
-      "preview": "chat",
-      "status": "planned",
-      "phase": 3,
-      "start": "2027-07",
-      "end": "2027-12",
-      "name": {
-        "en": "AI Chatbot: Ask My Resume",
-        "id": "AI Chatbot: Tanya-Resume",
-        "zh": "AI 聊天机器人：简历问答",
-        "es": "Chatbot IA: Pregúntale al CV",
-        "de": "KI-Chatbot: Frag den Lebenslauf",
-        "fr": "Chatbot IA : Interrogez le CV",
-        "ja": "AIチャットボット：履歴書に質問"
       },
-      "tagline": {
-        "en": "Ask anything about experience and skills — answered by RAG over the profile data.",
-        "id": "Tanyakan apa saja tentang pengalaman & keahlian — dijawab oleh RAG di atas data profil.",
-        "zh": "随时询问经历与技能——由基于个人资料的 RAG 回答。",
-        "es": "Pregunta lo que quieras sobre experiencia y habilidades: responde un RAG sobre los datos del perfil.",
-        "de": "Fragen Sie alles zu Erfahrung und Fähigkeiten – beantwortet per RAG auf Basis der Profildaten.",
-        "fr": "Posez n'importe quelle question sur l'expérience et les compétences — réponse par RAG sur les données du profil.",
-        "ja": "経験やスキルについて何でも質問できます。プロフィールデータ上の RAG が回答します。"
-      },
-      "features": {
-        "en": [
-          "RAG with pgvector",
-          "n8n workflow orchestration",
-          "Use cases: Financial & Travel Planner"
-        ],
-        "id": [
-          "RAG dengan pgvector",
-          "Orkestrasi workflow n8n",
-          "Use case: Financial & Travel Planner"
-        ],
-        "zh": [
-          "基于 pgvector 的 RAG",
-          "n8n 工作流编排",
-          "用例：理财与旅行规划"
-        ],
-        "es": [
-          "RAG con pgvector",
-          "Orquestación de flujos con n8n",
-          "Casos de uso: planificador financiero y de viajes"
-        ],
-        "de": [
-          "RAG mit pgvector",
-          "Workflow-Orchestrierung mit n8n",
-          "Anwendungsfälle: Finanz- & Reiseplaner"
-        ],
-        "fr": [
-          "RAG avec pgvector",
-          "Orchestration de workflows n8n",
-          "Cas d'usage : planificateur financier et de voyage"
-        ],
-        "ja": [
-          "pgvector による RAG",
-          "n8n ワークフローのオーケストレーション",
-          "ユースケース：資産・旅行プランナー"
-        ]
-      }
+      "release": "2026-12"
     },
     {
       "id": "pesan",
       "icon": "mail",
       "preview": "message",
-      "status": "live",
-      "phase": 4,
-      "start": "2028-01",
-      "end": "2028-06",
+      "status": "soon",
       "name": {
         "en": "Leave a Message",
         "id": "Titip Pesan",
@@ -231,16 +160,76 @@
       "form": {
         "provider": "formsubmit",
         "endpoint": "https://formsubmit.co/ajax/hendrosaragih17@gmail.com"
-      }
+      },
+      "release": "2027-01"
+    },
+    {
+      "id": "chatbot",
+      "icon": "bot",
+      "preview": "chat",
+      "status": "planned",
+      "name": {
+        "en": "AI Chatbot: Ask My Resume",
+        "id": "AI Chatbot: Tanya-Resume",
+        "zh": "AI 聊天机器人：简历问答",
+        "es": "Chatbot IA: Pregúntale al CV",
+        "de": "KI-Chatbot: Frag den Lebenslauf",
+        "fr": "Chatbot IA : Interrogez le CV",
+        "ja": "AIチャットボット：履歴書に質問"
+      },
+      "tagline": {
+        "en": "Ask anything about experience and skills — answered by RAG over the profile data.",
+        "id": "Tanyakan apa saja tentang pengalaman & keahlian — dijawab oleh RAG di atas data profil.",
+        "zh": "随时询问经历与技能——由基于个人资料的 RAG 回答。",
+        "es": "Pregunta lo que quieras sobre experiencia y habilidades: responde un RAG sobre los datos del perfil.",
+        "de": "Fragen Sie alles zu Erfahrung und Fähigkeiten – beantwortet per RAG auf Basis der Profildaten.",
+        "fr": "Posez n'importe quelle question sur l'expérience et les compétences — réponse par RAG sur les données du profil.",
+        "ja": "経験やスキルについて何でも質問できます。プロフィールデータ上の RAG が回答します。"
+      },
+      "features": {
+        "en": [
+          "RAG with pgvector",
+          "n8n workflow orchestration",
+          "Use cases: Financial & Travel Planner"
+        ],
+        "id": [
+          "RAG dengan pgvector",
+          "Orkestrasi workflow n8n",
+          "Use case: Financial & Travel Planner"
+        ],
+        "zh": [
+          "基于 pgvector 的 RAG",
+          "n8n 工作流编排",
+          "用例：理财与旅行规划"
+        ],
+        "es": [
+          "RAG con pgvector",
+          "Orquestación de flujos con n8n",
+          "Casos de uso: planificador financiero y de viajes"
+        ],
+        "de": [
+          "RAG mit pgvector",
+          "Workflow-Orchestrierung mit n8n",
+          "Anwendungsfälle: Finanz- & Reiseplaner"
+        ],
+        "fr": [
+          "RAG avec pgvector",
+          "Orchestration de workflows n8n",
+          "Cas d'usage : planificateur financier et de voyage"
+        ],
+        "ja": [
+          "pgvector による RAG",
+          "n8n ワークフローのオーケストレーション",
+          "ユースケース：資産・旅行プランナー"
+        ]
+      },
+      "release": "2027-02"
     },
     {
       "id": "saham",
       "icon": "trending-up",
       "preview": "stocks",
       "status": "planned",
-      "phase": 4,
-      "start": "2028-01",
-      "end": "2028-06",
       "name": {
         "en": "IDX Stock Journal",
         "id": "Jurnal Saham IDX",
@@ -294,6 +283,88 @@
           "IDX 株式ジャーナル連携",
           "ポートフォリオダッシュボード",
           "価格・出来高アラート"
+        ]
+      },
+      "release": "2027-03"
+    },
+    {
+      "id": "finplan",
+      "icon": "piggy-bank",
+      "preview": null,
+      "status": "planned",
+      "release": "2027-04",
+      "name": {
+        "en": "AI Financial Planner",
+        "id": "AI Financial Planner"
+      },
+      "tagline": {
+        "en": "Turns income, spending and goals into a concrete monthly plan — budgets, emergency fund and investment allocation, explained by an AI agent.",
+        "id": "Mengubah pemasukan, pengeluaran, dan tujuan menjadi rencana bulanan yang konkret — anggaran, dana darurat, dan alokasi investasi, dijelaskan oleh agen AI."
+      },
+      "features": {
+        "en": [
+          "Goal-based budgeting & emergency-fund simulator",
+          "What-if scenarios (salary, inflation, returns)",
+          "Agentic workflow on n8n with explainable answers"
+        ],
+        "id": [
+          "Anggaran berbasis tujuan & simulator dana darurat",
+          "Skenario what-if (gaji, inflasi, imbal hasil)",
+          "Workflow agentik di n8n dengan jawaban yang bisa dijelaskan"
+        ]
+      }
+    },
+    {
+      "id": "travel",
+      "icon": "plane",
+      "preview": null,
+      "status": "planned",
+      "release": "2027-05",
+      "name": {
+        "en": "AI Travel Planner",
+        "id": "AI Travel Planner"
+      },
+      "tagline": {
+        "en": "Day-by-day itineraries from a single prompt: budget, route, weather and places — ready to export or share.",
+        "id": "Itinerary harian dari satu prompt: anggaran, rute, cuaca, dan tempat — siap diekspor atau dibagikan."
+      },
+      "features": {
+        "en": [
+          "Itinerary generator with budget breakdown",
+          "Maps & weather tool-calling",
+          "Export to PDF / calendar"
+        ],
+        "id": [
+          "Generator itinerary dengan rincian anggaran",
+          "Tool-calling peta & cuaca",
+          "Ekspor ke PDF / kalender"
+        ]
+      }
+    },
+    {
+      "id": "aieval",
+      "icon": "shield-check",
+      "preview": null,
+      "status": "idea",
+      "release": "2027-06",
+      "name": {
+        "en": "AI Eval & Guardrails Lab",
+        "id": "AI Eval & Guardrails Lab"
+      },
+      "tagline": {
+        "en": "A public lab to benchmark prompts and models, test guardrails, and keep an audit trail — the governance layer behind every AI module.",
+        "id": "Lab publik untuk membandingkan prompt dan model, menguji guardrail, dan menyimpan audit trail — lapisan tata kelola di balik setiap modul AI."
+      },
+      "features": {
+        "en": [
+          "Side-by-side model & prompt evaluation",
+          "Guardrail tests: PII, jailbreak, hallucination",
+          "Audit log & scorecards per release"
+        ],
+        "id": [
+          "Evaluasi model & prompt berdampingan",
+          "Uji guardrail: PII, jailbreak, halusinasi",
+          "Audit log & scorecard per rilis"
         ]
       }
     }

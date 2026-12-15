@@ -229,3 +229,17 @@ window.I18N = {
   };
   for (var l in X) { window.I18N[l] = window.I18N[l] || {}; for (var k in X[l]) window.I18N[l][k] = X[l][k]; }
 })();
+
+/* v1.1: monthly releases */
+(function () {
+  var X = {
+    en: { release_on: 'Release {d}', live_since: 'Live since {d}' },
+    id: { release_on: 'Rilis {d}', live_since: 'Live sejak {d}' },
+    zh: { release_on: '{d} 发布', live_since: '{d} 起上线' },
+    es: { release_on: 'Lanzamiento {d}', live_since: 'Activo desde {d}' },
+    de: { release_on: 'Release {d}', live_since: 'Live seit {d}' },
+    fr: { release_on: 'Sortie {d}', live_since: 'En ligne depuis {d}' },
+    ja: { release_on: '{d} リリース', live_since: '{d} から公開中' }
+  };
+  for (var l in X) { window.I18N[l] = window.I18N[l] || {}; for (var k in X[l]) window.I18N[l][k] = X[l][k]; }
+})();

@@ -5,7 +5,7 @@ Dua target deploy dari repo yang sama:
 
 | Target | Alur | URL |
 |---|---|---|
-| **GitHub Pages** (publik) | push `main` → GitHub Actions (`.github/workflows/pages.yml`) | `https://hendrosaragih.github.io/HERO-Platform/` |
+| **GitHub Pages** (publik) | push `main` → GitHub Actions (`.github/workflows/pages.yml`) | `https://hendrosaragih.github.io/HERO/` |
 | Docker Swarm (lokal/server) | push `main` → Jenkins (poll SCM) → ghcr.io → `docker stack deploy` | `http://<host>:8080` |
 
 ## GitHub Pages (sekali setup)

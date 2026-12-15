@@ -1,19 +1,22 @@
 # Platform AI Microservices — Project Context & Roadmap 2026–2028
-Pemilik: Hendro Pratama Saragih | Versi: v1.0 | Update: 15 Des 2026
+Pemilik: Hendro Pratama Saragih | Versi: v1.1 | Update: 15 Des 2026
 > File ini = sumber konteks tunggal. Tempel/unggah ke LLM mana pun (Claude, Gemini, DeepSeek, dll). Setiap sesi brainstorming, tambahkan entri di **Changelog** di bawah.
 
 ## 1. Visi
 Satu domain, banyak modul, dibangun bertahap dengan LLM coding tools (Claude Code, Antigravity, OpenCode). Tiap modul = microservice independen di belakang satu gateway.
 
-## 2. Modul
-| # | Modul | Isi | Status |
-|---|---|---|---|
-| 1 | Profil / Resume | CRUD pengalaman, pendidikan, skill, proyek, sertifikasi; halaman publik; export PDF & JSON Resume; ID/EN | Next |
-| 2 | Platform Core | Auth/SSO, API gateway, event bus, observability, UI kit | Planned |
-| 3 | AI Chatbot (n8n) | Chat service + workflow n8n; use case Financial Planner, Travel Planner, Tanya-Resume | Planned |
-| 4 | Titip Pesan | Pengunjung menitipkan pesan, moderasi, notifikasi (email/WA/Telegram), pesan terjadwal | Planned (asumsi: perlu dikonfirmasi) |
-| 5 | Finance & Saham | Integrasi jurnal saham IDX, dashboard, alert | Idea |
-| 6 | AI Eval & Governance | Uji prompt/model, guardrail, audit log | Idea |
+## 2. Modul (rilis 1 modul / bulan — detail & nilai: `docs/ARCHITECTURE.md` §8)
+| Rilis | Modul | Status |
+|---|---|---|
+| Des 2026 | Kaleidoscope (galeri) | Live — rilis pertama |
+| Des 2026 | Profile / Resume | Live |
+| Jan 2027 | Leave a Message (Titip Pesan) | Beta via FormSubmit; full (Postgres + Tunnel) Jan |
+| Feb 2027 | Ask My Resume (AI Chatbot RAG) | Planned |
+| Mar 2027 | IDX Stock Journal | Planned |
+| Apr 2027 | AI Financial Planner | Planned |
+| Mei 2027 | AI Travel Planner | Planned |
+| Jun 2027 | AI Eval & Guardrails Lab | Idea |
+Fondasi (Platform Core: SSO, gateway, observability, event bus) berjalan paralel per kuartal.
 
 ## 3. Arsitektur (target)
 - Satu domain: `app.domain` (shell), `api.domain` (gateway), `profile.domain`, `chat.domain`, `pesan.domain`; atau path-based `/profile`, `/chat`.
@@ -27,7 +30,7 @@ Satu domain, banyak modul, dibangun bertahap dengan LLM coding tools (Claude Cod
 - Docker Swarm 2 node: `docker-desktop` (Windows, Leader, engine 29.6.1) + `worker-1` (engine 27.5.1).
 - Tooling: GitHub (kode) → Jenkins (CI/CD) → registry (**ghcr.io**, privat, token GitHub; Harbor opsional nanti setelah domain siap) → `docker stack deploy`; Nginx sebagai gateway (:8080).
 - Risiko: overlay Docker Desktop (WSL2) ↔ worker-1 perlu port 2377/7946/4789 terbuka; manager tunggal = tanpa HA; Harbor tanpa TLS butuh `insecure-registries` di semua node.
-- Repo GitHub: `hendrosaragih/HERO-Platform` (publik, branch `main`). Situs publik: GitHub Pages `https://hendrosaragih.github.io/HERO-Platform/` (+ back office `/admin/`). Jenkins lokal: `http://localhost:8085`, job `platform-web`.
+- Repo GitHub: `hendrosaragih/HERO` (publik, branch `main`). Situs publik: GitHub Pages `https://hendrosaragih.github.io/HERO/` (+ back office `/admin/`). Jenkins lokal: `http://localhost:8085`, job `platform-web`.
 - Repo: `apps/web` (nginx + statis, baca `profile.json`), `infra/` (stack + gateway), `Jenkinsfile`, `docs/`. Lihat `README.md` di repo.
 
 ## 4. Roadmap
@@ -79,3 +82,4 @@ Satu domain, banyak modul, dibangun bertahap dengan LLM coding tools (Claude Cod
 - 2026-12-15 v0.8: Hosting publik dipindah ke **GitHub Pages** (`.github/workflows/pages.yml`, deploy `apps/web/public`; Swarm + Jenkins tetap untuk modul backend Fase 1+). **Back office** `/admin/` (ADR: GitHub Pages statis → tidak ada login password; autentikasi = GitHub fine-grained token Contents R/W, simpan = commit via GitHub API; usulan admin/admin ditolak karena terbaca publik & melanggar aturan "tanpa password di Git"). Tab Links (link-tree dinamis: ikon Simple Icons 13.21.0/Lucide/URL kustom, label, URL https/mailto, urutan, sembunyikan), Profile (headline/ringkasan per bahasa), Modules (status/fase/periode), Raw JSON. **i18n**: UI default English + id, zh, es, de, fr, ja (`assets/i18n.js`, pemilih bahasa di navbar, `?lang=xx`); konten `profile.json`/`modules.json` mendukung objek per bahasa; tanggal modul diformat `Intl`. Skema baru: `links` = `[{label,icon,url,hidden?}]` (format lama tetap dibaca), modul pakai `status`/`phase`/`start`/`end`. Akun sosial lain (SoundCloud, Spotify, X, Instagram, Medium) belum diisi: URL harus dari pemilik via back office.
 - 2026-12-15 v0.9: **Bug admin "file changed on GitHub"** diperbaiki: simpan kini **satu commit atomik** via Git Data API (ref → tree → commit → update ref, fast-forward), cek konflik per file (sha/konten terbaru), konfirmasi sebelum menimpa, retry otomatis bila branch bergeser; sebelumnya 2 PUT Contents API dengan sha lama (lag replika GitHub). **Tema default light** (dark hanya jika dipilih). Layout: bento 3 kolom rata bawah (kartu terakhir tiap kolom flex), Tech Stack grid sejajar, paragraf justify. **Modul Kaleidoscope** (galeri, nama English): `gallery.json` + `gallery/` (WebP ≤1920px + thumbnail 640px, kompres di browser), kartu modul + lightbox; tab **Gallery** di admin (upload/drag-drop, caption, tanggal, urutan, hapus). **Titip Pesan**: form lengkap (validasi, jadwal kirim, consent, honeypot, i18n 7 bahasa); pengiriman dikonfigurasi di admin (`modules.json` → `form.provider`: kosong/`formsubmit`/`api`), default nonaktif. **Profil diperkaya** dari sumber publik terverifikasi (GitHub API, Medium RSS, repositori IPB, IJEECS, HKI Telkom University): detail IJEECS 43(1) DOI, tesis IPB, MoSV-1D = **hak cipta** (bukan paten), pengalaman Telkom Indonesia/Vallet/asisten Telkom University, 6 proyek GitHub, 10 artikel Medium, link X @SaragihHendro. LinkedIn tidak bisa dibaca (login wall). Avatar/favicon sementara `assets/avatar.svg` (inisial) menunggu foto pemilik untuk versi kartun. Workflow Pages: checkout@v5, upload-pages-artifact@v4, validasi gallery.json. Perlu konfirmasi pemilik: periode Astra Graphia (portofolio lama: Nov 2020–Feb 2021) dan jabatan di Shopee. Rencana berikutnya (menunggu persetujuan, menyentuh `infra/`): Postgres + Message API + SMTP + akses DBeaver.
 - 2026-12-15 v1.0: **Titip Pesan aktif via FormSubmit.co** (`modules.json` form.provider=formsubmit; aktivasi lewat email pertama). **Stack `data`** di Swarm: Postgres 17 (schema `hero`: `messages`, `users`; role `hero_owner`, `message_app` = API, `hendro` = read-only untuk DBeaver) + **Message API** FastAPI (`services/message-api`: validasi, rate limit 5/jam per hash IP, pesan terjadwal, kirim email via SMTP Gmail jika secret diisi). Network overlay attachable `hero_backend`; gateway nginx join network itu dan route `/api/messages`. Semua password = Docker secrets (+ salinan lokal di luar Git `%USERPROFILE%\.hero-secrets\hero-db.env`). **DBeaver**: `localhost:5433` via `infra/compose.dbeaver.yml` (socat, bind 127.0.0.1) karena port Swarm tidak tembus ke Windows dan 5432 dipakai PostgreSQL 18 lokal. **Cloudflare Tunnel** disiapkan (`infra/stack-tunnel.yml`, secret `cf_tunnel_token`) — menunggu domain + token. Panduan: `infra/README-data.md`. Message API belum masuk Jenkinsfile (image lokal `hero/message-api:local`).
+- 2026-12-15 v1.1: Repo diganti nama **HERO-Platform → HERO** (situs `https://hendrosaragih.github.io/HERO/`; rename dilakukan owner di GitHub Settings; admin memigrasi sesi lama otomatis). **Dokumentasi lengkap** `docs/ARCHITECTURE.md`: diagram, inventaris stack/service/port, alur CI/CD & pesan, skema DB, tabel akses & kredensial (tanpa password; lokasi secret saja), roadmap modul + nilai + ukuran sukses, roadmap fondasi, risiko. **Rilis modul tiap bulan** (`modules.json` field `release`, menggantikan phase/start/end; admin: input "Release month"): Kaleidoscope & Profile Des 2026 (live), Leave a Message Jan 2027, Ask My Resume Feb, IDX Stock Journal Mar, + modul baru AI Financial Planner Apr, AI Travel Planner Mei, AI Eval & Guardrails Lab Jun 2027 (teks en/id; bahasa lain fallback en). **Profil:** Astra Graphia + Shopee + KoinWorks digabung jadi satu entri **Shopee International Indonesia** (Apr 2019–Sep 2022) dengan 3 sub-jabatan sesuai LinkedIn (permintaan owner); bullet gaya LinkedIn; GPU hanya disebut sekali (bullet Bank Mandiri), dihapus dari summary/kompetensi/skill.

@@ -39,7 +39,7 @@
       <input id="in-token" type="password" autocomplete="off" required class="inp font-mono" placeholder="github_pat_…"></label>
     <div class="mt-3 grid grid-cols-3 gap-3">
       <label class="col-span-2 block"><span class="mb-1 block text-xs text-zinc-400">Repository</span>
-        <input id="in-repo" class="inp font-mono" value="hendrosaragih/HERO-Platform" required></label>
+        <input id="in-repo" class="inp font-mono" value="hendrosaragih/HERO" required></label>
       <label class="block"><span class="mb-1 block text-xs text-zinc-400">Branch</span>
         <input id="in-branch" class="inp font-mono" value="main" required></label>
     </div>
@@ -125,7 +125,7 @@
 
     <!-- MODULES -->
     <div data-panel="modules" class="hidden">
-      <div class="mb-4"><h2 class="text-lg font-semibold">Modules</h2><p class="text-sm text-zinc-500">Status and timeline of the module cards. Texts per language: edit in Raw JSON.</p></div>
+      <div class="mb-4"><h2 class="text-lg font-semibold">Modules</h2><p class="text-sm text-zinc-500">Status and release month of each module card (one release per month). Texts per language: edit in Raw JSON.</p></div>
       <div id="mod-list" class="grid gap-3 sm:grid-cols-2"></div>
     </div>
 
@@ -231,7 +231,11 @@
     } catch (e) {}
   }
   function readSession() {
-    try { return JSON.parse(sessionStorage.getItem(STORE) || localStorage.getItem(STORE) || 'null'); } catch (e) { return null; }
+    try {
+      var v = JSON.parse(sessionStorage.getItem(STORE) || localStorage.getItem(STORE) || 'null');
+      if (v && /^hendrosaragih\/HERO-Platform$/i.test(v.repo || '')) v.repo = 'hendrosaragih/HERO'; // repo renamed
+      return v;
+    } catch (e) { return null; }
   }
   function signIn(token, repo, branch, remember) {
     var parts = String(repo).trim().split('/');
@@ -397,9 +401,7 @@
         + '<p class="font-semibold">' + esc(name(m)) + ' <span class="font-mono text-[11px] text-zinc-500">#' + esc(m.id) + '</span></p>'
         + '<div class="mt-3 grid grid-cols-2 gap-2">'
         + '<label class="block"><span class="mb-1 block text-[11px] text-zinc-500">Status</span><select data-f="status" class="inp">' + STATUSES.map(function (s) { return '<option value="' + s[0] + '"' + (m.status === s[0] ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label>'
-        + '<label class="block"><span class="mb-1 block text-[11px] text-zinc-500">Phase</span><input data-f="phase" type="number" min="0" max="9" class="inp" value="' + esc(m.phase) + '"></label>'
-        + '<label class="block"><span class="mb-1 block text-[11px] text-zinc-500">Start</span><input data-f="start" type="month" class="inp" value="' + esc(m.start) + '"></label>'
-        + '<label class="block"><span class="mb-1 block text-[11px] text-zinc-500">End</span><input data-f="end" type="month" class="inp" value="' + esc(m.end) + '"></label>'
+        + '<label class="block"><span class="mb-1 block text-[11px] text-zinc-500">Release month</span><input data-f="release" type="month" class="inp" value="' + esc(m.release) + '"></label>'
         + '</div>'
         + (m.preview === 'message' ? formSettings(m) : '')
         + '</div>';
