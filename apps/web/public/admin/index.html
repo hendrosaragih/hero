@@ -203,7 +203,7 @@
       .then(function (r) {
         return r.text().then(function (txt) {
           var data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
-          if (!r.ok) { var err = new Error((data && data.message) || ('HTTP ' + r.status)); err.status = r.status; throw err; }
+          if (!r.ok) { var err = new Error((data && data.message) || ('HTTP ' + r.status)); err.status = r.status; err.where = (opts.method || 'GET') + ' ' + path.split('?')[0].replace(repoPath(), ''); throw err; }
           return data;
         });
       });
@@ -605,7 +605,7 @@
     }).catch(function (err) {
       refreshDirty();
       var msg = err.cancelled ? err.message
-        : err.status === 403 || err.status === 404 ? 'The token is not allowed to write to this repository (needs Contents: Read and write).'
+        : err.status === 403 || err.status === 404 ? 'GitHub refused the write (' + err.status + ' ' + err.message + ' at ' + (err.where || '?') + '). Check the token: Repository access must include ' + S.owner + '/' + S.repo + ' and Permissions → Contents must be "Read and write".'
         : err.status === 401 ? 'Token expired or revoked. Sign in again.'
         : err.status === 409 || err.status === 422 ? 'GitHub kept changing while saving. Wait a few seconds and click Save again — your edits are still here.'
         : err.message;
