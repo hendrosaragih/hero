@@ -152,7 +152,7 @@
   <div id="state-ready" class="hidden">
 
     <!-- HERO -->
-    <section id="tentang" class="pt-14 sm:pt-20">
+    <section id="tentang" class="pt-12 sm:pt-16">
       <div class="reveal">
         <span class="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/60 px-3 py-1 font-mono text-[11px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
           <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span></span>
@@ -185,34 +185,34 @@
     </section>
 
     <!-- EXPERIENCE -->
-    <section id="pengalaman" class="pt-24">
-      <header class="reveal mb-8">
+    <section id="pengalaman" class="pt-20 sm:pt-24">
+      <header class="reveal mb-6 sm:mb-8">
         <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400" data-i18n="exp_kicker">// Experience & Education</p>
         <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" data-i18n="exp_title">Career journey</h2>
       </header>
       <div id="exp-card"></div>
-      <div id="bento" class="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="bento" class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
     </section>
 
     <!-- TECH STACK + PROJECTS -->
-    <section id="stack" class="pt-20">
-      <header class="reveal mb-8">
+    <section id="stack" class="pt-20 sm:pt-24">
+      <header class="reveal mb-6 sm:mb-8">
         <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400" data-i18n="stack_kicker">// Tech Stack</p>
         <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" data-i18n="stack_title">Technical skills</h2>
       </header>
-      <div id="stack-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
-      <h3 class="reveal mb-4 mt-8 flex items-center gap-2 text-sm font-semibold"><i data-lucide="folder-git-2" class="h-4 w-4 text-cyan-600 dark:text-cyan-400"></i><span data-i18n="card_projects">Selected projects</span></h3>
-      <div id="projects-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="stack-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <h3 class="reveal mb-4 mt-10 flex items-center gap-2 text-sm font-semibold"><i data-lucide="folder-git-2" class="h-4 w-4 text-cyan-600 dark:text-cyan-400"></i><span data-i18n="card_projects">Selected projects</span></h3>
+      <div id="projects-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
 
     <!-- MODULES HUB -->
-    <section id="modul" class="pt-24">
-      <header class="reveal mb-8">
+    <section id="modul" class="pt-20 sm:pt-24">
+      <header class="reveal mb-6 sm:mb-8">
         <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400" data-i18n="mod_kicker">// Module Ecosystem</p>
         <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" data-i18n="mod_title">The platform in progress</h2>
         <p class="justify mt-2 max-w-2xl text-sm text-zinc-500 dark:text-zinc-400" data-i18n="mod_desc"></p>
       </header>
-      <div id="modules-grid" class="grid gap-4 sm:grid-cols-2"></div>
+      <div id="modules-grid" class="grid gap-5 sm:grid-cols-2"></div>
     </section>
   </div>
 </main>
@@ -410,7 +410,7 @@
     var cards = [
       card('graduation-cap', t('card_education'), timelineEducation(arr(p.education))),
       card('badge-check', t('card_certifications'), list(arr(L(p.certifications)))),
-      card('book-open', t('card_publications'), list(arr(L(p.publications)), true)),
+      card('book-open', t('card_publications'), list(arr(L(p.publications)))),
       card('award', t('card_awards'), list(arr(L(p.awards)))),
       card('languages', t('card_languages'), list(arr(L(p.languages))))
     ];
@@ -418,7 +418,7 @@
     // Three stacked columns; the last card of each column stretches so all columns end flush (no gaps).
     var cols = [[cards[0], cards[1]], [cards[2], cards[3]], [cards[4], writing]].map(function (c) { return c.filter(Boolean); });
     $('#bento').innerHTML = cols.map(function (c, i) {
-      return '<div class="flex flex-col gap-4 [&>article:last-child]:flex-1' + (i === 2 ? ' md:col-span-2 lg:col-span-1' : '') + '">' + c.join('') + '</div>';
+      return '<div class="flex flex-col gap-5 [&>article:last-child]:flex-1' + (i === 2 ? ' md:col-span-2 lg:col-span-1' : '') + '">' + c.join('') + '</div>';
     }).join('');
 
     // Skills (masonry)
@@ -430,7 +430,7 @@
         + '<h3 class="font-semibold">' + esc(cat) + '</h3><span class="ml-auto font-mono text-[11px] text-zinc-400">' + items.length + '</span></div>'
         + '<div class="mt-4 flex flex-wrap gap-1.5">' + items.map(function (i) {
             return '<span class="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-zinc-50 px-2 py-1 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">'
-              + '<span class="h-1 w-1 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400"></span>' + esc(i) + '</span>';
+              + '<span class="h-1.5 w-1.5 rounded-full bg-cyan-500 dark:bg-cyan-400"></span>' + esc(i) + '</span>';
           }).join('') + '</div></div>';
     }).join('');
 
@@ -449,54 +449,72 @@
     $('#year').textContent = new Date().getFullYear();
   }
 
+  // One dot system for the whole page (bright, aligned to the first text line)
+  var DOT = '<span aria-hidden="true" class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500 ring-[3px] ring-cyan-500/20 dark:bg-cyan-400 dark:ring-cyan-400/20"></span>';
+  var NODE = function (big, live) {
+    var size = big ? 'h-3.5 w-3.5' : 'h-3 w-3';
+    return '<span aria-hidden="true" class="absolute left-0 top-1 grid ' + size + ' -translate-x-1/2 place-items-center">'
+      + (live ? '<span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-60"></span>' : '')
+      + '<span class="relative ' + size + ' rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500 ring-4 ring-white shadow-[0_0_10px_rgba(34,211,238,.55)] dark:ring-card"></span></span>';
+  };
+  var ROLE_NODE = '<span aria-hidden="true" class="absolute left-0 top-[7px] h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-indigo-500 bg-white dark:border-indigo-400 dark:bg-card"></span>';
+
   function card(ic, title, body) {
-    return '<article class="reveal print-avoid ' + CARD + ' p-5 sm:p-6">'
-      + '<h3 class="mb-5 flex items-center gap-2 text-sm font-semibold"><span class="text-cyan-600 dark:text-cyan-400">' + icon(ic) + '</span>' + esc(title) + '</h3>'
+    return '<article class="reveal print-avoid ' + CARD + ' p-6">'
+      + '<h3 class="mb-4 flex items-center gap-2 text-sm font-semibold"><span class="grid h-7 w-7 place-items-center rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">' + icon(ic, 'h-3.5 w-3.5') + '</span>' + esc(title) + '</h3>'
       + body + '</article>';
   }
 
-  function list(items, justify) {
-    if (!items.length) return '<p class="text-sm text-zinc-500">—</p>';
-    return '<ul class="space-y-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">' + items.map(function (x) {
-      return '<li class="flex gap-2.5"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-cyan-500"></span><span' + (justify ? ' class="justify"' : '') + '>' + esc(L(x)) + '</span></li>';
+  function bullets(items, cls, justify) {
+    return '<ul class="space-y-1.5 text-sm leading-6 text-zinc-600 dark:text-zinc-400' + (cls ? ' ' + cls : '') + '">' + items.map(function (x) {
+      return '<li class="flex gap-3">' + DOT + '<span class="min-w-0' + (justify ? ' justify' : '') + '">' + esc(L(x)) + '</span></li>';
     }).join('') + '</ul>';
   }
 
+  function list(items) {
+    if (!items.length) return '<p class="text-sm text-zinc-500">—</p>';
+    return bullets(items);
+  }
+
   function articles(items) {
-    return '<ul class="divide-y divide-zinc-100 text-sm dark:divide-zinc-800">' + items.map(function (a) {
-      return '<li><a href="' + esc(safeUrl(a.url)) + '" target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-3 py-2.5 first:pt-0 last:pb-0">'
-        + '<span class="text-zinc-700 transition group-hover:text-cyan-700 dark:text-zinc-300 dark:group-hover:text-cyan-300">' + esc(L(a.title)) + '</span>'
-        + '<span class="shrink-0 font-mono text-[11px] text-zinc-500">' + esc(fmtDate(a.date)) + '</span></a></li>';
+    return '<ul class="space-y-1.5 text-sm leading-6">' + items.map(function (a) {
+      return '<li><a href="' + esc(safeUrl(a.url)) + '" target="_blank" rel="noopener noreferrer" class="group flex gap-3">' + DOT
+        + '<span class="min-w-0 flex-1 text-zinc-700 transition group-hover:text-cyan-700 dark:text-zinc-300 dark:group-hover:text-cyan-300">' + esc(L(a.title)) + '</span>'
+        + '<span class="shrink-0 pt-[3px] font-mono text-[11px] leading-5 text-zinc-500">' + esc(fmtDate(a.date)) + '</span></a></li>';
     }).join('') + '</ul>';
   }
 
   function timelineExperience(exp) {
-    return '<ol class="relative space-y-8 border-l border-zinc-200 pl-6 dark:border-zinc-800">' + exp.map(function (c) {
+    return '<ol class="relative ml-1.5 space-y-7 border-l-2 border-zinc-200 dark:border-zinc-800">' + exp.map(function (c) {
       var current = /present|sekarang/i.test(L(c.period) || '');
-      return '<li class="relative">'
-        + '<span class="absolute -left-[31px] top-1 grid h-4 w-4 place-items-center rounded-full border ' + (current ? 'border-cyan-500/60 bg-cyan-500/20' : 'border-zinc-300 bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900') + '">'
-        + '<span class="h-1.5 w-1.5 rounded-full ' + (current ? 'bg-cyan-500' : 'bg-zinc-400 dark:bg-zinc-600') + '"></span></span>'
-        + '<div class="flex flex-wrap items-center gap-x-3 gap-y-1"><h4 class="font-semibold">' + esc(L(c.company)) + '</h4>'
+      var roles = arr(c.roles);
+      var single = roles.length === 1 && !L(roles[0].period);
+      var head = '<div class="flex flex-wrap items-center gap-x-3 gap-y-1"><h4 class="font-semibold leading-6">' + esc(L(c.company)) + '</h4>'
         + '<span class="' + MONO_BADGE + '">' + esc(L(c.period)) + '</span>'
-        + (current ? '<span class="rounded-md bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-cyan-700 dark:text-cyan-300">' + esc(t('current')) + '</span>' : '') + '</div>'
-        + '<div class="mt-3 space-y-3">' + arr(c.roles).map(function (r) {
-            var bullets = arr(L(r.bullets));
-            return '<div class="rounded-xl border border-zinc-100 bg-zinc-50/70 p-4 dark:border-zinc-800/80 dark:bg-zinc-900/40">'
-              + '<div class="flex flex-wrap items-center justify-between gap-2"><h5 class="text-sm font-medium text-zinc-800 dark:text-zinc-200">' + esc(L(r.title)) + '</h5>'
-              + (L(r.period) ? '<span class="font-mono text-[11px] text-zinc-500">' + esc(L(r.period)) + '</span>' : '') + '</div>'
-              + (bullets.length ? '<ul class="mt-2.5 space-y-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">' + bullets.map(function (b) {
-                  return '<li class="flex gap-2"><span class="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-600"></span><span class="justify">' + esc(L(b)) + '</span></li>';
-                }).join('') + '</ul>' : '') + '</div>';
-          }).join('') + '</div></li>';
+        + (current ? '<span class="rounded-md bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-cyan-700 dark:text-cyan-300">' + esc(t('current')) + '</span>' : '') + '</div>';
+      var body;
+      if (single) {
+        var b = arr(L(roles[0].bullets));
+        body = '<p class="mt-0.5 text-sm font-medium text-indigo-600 dark:text-indigo-300">' + esc(L(roles[0].title)) + '</p>' + (b.length ? bullets(b, 'mt-2', true) : '');
+      } else {
+        body = '<ol class="relative mt-3 ml-1 space-y-4 border-l border-dashed border-indigo-300 dark:border-indigo-500/40">' + roles.map(function (r) {
+          var b = arr(L(r.bullets));
+          return '<li class="relative pl-5">' + ROLE_NODE
+            + '<div class="flex flex-wrap items-baseline justify-between gap-x-3"><h5 class="text-sm font-semibold text-indigo-600 dark:text-indigo-300">' + esc(L(r.title)) + '</h5>'
+            + (L(r.period) ? '<span class="font-mono text-[11px] text-zinc-500">' + esc(L(r.period)) + '</span>' : '') + '</div>'
+            + (b.length ? bullets(b, 'mt-1.5', true) : '') + '</li>';
+        }).join('') + '</ol>';
+      }
+      return '<li class="relative pl-7">' + NODE(true, current) + head + body + '</li>';
     }).join('') + '</ol>';
   }
 
   function timelineEducation(edu) {
-    return '<ol class="relative space-y-6 border-l border-zinc-200 pl-5 dark:border-zinc-800">' + edu.map(function (e) {
-      return '<li class="relative"><span class="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-indigo-500 dark:border-card"></span>'
+    return '<ol class="relative ml-1.5 space-y-5 border-l-2 border-zinc-200 dark:border-zinc-800">' + edu.map(function (e) {
+      return '<li class="relative pl-6">' + NODE(false, /present|sekarang/i.test(L(e.period) || ''))
         + '<span class="' + MONO_BADGE + '">' + esc(L(e.period)) + '</span>'
-        + '<h4 class="mt-2 text-sm font-semibold leading-snug">' + esc(L(e.title)) + '</h4>'
-        + '<p class="justify mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">' + esc(L(e.detail)) + '</p></li>';
+        + '<h4 class="mt-1.5 text-sm font-semibold leading-snug">' + esc(L(e.title)) + '</h4>'
+        + '<p class="mt-1 text-xs leading-5 text-zinc-500 dark:text-zinc-400">' + esc(L(e.detail)) + '</p></li>';
     }).join('') + '</ol>';
   }
 
