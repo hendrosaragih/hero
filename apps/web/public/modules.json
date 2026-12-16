@@ -26,7 +26,7 @@
           "Full-screen lightbox"
         ]
       },
-      "release": "2026-12"
+      "release": "2026-05"
     },
     {
       "id": "profile",
@@ -95,7 +95,7 @@
           "Profile API + PostgreSQL（フェーズ1）"
         ]
       },
-      "release": "2026-12"
+      "release": "2026-05"
     },
     {
       "id": "pesan",
@@ -161,7 +161,7 @@
         "provider": "formsubmit",
         "endpoint": "https://formsubmit.co/ajax/2f2e5b10b4e17c9de10dd4a9009fd0db"
       },
-      "release": "2026-12"
+      "release": "2026-05"
     },
     {
       "id": "chatbot",
@@ -223,7 +223,7 @@
           "ユースケース：資産・旅行プランナー"
         ]
       },
-      "release": "2026-12",
+      "release": "2026-05",
       "api": {
         "endpoint": "https://custom-delivery-faculty-agricultural.trycloudflare.com/api/chat"
       }
@@ -288,14 +288,14 @@
           "価格・出来高アラート"
         ]
       },
-      "release": "2027-02"
+      "release": "2027-01"
     },
     {
       "id": "finplan",
       "icon": "piggy-bank",
       "preview": null,
       "status": "planned",
-      "release": "2027-03",
+      "release": "2027-01",
       "name": {
         "en": "AI Financial Planner",
         "id": "AI Financial Planner"
@@ -322,7 +322,7 @@
       "icon": "plane",
       "preview": null,
       "status": "planned",
-      "release": "2027-04",
+      "release": "2027-01",
       "name": {
         "en": "AI Travel Planner",
         "id": "AI Travel Planner"
@@ -349,7 +349,7 @@
       "icon": "shield-check",
       "preview": null,
       "status": "idea",
-      "release": "2027-05",
+      "release": "2027-02",
       "name": {
         "en": "AI Eval & Guardrails Lab",
         "id": "AI Eval & Guardrails Lab"
@@ -376,7 +376,7 @@
       "icon": "notebook-pen",
       "preview": "features",
       "status": "idea",
-      "release": "2027-06",
+      "release": "2027-02",
       "name": {
         "en": "AI Daily Journal",
         "id": "Jurnal Harian AI"
