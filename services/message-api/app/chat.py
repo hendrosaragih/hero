@@ -50,11 +50,11 @@ def ip_prefix(ip: str) -> str:
     return ".".join(parts[:3]) + ".0/24" if len(parts) == 4 else ""
 
 
-def call_n8n(question: str, lang: str) -> dict:
+def call_n8n(question: str, lang: str, timeout: int = N8N_TIMEOUT) -> dict:
     req = urllib.request.Request(
         N8N_URL, data=json.dumps({"question": question, "lang": lang}).encode(),
         headers={"Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=N8N_TIMEOUT) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode("utf-8", "replace"))
 
 
@@ -155,12 +155,14 @@ async def warm_loop() -> None:
     """Keep the LLM and its prompt cache hot: the first question after a quiet period would otherwise take ~100 s
     on CPU. Sends a tiny real request through the same workflow (not logged) every WARM_INTERVAL seconds."""
     interval = int(os.getenv("WARM_INTERVAL", "600"))
-    await asyncio.sleep(20)
+    await asyncio.sleep(int(os.getenv("WARM_DELAY", "120")))
     while True:
         t0 = time.monotonic()
         try:
-            await asyncio.to_thread(call_n8n, "ok", "en")
+            await asyncio.to_thread(call_n8n, "ok", "en", 330)
             log.info("llm warm-up ok in %.0fs", time.monotonic() - t0)
         except Exception as e:
-            log.warning("llm warm-up failed: %s", e)
+            log.warning("llm warm-up failed: %s (retry in 30 s)", e)
+            await asyncio.sleep(30)
+            continue
         await asyncio.sleep(interval)

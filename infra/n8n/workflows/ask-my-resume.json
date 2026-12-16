@@ -50,7 +50,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify($json.body) }}",
-        "options": { "timeout": 110000 }
+        "options": { "timeout": 300000 }
       }
     },
     {
