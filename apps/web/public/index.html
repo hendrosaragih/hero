@@ -51,7 +51,8 @@
   }
   .bg-grid { background-image: linear-gradient(to right, rgba(113,113,122,.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(113,113,122,.08) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 40%, transparent 100%); mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 40%, transparent 100%); }
   .glow { background: radial-gradient(600px circle at 50% -10%, rgba(34,211,238,.14), transparent 60%), radial-gradient(500px circle at 85% 10%, rgba(99,102,241,.14), transparent 60%); }
-  .justify { text-align: justify; text-justify: inter-word; -webkit-hyphens: auto; hyphens: auto; }
+  .justify { text-align: left; }
+  @media (min-width: 768px) { .justify { text-align: justify; text-justify: inter-word; -webkit-hyphens: auto; hyphens: auto; } }
     .card-hover { transition: border-color .2s, transform .2s, box-shadow .2s; }
   .card-hover:hover { transform: translateY(-2px); }
   .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
@@ -221,7 +222,7 @@
         <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" data-i18n="exp_title">Career journey</h2>
       </header>
       <div id="exp-card"></div>
-      <div id="bento" class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="bento" class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
     </section>
 
     <!-- TECH STACK + PROJECTS -->
@@ -230,7 +231,7 @@
         <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400" data-i18n="stack_kicker"># Tech Stack</p>
         <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" data-i18n="stack_title">Technical skills</h2>
       </header>
-      <div id="stack-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="stack-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
       <h3 class="reveal mb-4 mt-10 flex items-center gap-2 text-sm font-semibold"><i data-lucide="folder-git-2" class="h-4 w-4 text-cyan-600 dark:text-cyan-400"></i><span data-i18n="card_projects">Selected projects</span></h3>
       <div id="projects-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>

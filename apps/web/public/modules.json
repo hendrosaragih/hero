@@ -167,7 +167,7 @@
       "id": "chatbot",
       "icon": "hero-ai",
       "preview": "chat",
-      "status": "soon",
+      "status": "live",
       "name": {
         "en": "Hero-AI",
         "id": "Hero-AI",
@@ -223,9 +223,9 @@
           "ユースケース：資産・旅行プランナー"
         ]
       },
-      "release": "2027-01",
+      "release": "2026-12",
       "api": {
-        "endpoint": ""
+        "endpoint": "https://indexes-continues-reports-hollywood.trycloudflare.com/api/chat"
       }
     },
     {
