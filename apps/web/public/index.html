@@ -208,15 +208,15 @@
           </div>
         </div>
       </div>
-      <dl id="hero-stats" class="reveal mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800 sm:grid-cols-4"></dl>
-      <div class="reveal mt-6">
+      <dl id="hero-stats" class="reveal mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800 sm:grid-cols-4"></dl>
+      <div class="reveal mt-5">
         <h2 class="mb-3 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500" data-i18n="competencies">Core competencies</h2>
         <div id="hero-competencies" class="flex flex-wrap gap-2"></div>
       </div>
     </section>
 
     <!-- EXPERIENCE -->
-    <section id="pengalaman" class="pt-20 sm:pt-24">
+    <section id="pengalaman" class="pt-10 sm:pt-12">
       <header class="reveal mb-6 sm:mb-8">
         <p class="font-mono text-xs uppercase tracking-[.2em] text-cyan-600 dark:text-cyan-400" data-i18n="exp_kicker"># Experience & Education</p>
         <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" data-i18n="exp_title">Career journey</h2>
@@ -747,6 +747,14 @@
       : '<div class="flex min-w-0 gap-2"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-cyan-500 to-indigo-500 text-white">' + icon('hero-ai', 'h-4 w-4') + '</span>'
         + '<div class="chat-msg max-w-[85%] whitespace-pre-line rounded-2xl rounded-tl-sm border border-zinc-200 bg-white px-3.5 py-2 text-sm dark:border-zinc-700 dark:bg-card' + (who === 'err' ? ' text-rose-600 dark:text-rose-400' : '') + '">' + esc(text) + '</div></div>';
   }
+  // Random per-tab session id so the owner can read each visitor's conversation as one thread (no personal data)
+  function chatSession() {
+    try {
+      var s = sessionStorage.getItem('hero_sid');
+      if (!s) { s = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, ''); sessionStorage.setItem('hero_sid', s); }
+      return s;
+    } catch (e) { return 'anon'; }
+  }
   function bindChat(m) {
     var f = $('#chat-form'); if (!f) return;
     var log = $('#chat-log'), input = $('#chat-in'), btn = $('#chat-send');
@@ -757,7 +765,7 @@
       add('me', q); input.value = ''; btn.disabled = true; input.disabled = true;
       log.insertAdjacentHTML('beforeend', '<div id="chat-typing" class="flex items-center gap-2 font-mono text-[11px] text-zinc-500">' + icon('loader-circle', 'h-3.5 w-3.5 animate-spin') + esc(t('chat_thinking')) + '</div>'); drawIcons(); log.scrollTop = log.scrollHeight;
       var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 100000);
-      fetch(m.api.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, lang: LANG }), signal: ctrl.signal })
+      fetch(m.api.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, lang: LANG, session: chatSession() }), signal: ctrl.signal })
         .then(function (r) { if (r.status === 429) throw new Error('429'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (j) { add('bot', String(j.answer || '').trim() || t('chat_empty')); })
         .catch(function (err) { add('err', err.message === '429' ? t('chat_slow') : t('chat_offline')); })

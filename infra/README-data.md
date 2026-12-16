@@ -58,3 +58,23 @@ For admin work use `hero_owner` (`pg_password`) only when needed.
 3. Run `printf %s "<token>" | docker secret create cf_tunnel_token -`, then `docker stack deploy -c infra/stack-tunnel.yml tunnel`.
 4. Tunnel → Public hostname: `api.<domain>` → service `http://platform_gateway:80`.
 5. Back office → Modules → Leave a Message → Delivery **Own API**, endpoint `https://api.<domain>/api/messages`.
+
+## Hero-AI conversation log (v2.4)
+
+`/api/chat` no longer goes straight to n8n. The gateway sends it to the Message API (`POST /chat`), which forwards the question to the n8n webhook and **logs every turn** to `hero.chat_logs`:
+
+```
+browser (session id) → gateway /api/chat → data_message-api /chat → n8n /webhook/ask-resume → Ollama
+                                                  └→ hero.chat_logs (question, answer, status, latency, country, truncated IP, user-agent)
+```
+
+- Migration: `infra/postgres/migrations/003_chat_logs.sql` (apply as `hero_owner`, see the header of the file). Adds table `hero.chat_logs` and view `hero.chat_sessions` (one row per conversation); `hendro` (DBeaver) has `SELECT`.
+- DBeaver: `SELECT * FROM hero.chat_sessions ORDER BY last_at DESC;` and `SELECT * FROM hero.chat_logs WHERE session_id = '…' ORDER BY id;`
+- IP is stored truncated (IPv4 `/24`, IPv6 `/48`); country comes from Cloudflare's `CF-IPCountry`. Never the full IP.
+- Back office → **Conversations** tab reads `GET /api/admin/chats` and can erase a conversation (`DELETE /api/admin/chats/{session}`). Auth: the same GitHub token as the back office, accepted only if GitHub says it can push to `hendrosaragih/hero` (checked by the API, cached 10 min, token never stored).
+- A background warm-up (every 10 min, `WARM_INTERVAL`) keeps the LLM prompt cache hot so the first visitor question is not ~100 s. Warm-up calls are not logged.
+- Rebuild + roll the API after code changes (keeps env vars/secrets; do not re-run `stack deploy` without `OWNER_EMAIL`/`SMTP_USER`):
+  ```bash
+  docker build -t hero/message-api:local services/message-api
+  docker service update --force --no-resolve-image --image hero/message-api:local data_message-api
+  ```

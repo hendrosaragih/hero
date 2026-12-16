@@ -21,6 +21,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from psycopg_pool import AsyncConnectionPool
 from pydantic import BaseModel, Field, field_validator
 
+from . import chat as chat_module
 from .email_template import render
 from .sync import sync_loop
 
@@ -121,16 +122,21 @@ async def lifespan(_app: FastAPI):
     await pool.open()
     task = asyncio.create_task(delivery_loop())
     sync_task = asyncio.create_task(sync_loop(pool)) if os.getenv("SYNC_ENABLED", "1") == "1" else None
+    warm_task = asyncio.create_task(chat_module.warm_loop()) if os.getenv("WARM_ENABLED", "1") == "1" else None
     log.info("ready; smtp=%s origins=%s", smtp_ready(), ORIGINS)
     yield
     task.cancel()
+    if warm_task:
+        warm_task.cancel()
     if sync_task:
         sync_task.cancel()
     await pool.close()
 
 
 app = FastAPI(title="HERO Message API", lifespan=lifespan, docs_url=None, redoc_url=None)
-app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["POST"], allow_headers=["Content-Type"])
+app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type", "Authorization"])
+chat_module.pool = pool
+app.include_router(chat_module.router)
 
 
 @app.get("/healthz")

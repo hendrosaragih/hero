@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}</script>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>
   if (window.tailwind) tailwind.config = { darkMode: 'class', theme: { extend: {
@@ -20,40 +21,60 @@
 <script src="../assets/social-icons.js"></script>
 <script src="../assets/i18n.js"></script>
 <style>
+  html { color-scheme: light; scroll-behavior: smooth; } html.dark { color-scheme: dark; }
   body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
-  .inp { width: 100%; border-radius: .5rem; border: 1px solid #27272a; background: #09090b; padding: .5rem .75rem; font-size: .875rem; color: #f4f4f5; outline: none; }
-  .inp:focus { border-color: rgba(34,211,238,.6); box-shadow: 0 0 0 2px rgba(34,211,238,.15); }
+  .glow { background: radial-gradient(700px circle at 50% -10%, rgba(34,211,238,.14), transparent 60%), radial-gradient(500px circle at 90% 5%, rgba(99,102,241,.13), transparent 60%); }
+  .inp { width: 100%; border-radius: .65rem; border: 1px solid #d4d4d8; background: #fff; padding: .55rem .8rem; font-size: .875rem; color: #18181b; outline: none; transition: border-color .15s, box-shadow .15s; }
+  html.dark .inp { border-color: #27272a; background: #09090b; color: #f4f4f5; }
+  .inp::placeholder { color: #a1a1aa; } html.dark .inp::placeholder { color: #52525b; }
+  .inp:hover { border-color: #a1a1aa; } html.dark .inp:hover { border-color: #3f3f46; }
+  .inp:focus { border-color: rgba(6,182,212,.75); box-shadow: 0 0 0 3px rgba(6,182,212,.16); }
   .inp.bad { border-color: #f43f5e; }
-  .tab[aria-selected="true"] { background: #27272a; color: #fff; }
+  textarea.inp { line-height: 1.55; resize: vertical; }
+  .tab { border: 1px solid transparent; transition: background .15s, color .15s; }
+  .tab:hover { background: rgba(113,113,122,.10); }
+  .tab[aria-selected="true"] { background: #fff; color: #18181b; border-color: #e4e4e7; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  html.dark .tab[aria-selected="true"] { background: #27272a; color: #fff; border-color: #3f3f46; box-shadow: none; }
+  .tab[aria-selected="true"] svg { color: #0891b2; } html.dark .tab[aria-selected="true"] svg { color: #22d3ee; }
+  .btn:disabled, button:disabled { cursor: not-allowed; opacity: .4; }
+  .card-soft { border-radius: 1rem; border: 1px solid #e4e4e7; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.03); } html.dark .card-soft { border-color: #27272a; background: #18181b; box-shadow: none; }
+  [data-panel] { animation: fade .18s ease-out; } @keyframes fade { from { opacity: 0; transform: translateY(4px); } }
+  .scroll-thin { scrollbar-width: thin; }
+  .bub-q { background: linear-gradient(90deg, #06b6d4, #6366f1); color: #fff; }
+  #ch-wrap[data-view="detail"] #ch-list-box { display: none; } #ch-wrap[data-view="list"] #ch-detail-box { display: none; }
+  @media (min-width: 1024px) { #ch-wrap[data-view] #ch-list-box, #ch-wrap[data-view] #ch-detail-box { display: block !important; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
-<body class="min-h-screen bg-ink text-zinc-100 antialiased">
+<body class="min-h-screen bg-zinc-50 text-zinc-900 antialiased dark:bg-ink dark:text-zinc-100">
 
 <!-- ============ LOGIN ============ -->
-<section id="view-login" class="grid min-h-screen place-items-center px-4 py-10">
-  <form id="login-form" class="w-full max-w-md rounded-2xl border border-zinc-800 bg-card p-6 shadow-2xl sm:p-8">
+<section id="view-login" class="relative grid min-h-screen place-items-center px-4 py-10">
+  <div class="glow pointer-events-none absolute inset-0"></div>
+  <div class="absolute right-4 top-4"><button type="button" id="theme-login" class="theme-toggle grid h-9 w-9 place-items-center rounded-lg border border-zinc-300 bg-white text-zinc-600 shadow-sm transition hover:border-cyan-500 hover:text-zinc-900 dark:border-zinc-700 dark:bg-transparent dark:text-zinc-400 dark:hover:text-white " aria-label="Toggle light / dark" title="Toggle light / dark"><i data-lucide="moon" class="icon-moon h-4 w-4 dark:hidden"></i><i data-lucide="sun" class="icon-sun hidden h-4 w-4 dark:block"></i></button></div>
+  <form id="login-form" class="card-soft relative w-full max-w-md p-6 shadow-xl sm:p-8">
     <div class="flex items-center gap-3">
-      <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-500 text-white"><i data-lucide="shield-check" class="h-5 w-5"></i></span>
-      <div><h1 class="font-semibold">Back office</h1><p class="text-xs text-zinc-500">Sign in with a GitHub token to edit the site.</p></div>
+      <span class="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-500 text-white shadow-lg shadow-cyan-500/20"><i data-lucide="shield-check" class="h-5 w-5"></i></span>
+      <div><h1 class="text-lg font-semibold tracking-tight">Back office</h1><p class="text-xs text-zinc-500">Sign in with a GitHub token to manage the site.</p></div>
     </div>
-    <label class="mt-6 block"><span class="mb-1 block text-xs text-zinc-400">GitHub token</span>
+    <label class="mt-6 block"><span class="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">GitHub token</span>
       <input id="in-token" type="password" autocomplete="off" required class="inp font-mono" placeholder="github_pat_…"></label>
     <div class="mt-3 grid grid-cols-3 gap-3">
-      <label class="col-span-2 block"><span class="mb-1 block text-xs text-zinc-400">Repository</span>
+      <label class="col-span-2 block"><span class="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">Repository</span>
         <input id="in-repo" class="inp font-mono" value="hendrosaragih/hero" required></label>
-      <label class="block"><span class="mb-1 block text-xs text-zinc-400">Branch</span>
+      <label class="block"><span class="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">Branch</span>
         <input id="in-branch" class="inp font-mono" value="main" required></label>
     </div>
-    <label class="mt-4 flex items-center gap-2 text-sm text-zinc-400"><input id="in-remember" type="checkbox" class="accent-cyan-500"> Remember on this device</label>
-    <p id="login-error" class="mt-3 hidden rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-300"></p>
-    <button id="btn-login" class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-zinc-900 hover:bg-zinc-200 disabled:opacity-60"><i data-lucide="log-in" class="h-4 w-4"></i>Sign in</button>
+    <label class="mt-4 flex cursor-pointer items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400"><input id="in-remember" type="checkbox" class="accent-cyan-500"> Remember on this device</label>
+    <p id="login-error" class="mt-3 hidden rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-700 dark:text-rose-300"></p>
+    <button id="btn-login" class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-zinc-700 disabled:opacity-60 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"><i data-lucide="log-in" class="h-4 w-4"></i>Sign in</button>
     <details class="mt-5 text-xs text-zinc-500">
-      <summary class="cursor-pointer text-zinc-400">How do I get a token?</summary>
+      <summary class="cursor-pointer text-zinc-600 dark:text-zinc-400">How do I get a token?</summary>
       <ol class="mt-2 list-decimal space-y-1 pl-4">
-        <li>Open <a class="text-cyan-400 underline" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens → Generate new token</a>.</li>
+        <li>Open <a class="text-cyan-700 underline dark:text-cyan-400" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens → Generate new token</a>.</li>
         <li>Repository access: <b>Only select repositories</b> → this repository.</li>
-        <li>Permissions → Repository → <b>Contents: Read and write</b>.</li>
-        <li>Generate and paste it here. The token stays in this browser only and is sent only to api.github.com.</li>
+        <li>Permissions → Repository → <b>Contents: Read and write</b> (also unlocks the Conversations tab).</li>
+        <li>Generate and paste it here. The token stays in this browser and is sent only to api.github.com and your own Hero-AI server.</li>
       </ol>
     </details>
   </form>
@@ -61,66 +82,73 @@
 
 <!-- ============ APP ============ -->
 <section id="view-app" class="hidden">
-  <header class="sticky top-0 z-30 border-b border-zinc-800 bg-ink/80 backdrop-blur-md">
-    <div class="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4">
-      <span class="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-cyan-400 to-indigo-500 text-white"><i data-lucide="shield-check" class="h-4 w-4"></i></span>
+  <header class="sticky top-0 z-30 border-b border-zinc-200 bg-white/80 backdrop-blur-md dark:border-zinc-800 dark:bg-ink/80">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
+      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-cyan-400 to-indigo-500 text-white"><i data-lucide="shield-check" class="h-4 w-4"></i></span>
       <div class="min-w-0">
         <p class="text-sm font-semibold leading-tight">Back office</p>
         <p id="who" class="truncate font-mono text-[11px] text-zinc-500"></p>
       </div>
       <div class="ml-auto flex items-center gap-2">
-        <span id="dirty" class="hidden rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] text-amber-300">unsaved</span>
-        <a id="lnk-site" target="_blank" rel="noopener" class="hidden items-center gap-1.5 rounded-lg border border-zinc-800 px-3 py-1.5 text-xs hover:border-zinc-600 sm:inline-flex"><i data-lucide="external-link" class="h-3.5 w-3.5"></i>View site</a>
-        <button id="btn-save" disabled class="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-zinc-900 hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-40"><i data-lucide="save" class="h-3.5 w-3.5"></i>Save &amp; publish</button>
-        <button id="btn-logout" class="grid h-8 w-8 place-items-center rounded-lg border border-zinc-800 text-zinc-400 hover:text-white" aria-label="Sign out"><i data-lucide="log-out" class="h-4 w-4"></i></button>
+        <span id="dirty" class="hidden items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 font-mono text-[11px] text-amber-700 dark:text-amber-300"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>unsaved</span>
+        <a id="lnk-site" target="_blank" rel="noopener" class="hidden items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs font-medium shadow-sm hover:border-cyan-500 dark:border-zinc-700 dark:bg-transparent sm:inline-flex"><i data-lucide="external-link" class="h-3.5 w-3.5"></i>View site</a>
+        <button type="button" id="theme-app" class="theme-toggle grid h-9 w-9 place-items-center rounded-lg border border-zinc-300 bg-white text-zinc-600 shadow-sm transition hover:border-cyan-500 hover:text-zinc-900 dark:border-zinc-700 dark:bg-transparent dark:text-zinc-400 dark:hover:text-white " aria-label="Toggle light / dark" title="Toggle light / dark"><i data-lucide="moon" class="icon-moon h-4 w-4 dark:hidden"></i><i data-lucide="sun" class="icon-sun hidden h-4 w-4 dark:block"></i></button>
+        <button id="btn-save" disabled title="Ctrl/⌘ + S" class="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"><i data-lucide="save" class="h-3.5 w-3.5"></i><span class="hidden sm:inline">Save &amp; publish</span><span class="sm:hidden">Save</span></button>
+        <button id="btn-logout" class="grid h-9 w-9 place-items-center rounded-lg border border-zinc-300 bg-white text-zinc-600 shadow-sm hover:border-rose-400 hover:text-rose-600 dark:border-zinc-700 dark:bg-transparent dark:text-zinc-400" aria-label="Sign out" title="Sign out"><i data-lucide="log-out" class="h-4 w-4"></i></button>
       </div>
     </div>
-    <nav class="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 pb-2 text-sm" role="tablist">
-      <button class="tab rounded-md px-3 py-1.5 text-zinc-400" role="tab" data-tab="links" aria-selected="true">Links</button>
-      <button class="tab rounded-md px-3 py-1.5 text-zinc-400" role="tab" data-tab="profile" aria-selected="false">Profile</button>
-      <button class="tab rounded-md px-3 py-1.5 text-zinc-400" role="tab" data-tab="experience" aria-selected="false">Experience</button>
-      <button class="tab rounded-md px-3 py-1.5 text-zinc-400" role="tab" data-tab="gallery" aria-selected="false">Gallery</button>
-      <button class="tab rounded-md px-3 py-1.5 text-zinc-400" role="tab" data-tab="modules" aria-selected="false">Modules</button>
-      <button class="tab rounded-md px-3 py-1.5 text-zinc-400" role="tab" data-tab="json" aria-selected="false">Raw JSON</button>
-    </nav>
   </header>
 
-  <main class="mx-auto max-w-5xl px-4 py-6">
+  <div class="mx-auto max-w-6xl px-4 py-5 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-8 lg:py-8">
+    <nav class="scroll-thin sticky top-14 z-20 -mx-4 mb-5 flex gap-1 overflow-x-auto border-b border-zinc-200 bg-zinc-50/90 px-4 py-2 backdrop-blur dark:border-zinc-800 dark:bg-ink/90 lg:top-24 lg:mx-0 lg:mb-0 lg:flex-col lg:self-start lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none" role="tablist" aria-label="Sections">
+      <p class="mb-1 hidden px-3 font-mono text-[10px] uppercase tracking-[.2em] text-zinc-500 lg:block">Content</p>
+      <button class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="links" aria-selected="true"><i data-lucide="link" class="h-4 w-4"></i>Links</button>
+      <button class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="profile" aria-selected="false"><i data-lucide="user-round" class="h-4 w-4"></i>Profile</button>
+      <button class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="experience" aria-selected="false"><i data-lucide="briefcase" class="h-4 w-4"></i>Experience</button>
+      <button class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="gallery" aria-selected="false"><i data-lucide="images" class="h-4 w-4"></i>Gallery</button>
+      <button class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="modules" aria-selected="false"><i data-lucide="blocks" class="h-4 w-4"></i>Modules</button>
+      <p class="mb-1 mt-4 hidden px-3 font-mono text-[10px] uppercase tracking-[.2em] text-zinc-500 lg:block">Hero-AI</p>
+      <button class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="chats" aria-selected="false"><i data-lucide="messages-square" class="h-4 w-4"></i>Conversations</button>
+      <p class="mb-1 mt-4 hidden px-3 font-mono text-[10px] uppercase tracking-[.2em] text-zinc-500 lg:block">Advanced</p>
+      <button class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="json" aria-selected="false"><i data-lucide="braces" class="h-4 w-4"></i>Raw JSON</button>
+    </nav>
+
+    <main class="min-w-0">
     <!-- LINKS -->
     <div data-panel="links">
       <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div><h2 class="text-lg font-semibold">Links</h2><p class="text-sm text-zinc-500">Visible links appear as icons in the footer; “top+footer” links also appear as buttons in the top Connect row. URLs must start with <code class="font-mono">https://</code> or <code class="font-mono">mailto:</code>.</p></div>
-        <button id="btn-add-link" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-1.5 text-sm hover:border-cyan-500/60"><i data-lucide="plus" class="h-4 w-4"></i>Add link</button>
+        <div><h2 class="text-xl font-semibold tracking-tight">Links</h2><p class="text-sm text-zinc-500">Visible links appear as icons in the footer; “top+footer” links also appear as buttons in the top Connect row. URLs must start with <code class="font-mono">https://</code> or <code class="font-mono">mailto:</code>.</p></div>
+        <button id="btn-add-link" class="btn inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium shadow-sm transition hover:border-cyan-500 dark:border-zinc-700 dark:bg-transparent"><i data-lucide="plus" class="h-4 w-4"></i>Add link</button>
       </div>
       <div id="links-list" class="space-y-2"></div>
     </div>
 
     <!-- PROFILE -->
     <div data-panel="profile" class="hidden space-y-5">
-      <div><h2 class="text-lg font-semibold">Profile</h2><p class="text-sm text-zinc-500">Headline and summary can be written per language; empty languages fall back to English.</p></div>
+      <div><h2 class="text-xl font-semibold tracking-tight">Profile</h2><p class="text-sm text-zinc-500">Headline and summary can be written per language; empty languages fall back to English.</p></div>
       <div class="grid gap-4 sm:grid-cols-2">
-        <label class="block"><span class="mb-1 block text-xs text-zinc-400">Full name</span><input id="pf-name" class="inp"></label>
-        <label class="block"><span class="mb-1 block text-xs text-zinc-400">Location</span><input id="pf-location" class="inp"></label>
+        <label class="block"><span class="mb-1 block text-xs text-zinc-600 dark:text-zinc-400">Full name</span><input id="pf-name" class="inp"></label>
+        <label class="block"><span class="mb-1 block text-xs text-zinc-600 dark:text-zinc-400">Location</span><input id="pf-location" class="inp"></label>
       </div>
-      <div class="rounded-2xl border border-zinc-800 bg-card p-4">
+      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-card p-4">
         <div class="mb-3 flex flex-wrap items-center gap-2">
-          <span class="text-xs text-zinc-400">Language</span>
+          <span class="text-xs text-zinc-600 dark:text-zinc-400">Language</span>
           <div id="pf-langs" class="flex flex-wrap gap-1"></div>
         </div>
-        <label class="block"><span class="mb-1 block text-xs text-zinc-400">Headline (role)</span><input id="pf-role" class="inp"></label>
-        <label class="mt-3 block"><span class="mb-1 block text-xs text-zinc-400">Summary</span><textarea id="pf-summary" rows="6" class="inp"></textarea></label>
+        <label class="block"><span class="mb-1 block text-xs text-zinc-600 dark:text-zinc-400">Headline (role)</span><input id="pf-role" class="inp"></label>
+        <label class="mt-3 block"><span class="mb-1 block text-xs text-zinc-600 dark:text-zinc-400">Summary</span><textarea id="pf-summary" rows="6" class="inp"></textarea></label>
       </div>
-      <label class="block"><span class="mb-1 block text-xs text-zinc-400">Core competencies (one per line)</span><textarea id="pf-comp" rows="8" class="inp font-mono text-xs"></textarea></label>
+      <label class="block"><span class="mb-1 block text-xs text-zinc-600 dark:text-zinc-400">Core competencies (one per line)</span><textarea id="pf-comp" rows="8" class="inp font-mono text-xs"></textarea></label>
       <p class="text-xs text-zinc-500">Tip: write <code class="font-mono">{years}</code> in the summary — it is replaced by (current year − career start year), set in the Experience tab. Experience: <b>Experience</b> tab. Education, skills, certifications, publications, awards: <b>Raw JSON</b>.</p>
     </div>
 
     <!-- EXPERIENCE -->
     <div data-panel="experience" class="hidden">
       <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div><h2 class="text-lg font-semibold">Experience</h2><p class="text-sm text-zinc-500">Shown on the site timeline and in the CV / PDF. Newest first. One bullet per line. Period format: <code class="font-mono">Aug 2025 – Present</code>.</p></div>
+        <div><h2 class="text-xl font-semibold tracking-tight">Experience</h2><p class="text-sm text-zinc-500">Shown on the site timeline and in the CV / PDF. Newest first. One bullet per line. Period format: <code class="font-mono">Aug 2025 – Present</code>.</p></div>
         <div class="flex items-end gap-2">
           <label class="block"><span class="mb-1 block text-[11px] text-zinc-500">Career start (for {years}+)</span><input id="exp-start" type="month" class="inp w-40"></label>
-          <button id="btn-add-exp" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-1.5 text-sm hover:border-cyan-500/60"><i data-lucide="plus" class="h-4 w-4"></i>Add company</button>
+          <button id="btn-add-exp" class="btn inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium shadow-sm transition hover:border-cyan-500 dark:border-zinc-700 dark:bg-transparent"><i data-lucide="plus" class="h-4 w-4"></i>Add company</button>
         </div>
       </div>
       <div id="exp-list" class="space-y-4"></div>
@@ -129,44 +157,63 @@
     <!-- GALLERY -->
     <div data-panel="gallery" class="hidden">
       <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div><h2 class="text-lg font-semibold">Kaleidoscope gallery</h2><p class="text-sm text-zinc-500">Photos are resized in your browser (max 1920 px, WebP) and committed with <b>Save &amp; publish</b>. Drag &amp; drop works too.</p></div>
-        <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-1.5 text-sm hover:border-cyan-500/60"><i data-lucide="image-plus" class="h-4 w-4"></i>Add photos<input id="gal-input" type="file" accept="image/*" multiple class="hidden"></label>
+        <div><h2 class="text-xl font-semibold tracking-tight">Kaleidoscope gallery</h2><p class="text-sm text-zinc-500">Photos are resized in your browser (max 1920 px, WebP) and committed with <b>Save &amp; publish</b>. Drag &amp; drop works too.</p></div>
+        <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 text-sm hover:border-cyan-500/60"><i data-lucide="image-plus" class="h-4 w-4"></i>Add photos<input id="gal-input" type="file" accept="image/*" multiple class="hidden"></label>
       </div>
-      <div id="gal-drop" class="rounded-2xl border border-dashed border-zinc-800 p-3">
+      <div id="gal-drop" class="rounded-2xl border border-dashed border-zinc-300 bg-white/50 p-3 dark:border-zinc-800 dark:bg-transparent">
         <div id="gal-list" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
       </div>
     </div>
 
     <!-- MODULES -->
     <div data-panel="modules" class="hidden">
-      <div class="mb-4"><h2 class="text-lg font-semibold">Modules</h2><p class="text-sm text-zinc-500">Status and release month of each module card (one release per month). Texts per language: edit in Raw JSON.</p></div>
+      <div class="mb-4"><h2 class="text-xl font-semibold tracking-tight">Modules</h2><p class="text-sm text-zinc-500">Status and release month of each module card (one release per month). Texts per language: edit in Raw JSON.</p></div>
       <div id="mod-list" class="grid gap-3 sm:grid-cols-2"></div>
     </div>
 
     <!-- RAW JSON -->
     <div data-panel="json" class="hidden space-y-6">
-      <div><h2 class="text-lg font-semibold">Raw JSON</h2><p class="text-sm text-zinc-500">Full control over the data. Click <b>Apply</b> to validate and load it into the editor, then <b>Save &amp; publish</b>.</p></div>
+      <div><h2 class="text-xl font-semibold tracking-tight">Raw JSON</h2><p class="text-sm text-zinc-500">Full control over the data. Click <b>Apply</b> to validate and load it into the editor, then <b>Save &amp; publish</b>.</p></div>
       <div data-json="profile">
-        <div class="mb-2 flex items-center justify-between"><span class="font-mono text-xs text-zinc-400">profile.json</span><button class="apply inline-flex items-center gap-1 rounded-md border border-zinc-700 px-2.5 py-1 text-xs hover:border-cyan-500/60"><i data-lucide="check" class="h-3.5 w-3.5"></i>Apply</button></div>
+        <div class="mb-2 flex items-center justify-between"><span class="font-mono text-xs text-zinc-600 dark:text-zinc-400">profile.json</span><button class="apply inline-flex items-center gap-1 rounded-md border border-zinc-300 dark:border-zinc-700 px-2.5 py-1 text-xs hover:border-cyan-500/60"><i data-lucide="check" class="h-3.5 w-3.5"></i>Apply</button></div>
         <textarea rows="18" spellcheck="false" class="inp font-mono text-xs leading-relaxed"></textarea>
-        <p class="err mt-1 hidden text-xs text-rose-400"></p>
+        <p class="err mt-1 hidden text-xs text-rose-600 dark:text-rose-400"></p>
       </div>
       <div data-json="gallery">
-        <div class="mb-2 flex items-center justify-between"><span class="font-mono text-xs text-zinc-400">gallery.json</span><button class="apply inline-flex items-center gap-1 rounded-md border border-zinc-700 px-2.5 py-1 text-xs hover:border-cyan-500/60"><i data-lucide="check" class="h-3.5 w-3.5"></i>Apply</button></div>
+        <div class="mb-2 flex items-center justify-between"><span class="font-mono text-xs text-zinc-600 dark:text-zinc-400">gallery.json</span><button class="apply inline-flex items-center gap-1 rounded-md border border-zinc-300 dark:border-zinc-700 px-2.5 py-1 text-xs hover:border-cyan-500/60"><i data-lucide="check" class="h-3.5 w-3.5"></i>Apply</button></div>
         <textarea rows="10" spellcheck="false" class="inp font-mono text-xs leading-relaxed"></textarea>
-        <p class="err mt-1 hidden text-xs text-rose-400"></p>
+        <p class="err mt-1 hidden text-xs text-rose-600 dark:text-rose-400"></p>
       </div>
       <div data-json="modules">
-        <div class="mb-2 flex items-center justify-between"><span class="font-mono text-xs text-zinc-400">modules.json</span><button class="apply inline-flex items-center gap-1 rounded-md border border-zinc-700 px-2.5 py-1 text-xs hover:border-cyan-500/60"><i data-lucide="check" class="h-3.5 w-3.5"></i>Apply</button></div>
+        <div class="mb-2 flex items-center justify-between"><span class="font-mono text-xs text-zinc-600 dark:text-zinc-400">modules.json</span><button class="apply inline-flex items-center gap-1 rounded-md border border-zinc-300 dark:border-zinc-700 px-2.5 py-1 text-xs hover:border-cyan-500/60"><i data-lucide="check" class="h-3.5 w-3.5"></i>Apply</button></div>
         <textarea rows="18" spellcheck="false" class="inp font-mono text-xs leading-relaxed"></textarea>
-        <p class="err mt-1 hidden text-xs text-rose-400"></p>
+        <p class="err mt-1 hidden text-xs text-rose-600 dark:text-rose-400"></p>
       </div>
     </div>
-  </main>
+  
+    <!-- CONVERSATIONS -->
+    <div data-panel="chats" class="hidden">
+      <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div><h2 class="text-xl font-semibold tracking-tight">Conversations</h2>
+          <p class="text-sm text-zinc-500">What visitors asked Hero-AI, grouped by visit (one browser tab = one session). Stored anonymously: session id, country, shortened IP.</p></div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="ch-days" class="inp !w-auto"><option value="1">Last 24 h</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select>
+          <button id="ch-refresh" class="btn inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm font-medium shadow-sm hover:border-cyan-500 dark:border-zinc-700 dark:bg-transparent"><i data-lucide="refresh-cw" class="h-4 w-4"></i>Refresh</button>
+        </div>
+      </div>
+      <div id="ch-stats" class="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
+      <div class="relative mb-4"><i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"></i><input id="ch-search" class="inp !pl-9" placeholder="Search questions and answers…" autocomplete="off"></div>
+      <div id="ch-wrap" data-view="list" class="grid gap-4 lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)]">
+        <div id="ch-list-box" class="card-soft overflow-hidden"><div id="ch-list" class="scroll-thin max-h-[68vh] divide-y divide-zinc-200 overflow-y-auto dark:divide-zinc-800"></div></div>
+        <div id="ch-detail-box" class="card-soft min-h-[20rem] overflow-hidden"><div id="ch-detail"></div></div>
+      </div>
+    </div>
+    </main>
+  </div>
 </section>
 
 <div id="toast" class="pointer-events-none fixed inset-x-0 bottom-4 z-50 hidden px-4">
-  <div class="pointer-events-auto mx-auto max-w-md rounded-xl border border-zinc-700 bg-card px-4 py-3 text-sm shadow-2xl"></div>
+  <div class="pointer-events-auto mx-auto max-w-md rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm shadow-2xl dark:border-zinc-700 dark:bg-card"></div>
 </div>
 
 <script>
@@ -190,7 +237,7 @@
   function toast(html, kind) {
     var box = $('#toast'), inner = box.firstElementChild;
     inner.className = 'pointer-events-auto mx-auto max-w-md rounded-xl border px-4 py-3 text-sm shadow-2xl ' +
-      (kind === 'err' ? 'border-rose-500/40 bg-rose-950 text-rose-200' : kind === 'ok' ? 'border-emerald-500/40 bg-emerald-950 text-emerald-200' : 'border-zinc-700 bg-card');
+      (kind === 'err' ? 'border-rose-500/40 bg-rose-50 dark:bg-rose-950 text-rose-800 dark:text-rose-200' : kind === 'ok' ? 'border-emerald-500/40 bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-200' : 'border-zinc-300 dark:border-zinc-700 bg-white dark:bg-card');
     inner.innerHTML = html;
     box.classList.remove('hidden');
     clearTimeout(toastTimer);
@@ -262,7 +309,7 @@
         saveSession(remember);
         $('#who').textContent = (user ? '@' + user.login + ' · ' : '') + S.owner + '/' + S.repo + ' @ ' + S.branch;
         var site = 'https://' + S.owner.toLowerCase() + '.github.io/' + S.repo + '/';
-        $('#lnk-site').href = site; $('#lnk-site').classList.remove('hidden'); $('#lnk-site').classList.add('sm:inline-flex');
+        $('#lnk-site').href = site;
         $('#view-login').classList.add('hidden'); $('#view-app').classList.remove('hidden');
         renderAll(); drawIcons();
       });
@@ -290,7 +337,7 @@
   function linksValid() { return getLinks().every(function (l) { return /^(https:\/\/|mailto:)\S+$/i.test(String(l.url || '')); }); }
   function refreshDirty() {
     var d = isDirty();
-    $('#dirty').classList.toggle('hidden', !d);
+    $('#dirty').classList.toggle('hidden', !d); $('#dirty').classList.toggle('inline-flex', d);
     $('#btn-save').disabled = !d;
   }
   window.addEventListener('beforeunload', function (e) { if (S.files.profile && isDirty()) { e.preventDefault(); e.returnValue = ''; } });
@@ -302,6 +349,8 @@
       $$('[data-tab]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
       $$('[data-panel]').forEach(function (p) { p.classList.toggle('hidden', p.getAttribute('data-panel') !== tab); });
       if (tab === 'json') renderJSON();
+      CH.active = tab === 'chats'; if (CH.active) openChats(); else stopChatTimer();
+      var nav = b.parentElement; if (nav && nav.scrollTo && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: b.offsetLeft - 16, behavior: 'smooth' });
     });
   });
 
@@ -316,22 +365,22 @@
   var iconOptions = Object.keys(ICONS).map(function (k) { return '<option value="' + k + '">' + esc(ICONS[k].label) + '</option>'; }).join('') + '<option value="__custom">Custom image URL…</option>';
   function renderLinks() {
     var links = getLinks();
-    if (!links.length) { $('#links-list').innerHTML = '<p class="rounded-xl border border-dashed border-zinc-800 p-6 text-center text-sm text-zinc-500">No links yet. Click “Add link”.</p>'; return; }
+    if (!links.length) { $('#links-list').innerHTML = '<p class="rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 p-6 text-center text-sm text-zinc-500">No links yet. Click “Add link”.</p>'; return; }
     $('#links-list').innerHTML = links.map(function (l, i) {
       var custom = /^https:\/\//i.test(String(l.icon || ''));
       var urlOk = /^(https:\/\/|mailto:)\S+$/i.test(String(l.url || ''));
-      return '<div class="flex flex-wrap items-center gap-2 rounded-xl border border-zinc-800 bg-card p-3' + (l.hidden ? ' opacity-50' : '') + '" data-i="' + i + '">'
-        + '<span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-zinc-800 bg-ink text-zinc-200">' + window.socialIconHTML(l.icon, 'h-4 w-4') + '</span>'
+      return '<div class="flex flex-wrap items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-card p-3' + (l.hidden ? ' opacity-50' : '') + '" data-i="' + i + '">'
+        + '<span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-ink text-zinc-800 dark:text-zinc-200">' + window.socialIconHTML(l.icon, 'h-4 w-4') + '</span>'
         + '<select data-f="icon" class="inp w-40 shrink-0">' + iconOptions + '</select>'
         + (custom ? '<input data-f="iconUrl" class="inp w-48 flex-1 font-mono text-xs" placeholder="https://…/icon.svg" value="' + esc(l.icon) + '">' : '')
         + '<input data-f="label" class="inp w-36 flex-1" placeholder="Label" value="' + esc(l.label) + '">'
         + '<input data-f="url" class="inp min-w-[14rem] flex-[2] font-mono text-xs' + (urlOk ? '' : ' bad') + '" placeholder="https://…" value="' + esc(l.url) + '">'
         + '<div class="flex shrink-0 items-center gap-1">'
-        + '<button data-act="hero" title="' + (l.hero === false ? 'Footer only — click to also show in the top Connect row' : 'Shown in the top Connect row + footer — click for footer only') + '" class="rounded-md px-2 py-1 font-mono text-[10px] ' + (l.hero === false ? 'text-zinc-500 hover:bg-zinc-800' : 'bg-cyan-500/15 text-cyan-300') + '">' + (l.hero === false ? 'footer' : 'top+footer') + '</button>'
-        + '<button data-act="toggle" title="' + (l.hidden ? 'Show' : 'Hide') + '" class="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white"><i data-lucide="' + (l.hidden ? 'eye-off' : 'eye') + '" class="h-4 w-4"></i></button>'
-        + '<button data-act="up" title="Move up" class="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white"' + (i === 0 ? ' disabled' : '') + '><i data-lucide="arrow-up" class="h-4 w-4"></i></button>'
-        + '<button data-act="down" title="Move down" class="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white"' + (i === links.length - 1 ? ' disabled' : '') + '><i data-lucide="arrow-down" class="h-4 w-4"></i></button>'
-        + '<button data-act="del" title="Delete" class="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-rose-500/10 hover:text-rose-400"><i data-lucide="trash-2" class="h-4 w-4"></i></button>'
+        + '<button data-act="hero" title="' + (l.hero === false ? 'Footer only — click to also show in the top Connect row' : 'Shown in the top Connect row + footer — click for footer only') + '" class="rounded-md px-2 py-1 font-mono text-[10px] ' + (l.hero === false ? 'text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800' : 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300') + '">' + (l.hero === false ? 'footer' : 'top+footer') + '</button>'
+        + '<button data-act="toggle" title="' + (l.hidden ? 'Show' : 'Hide') + '" class="grid h-8 w-8 place-items-center rounded-md text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white"><i data-lucide="' + (l.hidden ? 'eye-off' : 'eye') + '" class="h-4 w-4"></i></button>'
+        + '<button data-act="up" title="Move up" class="grid h-8 w-8 place-items-center rounded-md text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white"' + (i === 0 ? ' disabled' : '') + '><i data-lucide="arrow-up" class="h-4 w-4"></i></button>'
+        + '<button data-act="down" title="Move down" class="grid h-8 w-8 place-items-center rounded-md text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white"' + (i === links.length - 1 ? ' disabled' : '') + '><i data-lucide="arrow-down" class="h-4 w-4"></i></button>'
+        + '<button data-act="del" title="Delete" class="grid h-8 w-8 place-items-center rounded-md text-zinc-600 dark:text-zinc-400 hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400"><i data-lucide="trash-2" class="h-4 w-4"></i></button>'
         + '</div></div>';
     }).join('');
     $$('#links-list [data-i]').forEach(function (row) {
@@ -388,7 +437,7 @@
     $('#pf-comp').value = (Array.isArray(p.competencies) ? p.competencies : []).join('\n');
     $('#pf-langs').innerHTML = LANGS.map(function (l) {
       var on = l[0] === S.lang;
-      return '<button type="button" data-lang="' + l[0] + '" class="rounded-md px-2.5 py-1 font-mono text-xs ' + (on ? 'bg-cyan-500/15 text-cyan-300' : 'text-zinc-400 hover:bg-zinc-800') + '">' + l[0] + '</button>';
+      return '<button type="button" data-lang="' + l[0] + '" class="rounded-md px-2.5 py-1 font-mono text-xs ' + (on ? 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800') + '">' + l[0] + '</button>';
     }).join('');
     var role = asLocalized(p, 'role'), sum = asLocalized(p, 'summary');
     $('#pf-role').value = role[S.lang] || ''; $('#pf-role').placeholder = S.lang === 'en' ? '' : (role.en || '');
@@ -409,12 +458,12 @@
 
   /* ---------- EXPERIENCE ---------- */
   function exps() { var p = S.files.profile.data; if (!Array.isArray(p.experience)) p.experience = []; return p.experience; }
-  var BTN = 'grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white';
+  var BTN = 'grid h-8 w-8 place-items-center rounded-md text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white';
   function ctl(scope, i, n) {
     return '<div class="flex shrink-0 items-center gap-1">'
       + '<button data-act="' + scope + '-up" title="Move up" class="' + BTN + '"' + (i === 0 ? ' disabled' : '') + '><i data-lucide="arrow-up" class="h-4 w-4"></i></button>'
       + '<button data-act="' + scope + '-down" title="Move down" class="' + BTN + '"' + (i === n - 1 ? ' disabled' : '') + '><i data-lucide="arrow-down" class="h-4 w-4"></i></button>'
-      + '<button data-act="' + scope + '-del" title="Delete" class="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-rose-500/10 hover:text-rose-400"><i data-lucide="trash-2" class="h-4 w-4"></i></button></div>';
+      + '<button data-act="' + scope + '-del" title="Delete" class="grid h-8 w-8 place-items-center rounded-md text-zinc-600 dark:text-zinc-400 hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400"><i data-lucide="trash-2" class="h-4 w-4"></i></button></div>';
   }
   function fld(label, f, val, cls, ph) {
     return '<label class="block ' + (cls || '') + '"><span class="mb-1 block text-[11px] text-zinc-500">' + label + '</span><input data-f="' + f + '" class="inp" value="' + esc(val) + '" placeholder="' + esc(ph || '') + '"></label>';
@@ -424,7 +473,7 @@
     $('#exp-start').value = /^\d{4}-\d{2}$/.test(p.career_start || '') ? p.career_start : '';
     $('#exp-list').innerHTML = list.map(function (c, i) {
       var roles = Array.isArray(c.roles) ? c.roles : (c.roles = []);
-      return '<div class="rounded-2xl border border-zinc-800 bg-card p-4" data-c="' + i + '">'
+      return '<div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-card p-4" data-c="' + i + '">'
         + '<div class="flex items-start gap-2"><div class="grid flex-1 gap-2 sm:grid-cols-3">'
         + fld('Company', 'company', c.company, 'sm:col-span-3', 'PT Example Tbk. — Division')
         + fld('Location', 'location', c.location, '', 'Jakarta, Indonesia')
@@ -432,7 +481,7 @@
         + '</div>' + ctl('c', i, list.length) + '</div>'
         + '<div class="mt-3 space-y-3 border-l-2 border-dashed border-indigo-500/40 pl-3">'
         + roles.map(function (r, j) {
-          return '<div class="rounded-xl border border-zinc-800 bg-ink p-3" data-r="' + j + '">'
+          return '<div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-ink p-3" data-r="' + j + '">'
             + '<div class="flex items-start gap-2"><div class="grid flex-1 gap-2 sm:grid-cols-3">'
             + fld('Role / title', 'title', r.title, 'sm:col-span-2', 'Data Engineer, Team')
             + fld('Period', 'r.period', r.period, '', 'Aug 2025 – Present (empty = company period)')
@@ -442,9 +491,9 @@
             + '<label class="mt-2 block"><span class="mb-1 block text-[11px] text-zinc-500">Tech stack (CV, optional)</span><input data-f="stack" class="inp font-mono text-xs" value="' + esc(r.stack) + '" placeholder="Python, SQL, Kafka"></label>'
             + '</div>';
         }).join('')
-        + '<button data-act="r-add" class="inline-flex items-center gap-1 rounded-md border border-zinc-700 px-2.5 py-1 text-xs hover:border-cyan-500/60"><i data-lucide="plus" class="h-3.5 w-3.5"></i>Add role</button>'
+        + '<button data-act="r-add" class="inline-flex items-center gap-1 rounded-md border border-zinc-300 dark:border-zinc-700 px-2.5 py-1 text-xs hover:border-cyan-500/60"><i data-lucide="plus" class="h-3.5 w-3.5"></i>Add role</button>'
         + '</div></div>';
-    }).join('') || '<p class="rounded-xl border border-dashed border-zinc-800 p-6 text-center text-sm text-zinc-500">No experience yet. Click “Add company”.</p>';
+    }).join('') || '<p class="rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 p-6 text-center text-sm text-zinc-500">No experience yet. Click “Add company”.</p>';
     drawIcons();
   }
   $('#exp-start').addEventListener('input', function (e) {
@@ -493,21 +542,21 @@
     var mods = (S.files.modules.data.modules = Array.isArray(S.files.modules.data.modules) ? S.files.modules.data.modules : []);
     var name = function (m) { return m.name && typeof m.name === 'object' ? (m.name.en || '') : (m.name || m.id); };
     $('#mod-list').innerHTML = mods.map(function (m, i) {
-      return '<div class="rounded-xl border border-zinc-800 bg-card p-4" data-m="' + i + '">'
+      return '<div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-card p-4" data-m="' + i + '">'
         + '<p class="font-semibold">' + esc(name(m)) + ' <span class="font-mono text-[11px] text-zinc-500">#' + esc(m.id) + '</span></p>'
         + '<div class="mt-3 grid grid-cols-2 gap-2">'
         + '<label class="block"><span class="mb-1 block text-[11px] text-zinc-500">Status</span><select data-f="status" class="inp">' + STATUSES.map(function (s) { return '<option value="' + s[0] + '"' + (m.status === s[0] ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label>'
         + '<label class="block"><span class="mb-1 block text-[11px] text-zinc-500">Release month</span><input data-f="release" type="month" class="inp" value="' + esc(m.release) + '"></label>'
         + '</div>'
         + (m.preview === 'message' ? formSettings(m) : '')
-        + (m.preview === 'chat' ? '<div class="mt-3 rounded-lg border border-zinc-800 bg-ink p-3"><p class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Chatbot API (n8n)</p><label class="block"><span class="mb-1 block text-[11px] text-zinc-500">Endpoint — empty = demo mockup</span><input data-f="api.endpoint" class="inp font-mono text-xs" placeholder="https://…/api/chat" value="' + esc((m.api || {}).endpoint || '') + '"></label><p class="mt-2 text-[11px] leading-relaxed text-zinc-500">Desktop phase: the Cloudflare quick-tunnel URL + <code>/api/chat</code> (changes when the tunnel restarts). Later: your domain.</p></div>' : '')
+        + (m.preview === 'chat' ? '<div class="mt-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-ink p-3"><p class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Chatbot API (n8n)</p><label class="block"><span class="mb-1 block text-[11px] text-zinc-500">Endpoint — empty = demo mockup</span><input data-f="api.endpoint" class="inp font-mono text-xs" placeholder="https://…/api/chat" value="' + esc((m.api || {}).endpoint || '') + '"></label><p class="mt-2 text-[11px] leading-relaxed text-zinc-500">Desktop phase: the Cloudflare quick-tunnel URL + <code>/api/chat</code> (changes when the tunnel restarts). Later: your domain.</p></div>' : '')
         + '</div>';
     }).join('') || '<p class="text-sm text-zinc-500">No modules.</p>';
   }
   var PROVIDERS = [['', 'Not connected (form disabled)'], ['formsubmit', 'FormSubmit.co → email'], ['api', 'Own API (Message service)']];
   function formSettings(m) {
     var c = m.form || {};
-    return '<div class="mt-3 rounded-lg border border-zinc-800 bg-ink p-3">'
+    return '<div class="mt-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-ink p-3">'
       + '<p class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Message form</p>'
       + '<label class="block"><span class="mb-1 block text-[11px] text-zinc-500">Delivery</span><select data-f="form.provider" class="inp">' + PROVIDERS.map(function (p) { return '<option value="' + p[0] + '"' + ((c.provider || '') === p[0] ? ' selected' : '') + '>' + p[1] + '</option>'; }).join('') + '</select></label>'
       + '<label class="mt-2 block"><span class="mb-1 block text-[11px] text-zinc-500">Endpoint (https)</span><input data-f="form.endpoint" class="inp font-mono text-xs" placeholder="https://formsubmit.co/ajax/…" value="' + esc(c.endpoint || '') + '"></label>'
@@ -536,15 +585,15 @@
   function renderGallery() {
     var items = gItems();
     $('#gal-list').innerHTML = items.length ? items.map(function (g, i) {
-      return '<div class="overflow-hidden rounded-xl border border-zinc-800 bg-card" data-g="' + i + '">'
-        + '<div class="relative aspect-[4/3] bg-ink"><img src="' + esc(imgURL(g.thumb || g.src)) + '" alt="" class="h-full w-full object-cover" loading="lazy">'
+      return '<div class="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-card" data-g="' + i + '">'
+        + '<div class="relative aspect-[4/3] bg-zinc-50 dark:bg-ink"><img src="' + esc(imgURL(g.thumb || g.src)) + '" alt="" class="h-full w-full object-cover" loading="lazy">'
         + (S.uploads[ROOT + g.src] ? '<span class="absolute left-2 top-2 rounded bg-amber-500/90 px-1.5 py-0.5 font-mono text-[10px] text-black">new</span>' : '') + '</div>'
         + '<div class="space-y-2 p-3">'
         + '<input data-f="caption" class="inp" placeholder="Caption (English)" value="' + esc(typeof g.caption === 'object' ? (g.caption && g.caption.en) || '' : g.caption || '') + '">'
         + '<div class="flex items-center gap-1"><input data-f="date" type="date" class="inp" value="' + esc(g.date || '') + '">'
-        + '<button data-act="up" title="Move earlier" class="grid h-8 w-8 shrink-0 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800"' + (i === 0 ? ' disabled' : '') + '><i data-lucide="arrow-left" class="h-4 w-4"></i></button>'
-        + '<button data-act="down" title="Move later" class="grid h-8 w-8 shrink-0 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800"' + (i === items.length - 1 ? ' disabled' : '') + '><i data-lucide="arrow-right" class="h-4 w-4"></i></button>'
-        + '<button data-act="del" title="Delete" class="grid h-8 w-8 shrink-0 place-items-center rounded-md text-zinc-400 hover:bg-rose-500/10 hover:text-rose-400"><i data-lucide="trash-2" class="h-4 w-4"></i></button></div>'
+        + '<button data-act="up" title="Move earlier" class="grid h-8 w-8 shrink-0 place-items-center rounded-md text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"' + (i === 0 ? ' disabled' : '') + '><i data-lucide="arrow-left" class="h-4 w-4"></i></button>'
+        + '<button data-act="down" title="Move later" class="grid h-8 w-8 shrink-0 place-items-center rounded-md text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"' + (i === items.length - 1 ? ' disabled' : '') + '><i data-lucide="arrow-right" class="h-4 w-4"></i></button>'
+        + '<button data-act="del" title="Delete" class="grid h-8 w-8 shrink-0 place-items-center rounded-md text-zinc-600 dark:text-zinc-400 hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400"><i data-lucide="trash-2" class="h-4 w-4"></i></button></div>'
         + '<p class="font-mono text-[10px] text-zinc-500">' + esc(g.w && g.h ? g.w + '×' + g.h : '') + '</p></div></div>';
     }).join('') : '<p class="col-span-full p-8 text-center text-sm text-zinc-500">No photos yet. Click “Add photos” or drop images here.</p>';
     drawIcons();
@@ -718,6 +767,152 @@
     if (isDirty() && !window.confirm('Discard unsaved changes and sign out?')) return;
     signOut();
   });
+
+  /* ---------- theme (shared with the public site: localStorage "theme") ---------- */
+  function applyTheme(dark) {
+    document.documentElement.classList.toggle('dark', dark);
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+  $$('.theme-toggle').forEach(function (b) {
+    b.addEventListener('click', function () { applyTheme(!document.documentElement.classList.contains('dark')); });
+  });
+
+  /* ---------- shortcuts ---------- */
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === 's') {
+      e.preventDefault();
+      var b = $('#btn-save'); if (b && !b.disabled && !$('#view-app').classList.contains('hidden')) b.click();
+    }
+  });
+
+  /* ---------- CONVERSATIONS (Hero-AI chat log, read from the Message API) ---------- */
+  var CH = { sessions: [], total: 0, sel: null, timer: null, active: false, loading: false, err: '' };
+  var FLAGS = function (cc) {
+    cc = String(cc || '').toUpperCase();
+    return /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65) : '🌐';
+  };
+  function chatApiBase() {
+    var mods = (S.files.modules && S.files.modules.data.modules) || [];
+    var m = mods.filter(function (x) { return x.id === 'chatbot'; })[0];
+    try { return new URL(m.api.endpoint).origin + '/api/admin'; } catch (e) { return ''; }
+  }
+  function chatFetch(path, method) {
+    var base = chatApiBase();
+    if (!base) return Promise.reject(Object.assign(new Error('The chatbot endpoint is empty. Set it in Modules → Hero-AI.'), { code: 'noendpoint' }));
+    return fetch(base + path, { method: method || 'GET', headers: { Authorization: 'Bearer ' + S.token }, cache: 'no-store' }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) { var e = new Error(j.detail || ('HTTP ' + r.status)); e.status = r.status; throw e; }
+        return j;
+      });
+    });
+  }
+  function device(ua) {
+    ua = String(ua || '');
+    var os = /Android/i.test(ua) ? 'Android' : /iPhone|iPad|iOS/i.test(ua) ? 'iOS' : /Windows/i.test(ua) ? 'Windows' : /Mac OS X|Macintosh/i.test(ua) ? 'macOS' : /Linux/i.test(ua) ? 'Linux' : '';
+    var app = /Instagram/i.test(ua) ? 'Instagram' : /FBAN|FBAV/i.test(ua) ? 'Facebook' : /Threads/i.test(ua) ? 'Threads' : /LinkedIn/i.test(ua) ? 'LinkedIn' : /Edg\//.test(ua) ? 'Edge' : /Firefox/i.test(ua) ? 'Firefox' : /Chrome|CriOS/i.test(ua) ? 'Chrome' : /Safari/i.test(ua) ? 'Safari' : '';
+    var model = (ua.match(/Android[^;)]*;\s*([^;)]+?)(?:\s+Build|\)|;)/) || [])[1] || '';
+    return { os: os, app: app, model: model && !/^(K|wv)$/.test(model) ? model : '', label: [app, os].filter(Boolean).join(' · ') || 'Unknown device' };
+  }
+  function ago(iso) {
+    var s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+    if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + ' min ago';
+    if (s < 86400) return Math.floor(s / 3600) + ' h ago'; if (s < 86400 * 30) return Math.floor(s / 86400) + ' d ago';
+    return new Date(iso).toLocaleDateString();
+  }
+  var fmtTime = function (iso) { return new Date(iso).toLocaleString(undefined, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); };
+  var dur = function (ms) { return ms == null ? '' : ms < 1000 ? ms + ' ms' : (ms / 1000).toFixed(ms < 10000 ? 1 : 0) + ' s'; };
+  function stopChatTimer() { if (CH.timer) { clearInterval(CH.timer); CH.timer = null; } }
+  function openChats() {
+    loadChats();
+    stopChatTimer();
+    CH.timer = setInterval(function () { if (CH.active && !document.hidden) loadChats(true); }, 20000);
+  }
+  function loadChats(silent) {
+    if (CH.loading) return; CH.loading = true;
+    if (!silent) { $('#ch-list').innerHTML = '<div class="space-y-3 p-4">' + [1, 2, 3, 4].map(function () { return '<div class="h-14 animate-pulse rounded-lg bg-zinc-200/70 dark:bg-zinc-800"></div>'; }).join('') + '</div>'; }
+    chatFetch('/chats?days=' + encodeURIComponent($('#ch-days').value) + '&limit=200').then(function (j) {
+      CH.sessions = j.sessions || []; CH.total = j.total_turns || 0; CH.err = '';
+      if (CH.sel && !CH.sessions.some(function (s) { return s.id === CH.sel; })) CH.sel = null;
+    }).catch(function (e) {
+      CH.err = e.code === 'noendpoint' ? e.message
+        : e.status === 401 || e.status === 403 ? 'The Hero-AI server rejected this token (it must be the repository owner’s token with write access).'
+        : 'Cannot reach the Hero-AI server. Is the PC on, and are Docker and the tunnel running? If the tunnel was restarted, update the endpoint in Modules.';
+    }).then(function () { CH.loading = false; renderChats(); });
+  }
+  function matches(s, q) {
+    if (!q) return true; q = q.toLowerCase();
+    return (s.country || '').toLowerCase().indexOf(q) >= 0 || (s.ua || '').toLowerCase().indexOf(q) >= 0 ||
+      s.messages.some(function (m) { return (m.question || '').toLowerCase().indexOf(q) >= 0 || (m.answer || '').toLowerCase().indexOf(q) >= 0; });
+  }
+  function renderChats() {
+    var q = $('#ch-search').value.trim(), list = CH.sessions.filter(function (s) { return matches(s, q); });
+    var turns = CH.sessions.reduce(function (n, s) { return n + s.turns; }, 0);
+    var errs = CH.sessions.reduce(function (n, s) { return n + s.errors; }, 0);
+    var lat = [], countries = {};
+    CH.sessions.forEach(function (s) { if (s.country) countries[s.country] = 1; s.messages.forEach(function (m) { if (m.status === 'ok' && m.ms) lat.push(m.ms); }); });
+    var avg = lat.length ? Math.round(lat.reduce(function (a, b) { return a + b; }, 0) / lat.length) : null;
+    var stat = function (label, val, sub) { return '<div class="card-soft px-4 py-3"><p class="text-xs text-zinc-500">' + label + '</p><p class="mt-0.5 font-mono text-2xl font-semibold">' + val + '</p><p class="text-[11px] text-zinc-500">' + (sub || '&nbsp;') + '</p></div>'; };
+    $('#ch-stats').innerHTML = stat('Conversations', CH.sessions.length, 'in the selected period')
+      + stat('Questions', turns, CH.total + ' all time')
+      + stat('Countries', Object.keys(countries).length, Object.keys(countries).slice(0, 4).map(FLAGS).join(' ') || '&nbsp;')
+      + stat('Avg. answer time', avg == null ? '–' : dur(avg), errs ? '<span class="text-rose-600 dark:text-rose-400">' + errs + ' failed</span>' : 'no failures');
+
+    if (CH.err) {
+      $('#ch-list').innerHTML = '<div class="p-6 text-sm"><p class="mb-1 flex items-center gap-2 font-semibold text-rose-600 dark:text-rose-400"><i data-lucide="plug-zap" class="h-4 w-4"></i>Unavailable</p><p class="text-zinc-600 dark:text-zinc-400">' + esc(CH.err) + '</p></div>';
+      $('#ch-detail').innerHTML = '';
+    } else if (!list.length) {
+      $('#ch-list').innerHTML = '<div class="p-8 text-center text-sm text-zinc-500"><i data-lucide="message-square-dashed" class="mx-auto mb-2 h-6 w-6"></i>' + (q ? 'No conversation matches “' + esc(q) + '”.' : 'No conversations yet in this period.') + '</div>';
+    } else {
+      $('#ch-list').innerHTML = list.map(function (s) {
+        var d = device(s.ua), first = (s.messages[0] || {}).question || '';
+        var on = s.id === CH.sel;
+        return '<button type="button" data-sid="' + esc(s.id) + '" class="block w-full px-4 py-3 text-left transition ' + (on ? 'bg-cyan-500/10' : 'hover:bg-zinc-100 dark:hover:bg-zinc-800/60') + '">'
+          + '<div class="flex items-center gap-2 text-xs text-zinc-500"><span class="text-base leading-none">' + FLAGS(s.country) + '</span><span class="truncate">' + esc(d.label) + '</span>'
+          + '<span class="ml-auto shrink-0">' + esc(ago(s.last)) + '</span></div>'
+          + '<p class="mt-1 line-clamp-2 text-sm font-medium">' + esc(first) + '</p>'
+          + '<div class="mt-1.5 flex items-center gap-1.5 font-mono text-[10px]"><span class="rounded bg-zinc-200 px-1.5 py-0.5 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">' + s.turns + ' Q</span>'
+          + (s.errors ? '<span class="rounded bg-rose-500/15 px-1.5 py-0.5 text-rose-700 dark:text-rose-300">' + s.errors + ' failed</span>' : '') + '</div></button>';
+      }).join('');
+      var cur = CH.sessions.filter(function (s) { return s.id === CH.sel; })[0];
+      if (!cur && window.matchMedia('(min-width:1024px)').matches) { cur = list[0]; CH.sel = cur.id; $('#ch-list [data-sid="' + cur.id + '"]').classList.add('bg-cyan-500/10'); }
+      renderChatDetail(cur);
+    }
+    drawIcons();
+  }
+  function renderChatDetail(s) {
+    var box = $('#ch-detail');
+    if (!s) { box.innerHTML = '<div class="grid min-h-[20rem] place-items-center p-8 text-center text-sm text-zinc-500"><div><i data-lucide="mouse-pointer-click" class="mx-auto mb-2 h-6 w-6"></i>Select a conversation to read it.</div></div>'; return; }
+    var d = device(s.ua);
+    var head = '<div class="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">'
+      + '<button type="button" data-back class="grid h-8 w-8 place-items-center rounded-md text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800 lg:hidden" aria-label="Back"><i data-lucide="arrow-left" class="h-4 w-4"></i></button>'
+      + '<span class="text-xl leading-none">' + FLAGS(s.country) + '</span>'
+      + '<div class="min-w-0 flex-1"><p class="truncate text-sm font-semibold">' + esc(d.label) + (d.model ? ' <span class="font-normal text-zinc-500">(' + esc(d.model) + ')</span>' : '') + '</p>'
+      + '<p class="truncate font-mono text-[11px] text-zinc-500">' + esc(s.country || '??') + ' · ' + esc(s.ip || 'ip n/a') + ' · ' + esc(fmtTime(s.first)) + ' → ' + esc(fmtTime(s.last)) + ' · #' + esc(String(s.id).slice(0, 8)) + '</p></div>'
+      + '<button type="button" data-del="' + esc(s.id) + '" class="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 px-2.5 py-1.5 text-xs text-zinc-600 hover:border-rose-400 hover:text-rose-600 dark:border-zinc-700 dark:text-zinc-400" title="Erase this conversation from the database"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i>Erase</button></div>';
+    var msgs = s.messages.map(function (m) {
+      var bad = m.status !== 'ok';
+      return '<div class="flex flex-col items-end gap-1"><div class="bub-q max-w-[85%] whitespace-pre-line break-words rounded-2xl rounded-br-sm px-3.5 py-2 text-sm">' + esc(m.question) + '</div><span class="font-mono text-[10px] text-zinc-500">' + esc(fmtTime(m.at)) + (m.lang ? ' · ' + esc(m.lang) : '') + '</span></div>'
+        + '<div class="flex flex-col items-start gap-1"><div class="max-w-[85%] whitespace-pre-line break-words rounded-2xl rounded-tl-sm border px-3.5 py-2 text-sm ' + (bad ? 'border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300' : 'border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800/60') + '">' + esc(m.answer || '—') + '</div>'
+        + '<span class="font-mono text-[10px] text-zinc-500">' + (bad ? esc(m.status) + ' · ' : '') + esc(dur(m.ms)) + '</span></div>';
+    }).join('');
+    box.innerHTML = head + '<div class="scroll-thin max-h-[60vh] space-y-3 overflow-y-auto p-4">' + msgs + '</div>';
+  }
+  $('#ch-list').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-sid]'); if (!b) return;
+    CH.sel = b.getAttribute('data-sid'); $('#ch-wrap').setAttribute('data-view', 'detail'); renderChats(); window.scrollTo({ top: 0 });
+  });
+  $('#ch-detail').addEventListener('click', function (e) {
+    if (e.target.closest('[data-back]')) { $('#ch-wrap').setAttribute('data-view', 'list'); return; }
+    var del = e.target.closest('[data-del]'); if (!del) return;
+    if (!window.confirm('Erase this conversation permanently from the database?')) return;
+    var id = del.getAttribute('data-del');
+    chatFetch('/chats/' + encodeURIComponent(id), 'DELETE').then(function () {
+      CH.sel = null; $('#ch-wrap').setAttribute('data-view', 'list'); toast('Conversation erased.', 'ok'); loadChats(true);
+    }).catch(function (err) { toast(esc(err.message), 'err'); });
+  });
+  $('#ch-days').addEventListener('change', function () { loadChats(); });
+  $('#ch-refresh').addEventListener('click', function () { loadChats(); });
+  var chSearchT; $('#ch-search').addEventListener('input', function () { clearTimeout(chSearchT); chSearchT = setTimeout(renderChats, 150); });
 
   // Resume an existing session
   var sess = readSession();
