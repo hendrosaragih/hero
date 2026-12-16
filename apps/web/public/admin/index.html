@@ -242,6 +242,9 @@
           <form id="rg-form" class="flex gap-2 border-t border-zinc-200 p-3 dark:border-zinc-800"><input id="rg-q" class="inp" maxlength="500" placeholder="Ask about your documents…" autocomplete="off"><button id="rg-ask" class="btn shrink-0 rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-600">Ask</button></form>
         </div>
       </div>
+      <div id="rg-chunks-card" class="card-soft mt-4 hidden overflow-hidden"><div class="flex items-center justify-between border-b border-zinc-200 px-4 py-2.5 dark:border-zinc-800">
+        <p class="min-w-0 truncate text-sm font-semibold" id="rg-chunks-title">Chunks</p><button type="button" id="rg-chunks-close" class="text-xs text-zinc-500 hover:text-cyan-600">Close</button></div>
+        <div id="rg-chunks" class="scroll-thin max-h-[60vh] divide-y divide-zinc-200 overflow-y-auto dark:divide-zinc-800"></div></div>
     </div>
     </main>
   </div>
@@ -1029,6 +1032,7 @@
         + '<div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">' + esc(x.filename) + '</p><p class="font-mono text-[11px] text-zinc-500">' + fmtBytes(x.bytes) + ' · ' + (x.chunks || 0) + ' chunks · ' + esc(fmtTime(x.created_at)) + '</p>'
         + (x.error ? '<p class="mt-0.5 text-[11px] text-rose-600 dark:text-rose-400">' + esc(x.error) + '</p>' : '') + '</div>'
         + '<span class="rounded px-1.5 py-0.5 font-mono text-[10px] ' + (RSTAT[x.status] || '') + '">' + esc(x.status) + '</span>'
+        + '<button type="button" data-rgview="' + esc(x.id) + '" data-name="' + esc(x.filename) + '" class="grid h-7 w-7 place-items-center rounded-md text-zinc-500 hover:bg-zinc-100 hover:text-cyan-600 dark:hover:bg-zinc-800" aria-label="View chunks and vectors of ' + esc(x.filename) + '" title="View chunks and vectors"><i data-lucide="scan-search" class="h-4 w-4"></i></button>'
         + '<button type="button" data-rgdel="' + esc(x.id) + '" class="grid h-7 w-7 place-items-center rounded-md text-zinc-500 hover:bg-zinc-100 hover:text-rose-600 dark:hover:bg-zinc-800" aria-label="Delete ' + esc(x.filename) + '"><i data-lucide="trash-2" class="h-4 w-4"></i></button></div>';
     }).join('') : '<div class="p-8 text-center text-sm text-zinc-500"><i data-lucide="library" class="mx-auto mb-2 h-6 w-6"></i>No documents yet. Upload one to start.</div>';
     drawIcons();
@@ -1046,7 +1050,24 @@
   ['dragover', 'dragenter'].forEach(function (ev) { $('#rg-drop').addEventListener(ev, function (e) { e.preventDefault(); $('#rg-drop').classList.add('!border-cyan-500'); }); });
   ['dragleave', 'drop'].forEach(function (ev) { $('#rg-drop').addEventListener(ev, function (e) { e.preventDefault(); $('#rg-drop').classList.remove('!border-cyan-500'); if (ev === 'drop') uploadDoc(e.dataTransfer.files[0]); }); });
   $('#rg-refresh').addEventListener('click', function () { loadDocs(); });
+  $('#rg-chunks-close').addEventListener('click', function () { $('#rg-chunks-card').classList.add('hidden'); });
   $('#rg-list').addEventListener('click', function (e) {
+    var v = e.target.closest('[data-rgview]');
+    if (v) {
+      var card = $('#rg-chunks-card'), box = $('#rg-chunks'); card.classList.remove('hidden');
+      $('#rg-chunks-title').textContent = 'Chunks and stored vectors · ' + v.getAttribute('data-name');
+      box.innerHTML = '<div class="p-4 text-sm text-zinc-500">Loading from pgvector…</div>';
+      ragFetch('/rag/docs/' + encodeURIComponent(v.getAttribute('data-rgview')) + '/chunks').then(function (j) {
+        var c = j.chunks || [];
+        box.innerHTML = c.length ? c.map(function (x) {
+          return '<div class="px-4 py-3"><div class="mb-1.5 flex flex-wrap items-center gap-2 font-mono text-[10px] text-zinc-500"><span class="rounded bg-cyan-500/15 px-1.5 py-0.5 text-cyan-700 dark:text-cyan-300">chunk ' + x.chunk_index + '</span><span>' + x.content.length + ' chars</span><span>vector(' + x.dims + ')</span><span>‖v‖ = ' + esc(x.norm) + '</span></div>'
+            + '<p class="whitespace-pre-line break-words text-sm">' + esc(x.content) + '</p>'
+            + '<p class="mt-2 break-all rounded-md bg-zinc-100 px-2 py-1.5 font-mono text-[10px] text-zinc-500 dark:bg-zinc-800/70">' + esc(x.preview) + '…</p></div>';
+        }).join('') : '<div class="p-4 text-sm text-zinc-500">No chunks stored for this document.</div>';
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }).catch(function (er) { box.innerHTML = '<div class="p-4 text-sm text-rose-600 dark:text-rose-400">' + esc(ragErr(er)) + '</div>'; });
+      return;
+    }
     var b = e.target.closest('[data-rgdel]'); if (!b) return;
     if (!window.confirm('Delete this document, its file in RustFS and all its vectors?')) return;
     ragFetch('/rag/docs/' + encodeURIComponent(b.getAttribute('data-rgdel')), { method: 'DELETE' }).then(function () { toast('Document deleted.', 'ok'); loadDocs(true); }).catch(function (er) { toast(esc(ragErr(er)), 'err'); });

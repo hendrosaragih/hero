@@ -260,3 +260,11 @@ async def rag_ask(body: RagAsk, request: Request):
     await require_owner(request)
     return await asyncio.to_thread(_n8n, "rag-ask", json.dumps({"question": body.question}).encode(),
                                    {"Content-Type": "application/json"}, 280)
+
+
+@router.get("/admin/rag/docs/{doc_id}/chunks")
+async def rag_chunks(doc_id: int, request: Request):
+    """Chunks of one document with a preview of the stored embedding (dims, L2 norm, first values)."""
+    await require_owner(request)
+    return await asyncio.to_thread(_n8n, "rag-admin", json.dumps({"action": "chunks", "id": doc_id}).encode(),
+                                   {"Content-Type": "application/json"}, 30)

@@ -50,3 +50,21 @@ Not wired into the n8n workflows yet (pgvector is the live store). To demo Milvu
 SELECT id, filename, bytes, chunks, status, created_at FROM documents ORDER BY id DESC;
 SELECT d.filename, c.chunk_index, left(c.content, 120) FROM chunks c JOIN documents d ON d.id = c.document_id ORDER BY d.id, c.chunk_index;
 ```
+
+## Cek isi vektor (DBeaver)
+New connection → PostgreSQL: host `localhost`, port `5434`, database `rag`, user `rag`, password = `RAG_DB_PASSWORD` in `%USERPROFILE%\.hero-secrets\rag.env`.
+Do not use port 5433 (that is the `hero` DB with chat logs and messages).
+```sql
+-- documents and how many chunks each has
+SELECT id, filename, bytes, chunks, status, error, created_at FROM documents ORDER BY id DESC;
+-- chunks of one document with the stored vector (768 numbers; norm ≈ 1 because nomic embeddings are normalised)
+SELECT chunk_index, left(content, 100) AS text, vector_dims(embedding) AS dims, round(vector_norm(embedding)::numeric, 4) AS norm, left(embedding::text, 80) AS vector_preview
+FROM chunks WHERE document_id = 3 ORDER BY chunk_index;
+-- the 5 chunks most similar to chunk #0 of document 3 (cosine similarity, same operator the chatbot uses)
+SELECT d.filename, c.chunk_index, round((1 - (c.embedding <=> q.embedding))::numeric, 3) AS similarity, left(c.content, 80) AS text
+FROM chunks c JOIN documents d ON d.id = c.document_id, (SELECT embedding FROM chunks WHERE document_id = 3 AND chunk_index = 0) q
+ORDER BY c.embedding <=> q.embedding LIMIT 5;
+-- size of the vector index and tables
+SELECT relname, pg_size_pretty(pg_total_relation_size(oid)) FROM pg_class WHERE relname IN ('documents', 'chunks', 'chunks_embedding_hnsw');
+```
+The admin tab also shows it: Knowledge (RAG) → eye icon on a document → every chunk with its dimension, norm and the first vector values.
