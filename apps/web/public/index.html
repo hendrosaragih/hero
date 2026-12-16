@@ -706,7 +706,7 @@
         return fetch(cfg.endpoint, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false || j.success === 'false') throw new Error(j.message || ('HTTP ' + r.status)); }); });
       };
-      // Archive a copy in the HERO database (hero.messages) so the owner sees every message in the back office.
+      // Archive a copy of each message in the HERO database (hero.messages) so the owner sees every message in the back office.
       // Best effort only: the email path above is the source of truth and the visitor never waits for this.
       try {
         var bot = modById('chatbot'), ep = bot && bot.api && bot.api.endpoint;
