@@ -62,6 +62,7 @@ class MessageIn(BaseModel):
     lang: Optional[str] = Field(default=None, max_length=8)
     page: Optional[str] = Field(default=None, max_length=300)
     website: Optional[str] = None  # honeypot
+    via: Optional[str] = Field(default=None, max_length=20)  # "formsubmit": email already sent by the web form, only archive here
 
     @field_validator("email")
     @classmethod
@@ -164,8 +165,9 @@ async def create_message(m: MessageIn, request: Request):
         if recent >= RATE_PER_HOUR:
             raise HTTPException(429, "Too many messages, try again later.")
         row = await (await conn.execute(
-            "INSERT INTO hero.messages (name, email, body, lang, page, deliver_at, ip_hash, user_agent) "
-            "VALUES (%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id",
+            "INSERT INTO hero.messages (name, email, body, lang, page, deliver_at, ip_hash, user_agent, status, sent_at) "
+            "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id",
             (m.name.strip(), m.email, m.message.strip(), m.lang, m.page, deliver_at, ip_hash,
-             (request.headers.get("user-agent") or "")[:300]))).fetchone()
+             (request.headers.get("user-agent") or "")[:300],
+             "sent" if m.via == "formsubmit" else "pending", now if m.via == "formsubmit" else None))).fetchone()
     return {"success": True, "id": row[0], "deliver_at": deliver_at.isoformat()}

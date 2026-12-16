@@ -706,6 +706,15 @@
         return fetch(cfg.endpoint, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false || j.success === 'false') throw new Error(j.message || ('HTTP ' + r.status)); }); });
       };
+      // Archive a copy in the HERO database (hero.messages) so the owner sees every message in the back office.
+      // Best effort only: the email path above is the source of truth and the visitor never waits for this.
+      try {
+        var bot = modById('chatbot'), ep = bot && bot.api && bot.api.endpoint;
+        if (cfg.provider === 'formsubmit' && /^https:\/\//.test(ep || '')) {
+          fetch(ep.replace(/\/api\/chat\/?$/, '/api/messages'), { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: name, email: email, message: body, deliver_at: deliverAt, lang: LANG, page: location.href.split('#')[0], via: 'formsubmit' }) }).catch(function () {});
+        }
+      } catch (e) {}
       var timer = setTimeout(function () { if (!failedEarly) { shown = true; done(); } }, 3000);
       send().then(function () { clearTimeout(timer); if (!shown) { shown = true; done(); } })
         .catch(function (err) {
