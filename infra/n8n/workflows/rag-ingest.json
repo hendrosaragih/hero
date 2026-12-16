@@ -1,0 +1,443 @@
+{
+  "id": "hRagIngest00001",
+  "name": "RAG ingest — upload to RustFS, chunk, embed, store in pgvector",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all"
+  },
+  "nodes": [
+    {
+      "id": "b7a0c1d2-0001-4c00-9000-000000000001",
+      "name": "Webhook POST /rag-upload",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "rag-upload",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "webhookId": "6e4b8d2f-7b73-4c8f-8f30-1b6d1f0e0101"
+    },
+    {
+      "id": "b7a0c1d2-0002-4c00-9000-000000000002",
+      "name": "Prepare upload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Validate + name the upload. The Message API already checked the owner token, type and size.\nconst item = $input.first();\nconst h = item.json.headers || {};\nlet name = decodeURIComponent(String(h['x-filename'] || 'upload.txt')).replace(/[^\\w.\\- ]+/g, '_').slice(0, 120) || 'upload.txt';\nconst ext = (name.split('.').pop() || '').toLowerCase();\nif (!['pdf', 'txt', 'md'].includes(ext)) throw new Error('Unsupported file type: .' + ext);\nconst bin = item.binary && item.binary.data;\nif (!bin) throw new Error('Empty upload');\nbin.fileName = name; bin.mimeType = ext === 'pdf' ? 'application/pdf' : 'text/plain';\nconst key = Date.now() + '-' + name.replace(/ /g, '_');\nreturn [{ json: { filename: name, ext, key, bytes: Number(h['content-length'] || 0), mime: bin.mimeType }, binary: { data: bin } }];"
+      }
+    },
+    {
+      "id": "b7a0c1d2-0003-4c00-9000-000000000003",
+      "name": "Store file in RustFS (S3)",
+      "type": "n8n-nodes-base.s3",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "resource": "file",
+        "operation": "upload",
+        "bucketName": "documents",
+        "fileName": "={{ $json.key }}",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "s3": {
+          "id": "s3HeroRag000001",
+          "name": "HERO RAG (S3 RustFS)"
+        }
+      }
+    },
+    {
+      "id": "b7a0c1d2-0004-4c00-9000-000000000004",
+      "name": "Insert document",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO documents (filename, object_key, bytes, mime, status) VALUES ($1, $2, $3, $4, 'processing') RETURNING id",
+        "options": {
+          "queryReplacement": "={{ [ $('Prepare upload').first().json.filename, $('Prepare upload').first().json.key, $('Prepare upload').first().json.bytes, $('Prepare upload').first().json.mime ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "pgHeroRag000001",
+          "name": "HERO RAG (pgvector)"
+        }
+      }
+    },
+    {
+      "id": "b7a0c1d2-0005-4c00-9000-000000000005",
+      "name": "Respond (accepted)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ id: $json.id, status: 'processing', filename: $('Prepare upload').first().json.filename }) }}",
+        "options": {
+          "responseCode": 202
+        }
+      }
+    },
+    {
+      "id": "b7a0c1d2-0006-4c00-9000-000000000006",
+      "name": "Reattach file",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Postgres/S3 nodes drop the file: take it back from \"Prepare upload\" and carry the new document id.\nconst p = $('Prepare upload').first();\nreturn [{ json: { ...p.json, id: $('Insert document').first().json.id }, binary: p.binary }];"
+      }
+    },
+    {
+      "id": "b7a0c1d2-0007-4c00-9000-000000000007",
+      "name": "Is PDF?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "is-pdf",
+              "leftValue": "={{ $json.ext }}",
+              "rightValue": "pdf",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b7a0c1d2-0008-4c00-9000-000000000008",
+      "name": "Extract PDF text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        -100
+      ],
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "data",
+        "options": {}
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "b7a0c1d2-0009-4c00-9000-000000000009",
+      "name": "Read plain text",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        120
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const buf = await this.helpers.getBinaryDataBuffer(0, 'data');\nreturn [{ json: { text: buf.toString('utf8') } }];"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "b7a0c1d2-0010-4c00-9000-000000000010",
+      "name": "Chunk text",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1780,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Simple recursive-ish splitter: ~800 chars, cut at paragraph/sentence, 120 chars overlap, max 120 chunks.\nconst meta = $('Reattach file').first().json;\nlet text = String($json.text ?? $json.data ?? '').replace(/\\r/g, '').replace(/[ \\t]+\\n/g, '\\n').replace(/\\n{3,}/g, '\\n\\n').trim();\nif (text.length < 20) throw new Error('No extractable text (scanned PDF?)');\nconst SIZE = 800, OVER = 120, MAX = 120, chunks = [];\nlet i = 0;\nwhile (i < text.length && chunks.length < MAX) {\n  let end = Math.min(i + SIZE, text.length);\n  if (end < text.length) {\n    const cut = Math.max(text.lastIndexOf('\\n\\n', end), text.lastIndexOf('. ', end), text.lastIndexOf('\\n', end));\n    if (cut > i + SIZE * 0.5) end = cut + 1;\n  }\n  const c = text.slice(i, end).trim();\n  if (c) chunks.push(c);\n  if (end >= text.length) break;\n  i = Math.max(end - OVER, i + 1);\n}\nreturn [{ json: { id: meta.id, chunks } }];"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "b7a0c1d2-0011-4c00-9000-000000000011",
+      "name": "Embed chunks (Ollama nomic-embed-text)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2000,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://ollama:11434/api/embed",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'nomic-embed-text', keep_alive: '24h', input: $json.chunks.map(c => 'search_document: ' + c) }) }}",
+        "options": {
+          "timeout": 900000
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "b7a0c1d2-0012-4c00-9000-000000000012",
+      "name": "Save chunks to pgvector",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        2220,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH ins AS (INSERT INTO chunks (document_id, chunk_index, content, embedding) SELECT $1::bigint, (t.ord - 1)::int, t.c, u.v::text::vector FROM jsonb_array_elements_text($2::jsonb) WITH ORDINALITY AS t(c, ord) JOIN jsonb_array_elements($3::jsonb) WITH ORDINALITY AS u(v, ord) ON t.ord = u.ord RETURNING 1) UPDATE documents SET chunks = (SELECT count(*) FROM ins), status = 'ready', error = NULL WHERE id = $1::bigint RETURNING id, chunks",
+        "options": {
+          "queryReplacement": "={{ [ $('Chunk text').first().json.id, JSON.stringify($('Chunk text').first().json.chunks), JSON.stringify($json.embeddings) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "pgHeroRag000001",
+          "name": "HERO RAG (pgvector)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "b7a0c1d2-0013-4c00-9000-000000000013",
+      "name": "Mark failed",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        2000,
+        260
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE documents SET status = 'failed', error = $2 WHERE id = $1::bigint",
+        "options": {
+          "queryReplacement": "={{ [ $('Reattach file').first().json.id, String(($json.error && ($json.error.message || $json.error)) || 'processing failed').slice(0, 300) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "pgHeroRag000001",
+          "name": "HERO RAG (pgvector)"
+        }
+      },
+      "alwaysOutputData": true
+    }
+  ],
+  "connections": {
+    "Webhook POST /rag-upload": {
+      "main": [
+        [
+          {
+            "node": "Prepare upload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare upload": {
+      "main": [
+        [
+          {
+            "node": "Store file in RustFS (S3)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store file in RustFS (S3)": {
+      "main": [
+        [
+          {
+            "node": "Insert document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert document": {
+      "main": [
+        [
+          {
+            "node": "Respond (accepted)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond (accepted)": {
+      "main": [
+        [
+          {
+            "node": "Reattach file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reattach file": {
+      "main": [
+        [
+          {
+            "node": "Is PDF?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is PDF?": {
+      "main": [
+        [
+          {
+            "node": "Extract PDF text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read plain text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract PDF text": {
+      "main": [
+        [
+          {
+            "node": "Chunk text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read plain text": {
+      "main": [
+        [
+          {
+            "node": "Chunk text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chunk text": {
+      "main": [
+        [
+          {
+            "node": "Embed chunks (Ollama nomic-embed-text)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embed chunks (Ollama nomic-embed-text)": {
+      "main": [
+        [
+          {
+            "node": "Save chunks to pgvector",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save chunks to pgvector": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Mark failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {}
+}

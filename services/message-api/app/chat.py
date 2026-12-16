@@ -199,3 +199,64 @@ async def admin_messages(request: Request, days: int = 365, limit: int = 200):
         "id": r[0], "at": r[1].isoformat(), "name": r[2], "email": r[3], "body": r[4], "lang": r[5], "page": r[6],
         "status": r[7], "deliver_at": r[8].isoformat(), "sent_at": r[9].isoformat() if r[9] else None,
         "error": r[10], "ua": r[11]} for r in rows]}
+
+
+# ---------------------------------------------------------------- RAG back office (owner only)
+# The browser never talks to n8n/RustFS/pgvector directly: these routes check the GitHub owner token,
+# validate the upload, then call the private n8n webhooks (rag-upload, rag-admin, rag-ask).
+N8N_BASE = os.getenv("N8N_BASE", "http://n8n:5678/webhook")
+RAG_MAX_BYTES = int(os.getenv("RAG_MAX_BYTES", str(10 * 1024 * 1024)))
+RAG_EXT = ("pdf", "txt", "md")
+
+
+def _n8n(path: str, data: bytes, headers: dict, timeout: int) -> dict:
+    req = urllib.request.Request(f"{N8N_BASE}/{path}", data=data, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        raise HTTPException(502, f"n8n returned HTTP {e.code}")
+    except Exception as e:
+        raise HTTPException(502, f"n8n unreachable: {type(e).__name__}")
+
+
+@router.post("/admin/rag/upload", status_code=202)
+async def rag_upload(request: Request, filename: str):
+    await require_owner(request)
+    ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+    if ext not in RAG_EXT:
+        raise HTTPException(415, "Only .pdf, .txt and .md files are supported")
+    if int(request.headers.get("content-length") or 0) > RAG_MAX_BYTES:
+        raise HTTPException(413, "File too large (max 10 MB)")
+    body = await request.body()
+    if not body or len(body) > RAG_MAX_BYTES:
+        raise HTTPException(413 if body else 400, "Empty or too large file")
+    if ext == "pdf" and not body.startswith(b"%PDF"):
+        raise HTTPException(415, "Not a valid PDF")
+    from urllib.parse import quote
+    return await asyncio.to_thread(_n8n, "rag-upload", body, {
+        "Content-Type": "application/octet-stream", "x-filename": quote(filename[:120])}, 60)
+
+
+@router.get("/admin/rag/docs")
+async def rag_docs(request: Request):
+    await require_owner(request)
+    return await asyncio.to_thread(_n8n, "rag-admin", b'{"action":"list"}', {"Content-Type": "application/json"}, 30)
+
+
+@router.delete("/admin/rag/docs/{doc_id}")
+async def rag_delete(doc_id: int, request: Request):
+    await require_owner(request)
+    return await asyncio.to_thread(_n8n, "rag-admin", json.dumps({"action": "delete", "id": doc_id}).encode(),
+                                   {"Content-Type": "application/json"}, 30)
+
+
+class RagAsk(BaseModel):
+    question: str = Field(min_length=2, max_length=500)
+
+
+@router.post("/admin/rag/ask")
+async def rag_ask(body: RagAsk, request: Request):
+    await require_owner(request)
+    return await asyncio.to_thread(_n8n, "rag-ask", json.dumps({"question": body.question}).encode(),
+                                   {"Content-Type": "application/json"}, 280)

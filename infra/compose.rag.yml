@@ -1,0 +1,73 @@
+# RAG building blocks (desktop phase): RustFS (S3 document store, MinIO replacement), pgvector (vector DB, always on),
+# Attu + Milvus (profile "milvus": heavy, start only for demos on this 7.6 GB PC).
+# Joins hero_backend so n8n (project hero-ai) reaches them by service name.
+#
+# Secrets live OUTSIDE Git in %USERPROFILE%\.hero-secrets\rag.env (S3_ACCESS_KEY, S3_SECRET_KEY, RAG_DB_PASSWORD).
+# Always on : docker compose --env-file "%USERPROFILE%\.hero-secrets\rag.env" -f infra/compose.rag.yml up -d
+# Demo mode : docker compose --env-file "%USERPROFILE%\.hero-secrets\rag.env" -f infra/compose.rag.yml --profile milvus up -d
+# Stop demo : docker compose -f infra/compose.rag.yml --profile milvus stop milvus attu
+name: hero-rag
+services:
+  # Object store for the source documents. S3-compatible (n8n S3 node, boto3, mc). RustFS replaces MinIO:
+  # the official MinIO community images were removed from Docker Hub/quay in late 2025.
+  rustfs:
+    image: rustfs/rustfs:${RUSTFS_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY:?missing secrets env file}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_KEY:?missing secrets env file}
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]   # S3 API / web console http://localhost:9001 (this PC only)
+    volumes: [rustfs_data:/data, rustfs_logs:/logs]
+    networks: [backend]
+    deploy: { resources: { limits: { memory: 384M } } }
+
+  pgvector:
+    image: pgvector/pgvector:${PGVECTOR_TAG:-pg17}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: ${RAG_DB_PASSWORD:?missing secrets env file}
+      POSTGRES_DB: rag
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=30"]
+    ports: ["127.0.0.1:5434:5432"]                           # DBeaver: localhost:5434 / rag
+    volumes: [pgvector_data:/var/lib/postgresql/data]
+    networks: [backend]
+    deploy: { resources: { limits: { memory: 384M } } }
+
+  # Milvus standalone, embedded etcd + local storage = one container (no etcd/minio sidecars).
+  milvus:
+    image: milvusdb/milvus:${MILVUS_VERSION:-v2.5.4}
+    profiles: [milvus]
+    restart: unless-stopped
+    command: ["milvus", "run", "standalone"]
+    environment:
+      ETCD_USE_EMBED: "true"
+      ETCD_DATA_DIR: /var/lib/milvus/etcd
+      ETCD_CONFIG_PATH: /milvus/configs/embedEtcd.yaml
+      COMMON_STORAGETYPE: local
+    ports: ["127.0.0.1:19530:19530", "127.0.0.1:9091:9091"]  # gRPC / WebUI http://localhost:9091/webui
+    volumes:
+      - milvus_data:/var/lib/milvus
+      - ./milvus/embedEtcd.yaml:/milvus/configs/embedEtcd.yaml:ro
+    networks: [backend]
+    deploy: { resources: { limits: { memory: 2G } } }
+
+  attu:
+    image: zilliz/attu:${ATTU_VERSION:-v2.5.3}
+    profiles: [milvus]
+    restart: unless-stopped
+    environment: { MILVUS_URL: "milvus:19530" }
+    ports: ["127.0.0.1:3000:3000"]                           # http://localhost:3000
+    networks: [backend]
+    deploy: { resources: { limits: { memory: 256M } } }
+
+volumes:
+  rustfs_data:
+  rustfs_logs:
+  pgvector_data:
+  milvus_data:
+networks:
+  backend: { external: true, name: hero_backend }

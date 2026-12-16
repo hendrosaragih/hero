@@ -1,0 +1,266 @@
+{
+  "id": "hRagAdmin0000001",
+  "name": "RAG admin — list and delete documents",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all"
+  },
+  "nodes": [
+    {
+      "id": "b7a0c1d2-0020-4c00-9000-000000000020",
+      "name": "Webhook POST /rag-admin",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "rag-admin",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "6e4b8d2f-7b73-4c8f-8f30-1b6d1f0e0103"
+    },
+    {
+      "id": "b7a0c1d2-0021-4c00-9000-000000000021",
+      "name": "Delete?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "is-del",
+              "leftValue": "={{ $json.body.action }}",
+              "rightValue": "delete",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b7a0c1d2-0022-4c00-9000-000000000022",
+      "name": "List documents",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        460,
+        120
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT id, filename, bytes, mime, chunks, status, error, object_key, created_at FROM documents ORDER BY id DESC LIMIT 100",
+        "options": {}
+      },
+      "credentials": {
+        "postgres": {
+          "id": "pgHeroRag000001",
+          "name": "HERO RAG (pgvector)"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "b7a0c1d2-0023-4c00-9000-000000000023",
+      "name": "Respond list",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        700,
+        120
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ documents: $input.all().map(i => i.json).filter(r => r.id) }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "b7a0c1d2-0024-4c00-9000-000000000024",
+      "name": "Find object key",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        460,
+        -100
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT object_key FROM documents WHERE id = $1::bigint",
+        "options": {
+          "queryReplacement": "={{ [ Number($('Webhook POST /rag-admin').first().json.body.id) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "pgHeroRag000001",
+          "name": "HERO RAG (pgvector)"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "b7a0c1d2-0025-4c00-9000-000000000025",
+      "name": "Delete file from RustFS",
+      "type": "n8n-nodes-base.s3",
+      "typeVersion": 1,
+      "position": [
+        700,
+        -100
+      ],
+      "parameters": {
+        "resource": "file",
+        "operation": "delete",
+        "bucketName": "documents",
+        "fileKey": "={{ $json.object_key }}",
+        "options": {}
+      },
+      "credentials": {
+        "s3": {
+          "id": "s3HeroRag000001",
+          "name": "HERO RAG (S3 RustFS)"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "b7a0c1d2-0026-4c00-9000-000000000026",
+      "name": "Delete rows (cascade chunks)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        940,
+        -100
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "DELETE FROM documents WHERE id = $1::bigint RETURNING id",
+        "options": {
+          "queryReplacement": "={{ [ Number($('Webhook POST /rag-admin').first().json.body.id) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "pgHeroRag000001",
+          "name": "HERO RAG (pgvector)"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "b7a0c1d2-0027-4c00-9000-000000000027",
+      "name": "Respond deleted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1180,
+        -100
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ deleted: $json.id || null }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook POST /rag-admin": {
+      "main": [
+        [
+          {
+            "node": "Delete?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete?": {
+      "main": [
+        [
+          {
+            "node": "Find object key",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "List documents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List documents": {
+      "main": [
+        [
+          {
+            "node": "Respond list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find object key": {
+      "main": [
+        [
+          {
+            "node": "Delete file from RustFS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete file from RustFS": {
+      "main": [
+        [
+          {
+            "node": "Delete rows (cascade chunks)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete rows (cascade chunks)": {
+      "main": [
+        [
+          {
+            "node": "Respond deleted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {}
+}
