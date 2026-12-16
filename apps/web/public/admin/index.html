@@ -201,8 +201,14 @@
           <button id="ch-refresh" class="btn inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm font-medium shadow-sm hover:border-cyan-500 dark:border-zinc-700 dark:bg-transparent"><i data-lucide="refresh-cw" class="h-4 w-4"></i>Refresh</button>
         </div>
       </div>
+      <div id="ch-src" class="mb-3 flex flex-wrap items-center gap-2 text-xs"></div>
+      <div class="mb-4 inline-flex rounded-lg border border-zinc-300 p-0.5 text-sm dark:border-zinc-700" role="tablist">
+        <button type="button" data-mode="ai" class="ch-mode rounded-md px-3 py-1.5 font-medium">Hero-AI chats</button>
+        <button type="button" data-mode="msg" class="ch-mode rounded-md px-3 py-1.5 font-medium">Website messages</button>
+      </div>
       <div id="ch-stats" class="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
       <div class="relative mb-4"><i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"></i><input id="ch-search" class="inp !pl-9" placeholder="Search questions and answers…" autocomplete="off"></div>
+      <div id="msg-wrap" class="card-soft hidden overflow-hidden"><div id="msg-list" class="scroll-thin max-h-[68vh] divide-y divide-zinc-200 overflow-y-auto dark:divide-zinc-800"></div></div>
       <div id="ch-wrap" data-view="list" class="grid gap-4 lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)]">
         <div id="ch-list-box" class="card-soft overflow-hidden"><div id="ch-list" class="scroll-thin max-h-[68vh] divide-y divide-zinc-200 overflow-y-auto dark:divide-zinc-800"></div></div>
         <div id="ch-detail-box" class="card-soft min-h-[20rem] overflow-hidden"><div id="ch-detail"></div></div>
@@ -822,7 +828,48 @@
   var fmtTime = function (iso) { return new Date(iso).toLocaleString(undefined, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); };
   var dur = function (ms) { return ms == null ? '' : ms < 1000 ? ms + ' ms' : (ms / 1000).toFixed(ms < 10000 ? 1 : 0) + ' s'; };
   function stopChatTimer() { if (CH.timer) { clearInterval(CH.timer); CH.timer = null; } }
+  CH.mode = 'ai'; CH.msgs = []; CH.tables = [];
+  function setMode(m) {
+    CH.mode = m;
+    $$('.ch-mode').forEach(function (b) { var on = b.getAttribute('data-mode') === m; b.classList.toggle('bg-cyan-500', on); b.classList.toggle('text-white', on); });
+    $('#ch-wrap').classList.toggle('hidden', m !== 'ai'); $('#msg-wrap').classList.toggle('hidden', m !== 'msg');
+    $('#ch-search').placeholder = m === 'ai' ? 'Search questions and answers…' : 'Search name, email, message…';
+    if (m === 'ai') renderChats(); else loadMsgs();
+  }
+  function renderSrc() {
+    var t = CH.tables.length ? CH.tables : [];
+    $('#ch-src').innerHTML = '<span class="inline-flex items-center gap-1 text-zinc-500"><i data-lucide="database" class="h-3.5 w-3.5"></i>Source: PostgreSQL <span class="font-mono">hero</span></span>' + t.map(function (x) {
+      return '<span class="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 px-2 py-1 dark:border-zinc-700" title="' + esc(x.about) + (x.last ? ' · last write ' + esc(fmtTime(x.last)) : '') + '"><span class="font-mono">' + esc(x.table) + '</span><span class="rounded bg-zinc-200 px-1.5 font-mono dark:bg-zinc-800">' + x.rows + '</span></span>';
+    }).join('');
+    drawIcons();
+  }
+  function loadMsgs() {
+    $('#msg-list').innerHTML = '<div class="space-y-3 p-4">' + [1, 2, 3].map(function () { return '<div class="h-16 animate-pulse rounded-lg bg-zinc-200/70 dark:bg-zinc-800"></div>'; }).join('') + '</div>';
+    chatFetch('/messages?days=365&limit=300').then(function (j) { CH.msgs = j.messages || []; CH.err = ''; }).catch(function (e) {
+      CH.err = e.status === 401 || e.status === 403 ? 'The server rejected this token.' : 'Cannot reach the Hero-AI server. Is the PC on, and are Docker and the tunnel running? If the tunnel was restarted, update the endpoint in Modules.';
+    }).then(renderMsgs);
+  }
+  var STAT = { pending: 'bg-amber-500/15 text-amber-700 dark:text-amber-300', sent: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300', failed: 'bg-rose-500/15 text-rose-700 dark:text-rose-300' };
+  function renderMsgs() {
+    var q = $('#ch-search').value.trim().toLowerCase();
+    var list = CH.msgs.filter(function (m) { return !q || (m.name + ' ' + m.email + ' ' + m.body).toLowerCase().indexOf(q) >= 0; });
+    var stat = function (label, val, sub) { return '<div class="card-soft px-4 py-3"><p class="text-xs text-zinc-500">' + label + '</p><p class="mt-0.5 font-mono text-2xl font-semibold">' + val + '</p><p class="text-[11px] text-zinc-500">' + (sub || '&nbsp;') + '</p></div>'; };
+    var cnt = function (s) { return CH.msgs.filter(function (m) { return m.status === s; }).length; };
+    $('#ch-stats').innerHTML = stat('Messages', CH.msgs.length, 'from the website form') + stat('Sent', cnt('sent'), 'emailed to you') + stat('Pending', cnt('pending'), 'scheduled') + stat('Failed', cnt('failed'), 'email error');
+    if (CH.err) { $('#msg-list').innerHTML = '<div class="p-6 text-sm"><p class="mb-1 flex items-center gap-2 font-semibold text-rose-600 dark:text-rose-400"><i data-lucide="plug-zap" class="h-4 w-4"></i>Unavailable</p><p class="text-zinc-600 dark:text-zinc-400">' + esc(CH.err) + '</p></div>'; drawIcons(); return; }
+    $('#msg-list').innerHTML = list.length ? list.map(function (m) {
+      return '<article class="px-4 py-3"><div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500"><span class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">' + esc(m.name) + '</span>'
+        + '<a class="truncate hover:text-cyan-600" href="mailto:' + esc(m.email) + '">' + esc(m.email) + '</a>'
+        + '<span class="rounded px-1.5 py-0.5 font-mono text-[10px] ' + (STAT[m.status] || 'bg-zinc-200 dark:bg-zinc-800') + '">' + esc(m.status) + '</span>'
+        + '<span class="ml-auto font-mono">' + esc(fmtTime(m.at)) + (m.lang ? ' · ' + esc(m.lang) : '') + '</span></div>'
+        + '<p class="mt-1.5 whitespace-pre-line break-words text-sm">' + esc(m.body) + '</p>'
+        + (m.error ? '<p class="mt-1 font-mono text-[11px] text-rose-600 dark:text-rose-400">' + esc(m.error) + '</p>' : '') + '</article>';
+    }).join('') : '<div class="p-8 text-center text-sm text-zinc-500"><i data-lucide="inbox" class="mx-auto mb-2 h-6 w-6"></i>No messages yet. (Messages sent before the database was connected went straight to your email.)</div>';
+    drawIcons();
+  }
   function openChats() {
+    setMode(CH.mode);
+    chatFetch('/overview').then(function (j) { CH.tables = j.tables || []; renderSrc(); }).catch(function () {});
     loadChats();
     stopChatTimer();
     CH.timer = setInterval(function () { if (CH.active && !document.hidden) loadChats(true); }, 20000);
@@ -845,6 +892,7 @@
       s.messages.some(function (m) { return (m.question || '').toLowerCase().indexOf(q) >= 0 || (m.answer || '').toLowerCase().indexOf(q) >= 0; });
   }
   function renderChats() {
+    if (CH.mode !== 'ai') return;
     var q = $('#ch-search').value.trim(), list = CH.sessions.filter(function (s) { return matches(s, q); });
     var turns = CH.sessions.reduce(function (n, s) { return n + s.turns; }, 0);
     var errs = CH.sessions.reduce(function (n, s) { return n + s.errors; }, 0);
@@ -887,7 +935,7 @@
       + '<button type="button" data-back class="grid h-8 w-8 place-items-center rounded-md text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800 lg:hidden" aria-label="Back"><i data-lucide="arrow-left" class="h-4 w-4"></i></button>'
       + '<span class="text-xl leading-none">' + FLAGS(s.country) + '</span>'
       + '<div class="min-w-0 flex-1"><p class="truncate text-sm font-semibold">' + esc(d.label) + (d.model ? ' <span class="font-normal text-zinc-500">(' + esc(d.model) + ')</span>' : '') + '</p>'
-      + '<p class="truncate font-mono text-[11px] text-zinc-500">' + esc(s.country || '??') + ' · ' + esc(s.ip || 'ip n/a') + ' · ' + esc(fmtTime(s.first)) + ' → ' + esc(fmtTime(s.last)) + ' · #' + esc(String(s.id).slice(0, 8)) + '</p></div>'
+      + '<p class="truncate font-mono text-[11px] text-zinc-500">' + esc(s.country || '??') + ' · ' + esc(s.ip || 'ip n/a') + ' · ' + esc(fmtTime(s.first)) + ' → ' + esc(fmtTime(s.last)) + ' · #' + esc(String(s.id).slice(0, 8)) + ' · hero.chat_logs</p></div>'
       + '<button type="button" data-del="' + esc(s.id) + '" class="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 px-2.5 py-1.5 text-xs text-zinc-600 hover:border-rose-400 hover:text-rose-600 dark:border-zinc-700 dark:text-zinc-400" title="Erase this conversation from the database"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i>Erase</button></div>';
     var msgs = s.messages.map(function (m) {
       var bad = m.status !== 'ok';
@@ -912,7 +960,9 @@
   });
   $('#ch-days').addEventListener('change', function () { loadChats(); });
   $('#ch-refresh').addEventListener('click', function () { loadChats(); });
-  var chSearchT; $('#ch-search').addEventListener('input', function () { clearTimeout(chSearchT); chSearchT = setTimeout(renderChats, 150); });
+  var chSearchT; $('#ch-search').addEventListener('input', function () { clearTimeout(chSearchT); chSearchT = setTimeout(CH.mode === 'ai' ? renderChats : renderMsgs, 150); });
+  $$('.ch-mode').forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
+  $('#ch-refresh').addEventListener('click', function () { chatFetch('/overview').then(function (j) { CH.tables = j.tables || []; renderSrc(); }).catch(function () {}); if (CH.mode === 'msg') loadMsgs(); });
 
   // Resume an existing session
   var sess = readSession();

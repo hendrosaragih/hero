@@ -38,3 +38,6 @@ GRANT USAGE, SELECT ON SEQUENCE hero.chat_logs_id_seq TO message_app;
 GRANT SELECT ON hero.chat_logs, hero.chat_sessions TO hendro;
 
 COMMIT;
+
+-- v2.6: the API reads the view for the admin Conversations tab
+GRANT SELECT ON hero.chat_sessions TO message_app;

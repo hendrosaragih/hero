@@ -166,3 +166,36 @@ async def warm_loop() -> None:
             await asyncio.sleep(30)
             continue
         await asyncio.sleep(interval)
+
+
+@router.get("/admin/overview")
+async def admin_overview(request: Request):
+    """Which tables feed the admin Conversations page, with row counts and last write time."""
+    await require_owner(request)
+    q = {
+        "hero.chat_logs": ("Hero-AI chat turns (question + answer)", "SELECT count(*), max(created_at) FROM hero.chat_logs"),
+        "hero.chat_sessions": ("View: one row per visit, built from chat_logs", "SELECT count(*), max(last_at) FROM hero.chat_sessions"),
+        "hero.messages": ("Leave a Message form submissions from the website", "SELECT count(*), max(created_at) FROM hero.messages"),
+    }
+    out = []
+    async with pool.connection() as conn:
+        for name, (desc, sql) in q.items():
+            n, last = await (await conn.execute(sql)).fetchone()
+            out.append({"table": name, "about": desc, "rows": n, "last": last.isoformat() if last else None})
+    return {"tables": out}
+
+
+@router.get("/admin/messages")
+async def admin_messages(request: Request, days: int = 365, limit: int = 200):
+    """Messages visitors left through the website form (hero.messages). IP hash is never returned."""
+    await require_owner(request)
+    days, limit = max(1, min(days, 365)), max(1, min(limit, 500))
+    async with pool.connection() as conn:
+        rows = await (await conn.execute(
+            "SELECT id, created_at, name, email, body, lang, page, status, deliver_at, sent_at, last_error, user_agent "
+            "FROM hero.messages WHERE created_at > now() - make_interval(days => %s) ORDER BY id DESC LIMIT %s",
+            (days, limit))).fetchall()
+    return {"messages": [{
+        "id": r[0], "at": r[1].isoformat(), "name": r[2], "email": r[3], "body": r[4], "lang": r[5], "page": r[6],
+        "status": r[7], "deliver_at": r[8].isoformat(), "sent_at": r[9].isoformat() if r[9] else None,
+        "error": r[10], "ua": r[11]} for r in rows]}
