@@ -391,7 +391,7 @@
       drawIcons();
       reveal();
       var h = location.hash.slice(1);
-      if (h === 'kaleidoscope' || h === 'message' || h === 'learn' || h === 'saham') openModal(h === 'message' ? 'pesan' : h);
+      if (h === 'kaleidoscope' || h === 'message' || h === 'learn' || h === 'saham' || h === 'chatbot') openModal(h === 'message' ? 'pesan' : h);
       else { var target = h && document.getElementById(h); if (target) target.scrollIntoView(); }
     }).catch(function (e) {
       console.error(e);
@@ -747,9 +747,16 @@
   }
 
   /* ---------- Ask My Resume: live chat against the n8n webhook API ---------- */
+  // 3 starter questions about the resume (en/id; other languages use English)
+  function chatSuggestions() {
+    return LANG === 'id'
+      ? ['Apa posisi dia saat ini dan apa pekerjaannya?', 'Skill AI dan MLOps apa yang dia kuasai?', 'Proyek dan publikasi apa yang pernah dia buat?']
+      : ['What is his current role and what does he do?', 'Which AI and MLOps skills does he have?', 'What projects and publications has he built?'];
+  }
   function chatLive(m) {
     return '<div class="chat-box flex flex-col rounded-xl border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/60">'
       + '<div id="chat-log" class="flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">' + chatBubble('bot', t('chat_hello', { name: firstName() })) + '</div>'
+      + '<div id="chat-sugg" class="flex flex-wrap gap-1.5 px-4 pb-3">' + chatSuggestions().map(function (q) { return '<button type="button" data-q="' + esc(q) + '" class="rounded-full border border-cyan-500/40 bg-white px-3 py-1.5 text-left text-xs font-medium text-cyan-700 transition hover:bg-cyan-500/10 dark:bg-transparent dark:text-cyan-300">' + esc(q) + '</button>'; }).join('') + '</div>'
       + '<form id="chat-form" class="flex items-center gap-2 border-t border-zinc-200 p-3 dark:border-zinc-800">'
       + '<input id="chat-in" maxlength="500" autocomplete="off" class="' + INPUT + '" placeholder="' + esc(t('chat_ph')) + '">'
       + '<button id="chat-send" class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 text-white disabled:opacity-50" aria-label="Send">' + icon('send', 'h-4 w-4') + '</button></form></div>'
@@ -773,9 +780,16 @@
     var f = $('#chat-form'); if (!f) return;
     var log = $('#chat-log'), input = $('#chat-in'), btn = $('#chat-send');
     var add = function (who, text) { log.insertAdjacentHTML('beforeend', chatBubble(who, text)); drawIcons(); log.scrollTop = log.scrollHeight; };
+    var sg = $('#chat-sugg');
+    if (sg) sg.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-q]'); if (!b || btn.disabled) return;
+      input.value = b.getAttribute('data-q');
+      if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit', { cancelable: true }));
+    });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var q = input.value.trim(); if (q.length < 2) return;
+      var sgEl = $('#chat-sugg'); if (sgEl) sgEl.remove();
       add('me', q); input.value = ''; btn.disabled = true; input.disabled = true;
       log.insertAdjacentHTML('beforeend', '<div id="chat-typing" class="flex items-center gap-2 font-mono text-[11px] text-zinc-500">' + icon('loader-circle', 'h-3.5 w-3.5 animate-spin') + esc(t('chat_thinking')) + '</div>'); drawIcons(); log.scrollTop = log.scrollHeight;
       var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 100000);
