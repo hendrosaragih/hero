@@ -74,13 +74,13 @@
     }
   ],
   "summary": {
-    "en": "AI & Data Engineer with {years}+ years across the full data and AI lifecycle: data analysis and modeling, big-data engineering, research-grade machine learning, and production Generative AI. Leads the architecture and delivery of Bank Mandiri's enterprise Generative AI & Agentic AI platform (LLM integration, RAG, MLOps, CI/CD). Built data platforms and analytics on Hadoop/Spark, BigQuery and ClickHouse, plus regulatory-grade systems for OJK/Bank Indonesia reporting, the PDP Law and AML. Research-minded: published a deep-learning study on PM2.5 pollution sources in Jakarta; graduate training in Computer Science (IPB University) and Financial Engineering (WorldQuant University); tells data stories with Tableau and Power BI.",
-    "id": "AI & Data Engineer dengan pengalaman lebih dari {years} tahun di seluruh siklus data dan AI: analisis dan pemodelan data, big-data engineering, machine learning berstandar riset, hingga Generative AI di produksi. Memimpin arsitektur dan delivery platform Generative AI & Agentic AI enterprise Bank Mandiri (integrasi LLM, RAG, MLOps, CI/CD). Membangun platform data dan analitik di Hadoop/Spark, BigQuery, dan ClickHouse, serta sistem berstandar regulasi untuk pelaporan OJK/Bank Indonesia, UU PDP, dan APU-PPT. Berjiwa riset: menerbitkan studi deep learning tentang sumber polutan PM2.5 di Jakarta; pendidikan pascasarjana Ilmu Komputer (IPB University) dan Financial Engineering (WorldQuant University); bercerita lewat data dengan Tableau dan Power BI.",
-    "zh": "AI 与数据工程师，拥有 {years} 年以上经验，覆盖完整的数据与 AI 生命周期：数据分析与建模、大数据工程、研究级机器学习以及生产级生成式 AI。负责 Bank Mandiri 企业级生成式 AI 与智能体 AI 平台的架构与交付（LLM 集成、RAG、MLOps、CI/CD）。基于 Hadoop/Spark、BigQuery 和 ClickHouse 构建数据平台与分析，并为 OJK/印尼央行报告、个人数据保护法和反洗钱构建合规级系统。具备研究思维：发表了关于雅加达 PM2.5 污染来源的深度学习研究；在 IPB 大学攻读计算机科学、在 WorldQuant 大学攻读金融工程研究生课程；使用 Tableau 和 Power BI 讲述数据故事。",
-    "es": "Ingeniero de IA y Datos con más de {years} años de experiencia en todo el ciclo de vida de datos e IA: análisis y modelado de datos, ingeniería de big data, aprendizaje automático de nivel investigación e IA generativa en producción. Lidera la arquitectura y la entrega de la plataforma empresarial de IA generativa y agéntica de Bank Mandiri (integración de LLM, RAG, MLOps, CI/CD). Ha construido plataformas de datos y analítica sobre Hadoop/Spark, BigQuery y ClickHouse, además de sistemas de nivel regulatorio para los reportes a OJK/Bank Indonesia, la Ley de Protección de Datos y AML. Mentalidad investigadora: publicó un estudio de deep learning sobre las fuentes de contaminación PM2.5 en Yakarta; formación de posgrado en Informática (IPB University) e Ingeniería Financiera (WorldQuant University); cuenta historias con datos en Tableau y Power BI.",
-    "de": "AI & Data Engineer mit über {years} Jahren Erfahrung im gesamten Daten- und KI-Lebenszyklus: Datenanalyse und -modellierung, Big-Data-Engineering, forschungsnahes Machine Learning und Generative AI im Produktivbetrieb. Verantwortet Architektur und Delivery der Enterprise-Plattform für Generative und Agentic AI der Bank Mandiri (LLM-Integration, RAG, MLOps, CI/CD). Hat Datenplattformen und Analytics auf Hadoop/Spark, BigQuery und ClickHouse aufgebaut sowie regulatorische Systeme für OJK-/Bank-Indonesia-Meldungen, das Datenschutzgesetz und AML. Forschungsorientiert: veröffentlichte eine Deep-Learning-Studie zu PM2.5-Quellen in Jakarta; postgraduale Ausbildung in Informatik (IPB University) und Financial Engineering (WorldQuant University); erzählt Datengeschichten mit Tableau und Power BI.",
-    "fr": "Ingénieur IA & Data avec plus de {years} ans d'expérience sur tout le cycle de vie des données et de l'IA : analyse et modélisation de données, ingénierie big data, machine learning de niveau recherche et IA générative en production. Dirige l'architecture et la livraison de la plateforme d'IA générative et agentique de Bank Mandiri (intégration de LLM, RAG, MLOps, CI/CD). A bâti des plateformes de données et d'analytique sur Hadoop/Spark, BigQuery et ClickHouse, ainsi que des systèmes conformes pour les déclarations OJK/Bank Indonesia, la loi sur la protection des données et la lutte anti-blanchiment. Esprit de chercheur : a publié une étude de deep learning sur les sources de pollution PM2.5 à Jakarta ; formation supérieure en informatique (IPB University) et en ingénierie financière (WorldQuant University) ; raconte des histoires avec les données grâce à Tableau et Power BI.",
-    "ja": "{years}年以上の経験を持つ AI・データエンジニア。データ分析・モデリング、ビッグデータエンジニアリング、研究レベルの機械学習、本番環境の生成AIまで、データと AI のライフサイクル全体をカバー。Bank Mandiri のエンタープライズ向け生成AI・エージェント型AIプラットフォーム（LLM 統合、RAG、MLOps、CI/CD）のアーキテクチャとデリバリーを統括。Hadoop/Spark、BigQuery、ClickHouse 上のデータ基盤・分析に加え、OJK／インドネシア中央銀行向け報告、個人データ保護法、マネーロンダリング対策に準拠したシステムを構築。研究志向：ジャカルタの PM2.5 汚染源に関するディープラーニング研究を発表。IPB 大学でコンピュータサイエンス、WorldQuant 大学で金融工学の大学院課程を修め、Tableau と Power BI でデータを語る。"
+    "en": "AI & Data Engineer with {years}+ years taking data from pipelines to production AI. Leads the architecture and delivery of Bank Mandiri's enterprise Generative AI & Agentic AI platform (LLM, RAG, MLOps, CI/CD) and previously delivered regulated data systems for OJK/Bank Indonesia reporting, the PDP Law and AML. Backed by research: a published deep-learning study on PM2.5 sources in Jakarta and graduate training in Computer Science (IPB University) and Financial Engineering (WorldQuant University).",
+    "id": "AI & Data Engineer dengan pengalaman {years}+ tahun membawa data dari pipeline hingga AI produksi. Memimpin arsitektur dan pengiriman platform Generative AI & Agentic AI Bank Mandiri (LLM, RAG, MLOps, CI/CD) dan sebelumnya membangun sistem data teregulasi untuk pelaporan OJK/Bank Indonesia, UU PDP, dan AML. Berlandaskan riset: studi deep learning terpublikasi tentang sumber polutan PM2.5 di Jakarta, serta pendidikan pascasarjana Ilmu Komputer (IPB University) dan Financial Engineering (WorldQuant University).",
+    "zh": "拥有 {years}+ 年经验的 AI 与数据工程师，擅长把数据从管道推进到生产级 AI。主导 Bank Mandiri 企业级生成式 AI 与智能体 AI 平台（LLM、RAG、MLOps、CI/CD）的架构与交付，此前交付过面向 OJK／印尼央行报告、个人数据保护法（UU PDP）和反洗钱（AML）的合规数据系统。以研究为根基：发表了关于雅加达 PM2.5 污染来源的深度学习研究，并在 IPB 大学（计算机科学）和 WorldQuant 大学（金融工程）接受研究生教育。",
+    "es": "Ingeniero de IA y Datos con {years}+ años llevando los datos desde los pipelines hasta la IA en producción. Lidera la arquitectura y la entrega de la plataforma empresarial de IA Generativa y Agéntica de Bank Mandiri (LLM, RAG, MLOps, CI/CD) y antes entregó sistemas de datos regulados para los reportes a OJK/Bank Indonesia, la Ley PDP y AML. Con base investigadora: un estudio de deep learning publicado sobre las fuentes de PM2.5 en Yakarta y formación de posgrado en Ciencias de la Computación (IPB University) e Ingeniería Financiera (WorldQuant University).",
+    "de": "KI- und Dateningenieur mit {years}+ Jahren Erfahrung darin, Daten von der Pipeline bis zur produktiven KI zu bringen. Verantwortet Architektur und Umsetzung der unternehmensweiten Generative-AI- und Agentic-AI-Plattform der Bank Mandiri (LLM, RAG, MLOps, CI/CD) und lieferte zuvor regulierte Datensysteme für die Berichte an OJK/Bank Indonesia, das PDP-Gesetz und AML. Forschungsbasiert: veröffentlichte Deep-Learning-Studie zu PM2,5-Quellen in Jakarta sowie Masterstudium in Informatik (IPB University) und Financial Engineering (WorldQuant University).",
+    "fr": "Ingénieur IA & Data avec {years}+ ans d'expérience pour faire passer les données du pipeline à l'IA en production. Dirige l'architecture et la livraison de la plateforme d'entreprise d'IA générative et agentique de Bank Mandiri (LLM, RAG, MLOps, CI/CD) et a auparavant livré des systèmes de données réglementaires pour les déclarations OJK/Bank Indonesia, la loi PDP et la lutte anti-blanchiment (AML). Adossé à la recherche : une étude de deep learning publiée sur les sources de PM2,5 à Jakarta et une formation de troisième cycle en informatique (IPB University) et ingénierie financière (WorldQuant University).",
+    "ja": "{years}年以上、データをパイプラインから本番 AI へと引き上げてきた AI・データエンジニア。Bank Mandiri の企業向け生成 AI／エージェント AI プラットフォーム（LLM、RAG、MLOps、CI/CD）のアーキテクチャと提供を主導し、それ以前は OJK／インドネシア銀行向け報告、個人情報保護法（UU PDP）、AML に対応する規制対応データシステムを構築。研究にも裏打ちされ、ジャカルタの PM2.5 汚染源に関するディープラーニング研究を発表し、IPB（コンピュータサイエンス）と WorldQuant（金融工学）で大学院教育を修めています。"
   },
   "competencies": [
     "Agentic AI & Generative AI Architecture",
@@ -129,11 +129,11 @@
           "title": "Manager – AI & Data Engineer, Data Services Development",
           "period": "Aug 2025 – Present",
           "bullets": [
-            "Lead architecture and end-to-end delivery of Bank Mandiri's enterprise Generative AI & Agentic AI platform, serving CORE Gen AI, Chatbanking, Call Center, Mobile Banking, Compliance, and enterprise use cases.",
-            "Integrate multiple LLMs for RAG and agentic workflows on a Milvus vector database, from prototype to production.",
-            "Build CI/CD and platform automation with Jenkins, Docker, and Kubernetes; orchestrate agentic automations with n8n.",
-            "Implement event-driven, real-time data infrastructure with Kafka, RabbitMQ, Redis, and ClickHouse.",
-            "Explored and worked hands-on with on-premise GPU servers (NVIDIA H100 & B300) for self-hosted LLM workloads."
+            "Lead architecture and end-to-end delivery of Bank Mandiri's enterprise Generative AI & Agentic AI platform, serving CORE Gen AI, Chatbanking, Call Center, Mobile Banking, Compliance and other enterprise use cases from one shared foundation.",
+            "Design retrieval-augmented (RAG) and agentic workflows that combine multiple LLMs (OpenAI, Gemma, Qwen) with a Milvus vector database, taking them from prototype to production.",
+            "Own the delivery pipeline and runtime: CI/CD and platform automation on Jenkins, Docker and Kubernetes, with n8n orchestrating agentic automations.",
+            "Build the event-driven, real-time data backbone on Kafka, RabbitMQ, Redis and ClickHouse that serves AI and analytics workloads.",
+            "Explore and run self-hosted LLM workloads hands-on on on-premise NVIDIA H100 and B300 GPU servers, building practical know-how for on-premise AI infrastructure."
           ],
           "team": "AI & Machine Learning Platform Team – IT Application Delivery",
           "stack": "Agentic AI, LLM (OpenAI, Gemma, Qwen, Voyager), RAG, MCP, Docker, Kubernetes, Jenkins, n8n, Kafka, RabbitMQ, Redis, Milvus, Clickhouse, HDFS (Hive & Impala), MinIO, AWS S3"
@@ -142,9 +142,9 @@
           "title": "Manager – Solution Analyst, Data, Risk & Compliance Development",
           "period": "Oct 2023 – Aug 2025",
           "bullets": [
-            "Directed delivery of UU PDP (Personal Data Protection) compliance systems: Consent Management, Data Subject Rights, ROPA, DPIA, and Data Breach Management.",
-            "Owned solution architecture and integration across 18 banking channels and applications.",
-            "Led design and integration of a new Anti-Money Laundering platform: KYC risk scoring, suspicious-activity monitoring, and Enhanced Due Diligence (EDD)."
+            "Directed delivery of the bank's UU PDP (Personal Data Protection) compliance systems — Consent Management, Data Subject Rights, ROPA, DPIA and Data Breach Management — turning the regulation into working applications.",
+            "Owned the solution architecture and integration of these systems across 18 banking channels and applications.",
+            "Led design and integration of a new Anti-Money Laundering platform covering KYC risk scoring, suspicious-activity monitoring and Enhanced Due Diligence (EDD)."
           ],
           "team": "IT Compliance Team – Backend Application Development",
           "stack": "Workflow, IBM DataStage, SSIS, Talend, Kafka, Cloudera Machine Learning, Python, SQL, Power BI"
@@ -153,8 +153,8 @@
           "title": "Data Engineer, IT Regulatory Reporting",
           "period": "Sep 2022 – Oct 2023",
           "bullets": [
-            "Developed regulatory reporting products for OJK and Bank Indonesia: SLIK, SCV, MBOX, and LLD.",
-            "Supported LBUT reporting and automated data pipelines feeding regulatory submissions."
+            "Developed regulatory reporting products for OJK and Bank Indonesia (SLIK, SCV, MBOX and LLD), where data accuracy and on-time submission are mandatory.",
+            "Supported LBUT reporting and replaced manual preparation with automated data pipelines feeding regulatory submissions."
           ],
           "team": "IT Regulatory Reporting Team – IT Application Development",
           "stack": "IBM DataStage, SSIS, Tableau, Power BI, SQL, Python"
@@ -170,7 +170,7 @@
           "title": "Data Analyst Mentor & Instructor",
           "period": "",
           "bullets": [
-            "Mentored aspiring data analysts through a bootcamp curriculum and portfolio projects."
+            "Mentored aspiring data analysts part-time through a bootcamp curriculum and portfolio projects, translating day-to-day industry practice into hands-on learning."
           ]
         }
       ],
@@ -184,9 +184,9 @@
           "title": "Data Analyst, Analytics Team",
           "period": "Feb 2022 – Sep 2022",
           "bullets": [
-            "Designed and built datamarts on GCP BigQuery and Dataflow to serve business analytics.",
-            "Automated recurring analytics reports.",
-            "Delivered Tableau dashboards for business stakeholders."
+            "Designed and built datamarts on GCP BigQuery and Dataflow so business teams could answer analytics questions from trusted, ready-to-query data.",
+            "Automated recurring analytics reports, freeing analysts from repetitive manual refreshes.",
+            "Delivered Tableau dashboards that put key business metrics in front of stakeholders."
           ],
           "stack": "GCP (BigQuery, Dataflow), Tableau, Python, SQL, Metabase, CleverTap/AppsFlyer"
         },
@@ -194,8 +194,8 @@
           "title": "Data Analyst, Risk Management & Fraud",
           "period": "Feb 2021 – Feb 2022",
           "bullets": [
-            "Built scripts for hourly data exports and live checks on transaction activity.",
-            "Investigated anomalies to detect fraud patterns and executed follow-up actions according to the Fraud SOP."
+            "Built scripts for hourly data exports and live checks on transaction activity, giving the risk team near-real-time visibility.",
+            "Investigated anomalies to uncover fraud patterns and carried out the follow-up actions required by the Fraud SOP."
           ],
           "stack": "Tableau, Python, SQL, Risk Analytics, Lumos, Google Suite"
         },
@@ -203,9 +203,9 @@
           "title": "Data Engineer, Big Data & Analytics Platform",
           "period": "Apr 2019 – Feb 2021",
           "bullets": [
-            "Owned data processing and data modeling for the big data analytics platform.",
-            "Built ETL pipelines on HDFS with Hive, Impala, and PySpark.",
-            "Automated manual data workflows into scheduled, monitored jobs."
+            "Owned data processing and data modeling for Shopee's big data analytics platform.",
+            "Built ETL pipelines on HDFS with Hive, Impala and PySpark to process data at scale.",
+            "Replaced manual data workflows with scheduled, monitored jobs for reliable daily operation."
           ],
           "stack": "HDFS, Apache Impala, Hive, PySpark, SSIS, Advanced SQL"
         }
@@ -220,7 +220,7 @@
           "title": "Software Engineer",
           "period": "",
           "bullets": [
-            "Developed and maintained web application features for Digiclinic.id, PT Telkom Indonesia's healthcare information system."
+            "Developed and maintained web application features for Digiclinic.id, PT Telkom Indonesia's healthcare information system, working in a production healthcare product."
           ]
         }
       ]
@@ -233,7 +233,7 @@
           "title": "Software Developer Intern",
           "period": "",
           "bullets": [
-            "Built an ordering-management application as the internship project."
+            "Built an ordering-management application as the internship project, applying software-development fundamentals to a real business workflow."
           ]
         }
       ]
@@ -246,7 +246,7 @@
           "title": "Teaching & Laboratory Assistant",
           "period": "",
           "bullets": [
-            "Assisted courses and laboratory sessions for informatics students."
+            "Assisted courses and laboratory sessions for informatics students, supporting hands-on learning and reinforcing the fundamentals later used in data and AI work."
           ]
         }
       ]
