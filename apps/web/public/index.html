@@ -629,9 +629,9 @@
       var current = /present|sekarang/i.test(L(c.period) || '');
       var roles = arr(c.roles);
       var single = roles.length === 1 && !L(roles[0].period);
-      var head = '<div class="flex flex-wrap items-center gap-x-3 gap-y-1"><h4 class="font-semibold leading-6">' + esc(L(c.company)) + '</h4>'
-        + '<span class="' + MONO_BADGE + '">' + esc(L(c.period)) + '</span>'
-        + (current ? '<span class="rounded-md bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-cyan-700 dark:text-cyan-300">' + esc(t('current')) + '</span>' : '') + '</div>';
+      var head = '<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"><h4 class="font-semibold leading-6">' + esc(L(c.company)) + '</h4>'
+        + '<span class="flex items-center gap-2"><span class="' + MONO_BADGE + '">' + esc(L(c.period)) + '</span>'
+        + (current ? '<span class="rounded-md bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-cyan-700 dark:text-cyan-300">' + esc(t('current')) + '</span>' : '') + '</span></div>';
       var body;
       if (single) {
         var b = arr(L(roles[0].bullets));
