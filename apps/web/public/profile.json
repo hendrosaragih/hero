@@ -2,13 +2,13 @@
   "name": "Hendro Pratama Saragih, S.Kom., M.Kom.",
   "avatar": "assets/avatar.webp",
   "role": {
-    "en": "AI & Data Engineer | Generative AI, MLOps & Cloud-Native Infrastructure",
-    "id": "AI & Data Engineer | Generative AI, MLOps & Infrastruktur Cloud-Native",
-    "zh": "AI 与数据工程师 | 生成式 AI、MLOps 与云原生基础设施",
-    "es": "Ingeniero de IA y Datos | IA Generativa, MLOps e Infraestructura Cloud-Native",
-    "de": "AI & Data Engineer | Generative KI, MLOps & Cloud-native Infrastruktur",
-    "fr": "Ingénieur IA & Data | IA générative, MLOps et infrastructure cloud-native",
-    "ja": "AI・データエンジニア | 生成AI、MLOps、クラウドネイティブ基盤"
+    "en": "AI & Data Engineer | Generative AI, MLOps & Data Analytics",
+    "id": "AI & Data Engineer | Generative AI, MLOps & Analitik Data",
+    "zh": "AI 与数据工程师 | 生成式 AI、MLOps 与数据分析",
+    "es": "Ingeniero de IA y Datos | IA Generativa, MLOps y Analítica de Datos",
+    "de": "AI & Data Engineer | Generative KI, MLOps & Datenanalytik",
+    "fr": "Ingénieur IA & Data | IA générative, MLOps et analytique des données",
+    "ja": "AI・データエンジニア | 生成AI、MLOps、データ分析"
   },
   "location": "Jakarta, Indonesia",
   "career_start": "2019-05",
@@ -91,6 +91,7 @@
     "Event Streaming (Kafka, RabbitMQ, Redis)",
     "Vector Databases (Milvus)",
     "Data Engineering & ETL",
+    "Data Analytics & BI (Tableau, Power BI)",
     "Regulatory & Compliance Systems (PDP Law, AML)",
     "Solution Architecture & Team Leadership"
   ],

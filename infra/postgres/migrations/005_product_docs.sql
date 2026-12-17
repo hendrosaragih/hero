@@ -229,7 +229,7 @@ Staff sessions last **12 hours**, can be ended with *Sign out*, and are ended au
 
 ## What is in the menu
 ### Content *(owner only)*
-- **Links, Profile, Experience, Gallery, Modules, Raw JSON** edit the public site. **Save & publish** makes **one atomic Git commit** (with conflict checks), then GitHub Actions publishes the site in about a minute.
+- **Links, Profile, Experience, Gallery, Modules, Raw JSON** edit the public site. In **Experience** every role has separate **Group**, **Department** and **Team** fields, and a description line that starts with `- ` becomes a sub-point of the line above it (use `Label: text` for a bold label). **Save & publish** makes **one atomic Git commit** (with conflict checks), then GitHub Actions publishes the site in about a minute.
 
 ### Hero-AI
 - **Conversations** — every Hero-AI chat grouped by visit (device, country, shortened IP, latency, failures), with search, statistics and *Erase*. A switch shows **Website messages** left through the form. A strip shows which database tables feed the page and their row counts.
