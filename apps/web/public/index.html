@@ -801,24 +801,99 @@
     message: function (m) { return messageForm(m); },
     gallery: function () { return galleryView(); },
     stocks: function (m) {
-      var rows = [['AAAA', '+2.4%', 'M 0 14 L 10 12 L 20 13 L 30 8 L 40 9 L 50 4 L 60 2'], ['BBBB', '-1.1%', 'M 0 4 L 10 6 L 20 5 L 30 9 L 40 8 L 50 12 L 60 11'], ['CCCC', '+0.7%', 'M 0 10 L 10 9 L 20 11 L 30 7 L 40 8 L 50 6 L 60 6']];
-      return '<div class="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800"><table class="w-full text-sm">'
-        + '<thead class="bg-zinc-50 font-mono text-[11px] uppercase text-zinc-500 dark:bg-zinc-900"><tr><th class="px-4 py-2 text-left">' + esc(t('st_code')) + '</th><th class="px-4 py-2 text-left">' + esc(t('st_trend')) + '</th><th class="px-4 py-2 text-right">' + esc(t('st_pl')) + '</th></tr></thead><tbody>'
-        + rows.map(function (r) {
-            var up = r[1][0] === '+';
-            return '<tr class="border-t border-zinc-200 dark:border-zinc-800"><td class="px-4 py-2.5 font-mono">' + r[0] + '</td>'
-              + '<td class="px-4 py-2.5"><svg viewBox="0 0 60 16" class="h-4 w-16" aria-hidden="true"><path d="' + r[2] + '" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="' + (up ? 'stroke-emerald-500' : 'stroke-rose-500') + '"/></svg></td>'
-              + '<td class="px-4 py-2.5 text-right font-mono ' + (up ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400') + '">' + r[1] + '</td></tr>';
-          }).join('')
-        + '</tbody></table></div><p class="mt-2 font-mono text-[10px] text-zinc-500">' + esc(t('st_note')) + '</p>' + mockNote() + features(m);
+      // Front-end mock (planned module): all tickers/figures are illustrative. English + Indonesian, others fall back to English.
+      var T = function (en, id) { return LANG === 'id' ? id : en; };
+      var h = function (txt) { return '<h4 class="mt-5 mb-2 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500">' + esc(txt) + '</h4>'; };
+      var box = 'rounded-xl border border-zinc-200 dark:border-zinc-800';
+      var chip = function (txt, cls) { return '<span class="rounded-full px-2 py-0.5 font-mono text-[10px] ' + cls + '">' + esc(txt) + '</span>'; };
+      var up = 'text-emerald-600 dark:text-emerald-400', dn = 'text-rose-600 dark:text-rose-400';
+      var pct = function (v) { return '<span class="font-mono ' + (v[0] === '-' ? dn : up) + '">' + v + '</span>'; };
+
+      // 1. Portfolio input
+      var pf = [['AAAA', 20, '1,250'], ['BBBB', 50, '3,480'], ['CCCC', 10, '9,800']];
+      var s1 = h(T('1 · Your portfolio', '1 · Portofoliomu'))
+        + '<div class="overflow-x-auto ' + box + '"><table class="w-full text-sm"><thead class="bg-zinc-50 font-mono text-[11px] uppercase text-zinc-500 dark:bg-zinc-900"><tr><th class="px-3 py-2 text-left">' + esc(t('st_code')) + '</th><th class="px-3 py-2 text-right">Lot</th><th class="px-3 py-2 text-right">' + esc(T('Entry price (Rp)', 'Harga beli (Rp)')) + '</th></tr></thead><tbody>'
+        + pf.map(function (r) { return '<tr class="border-t border-zinc-200 dark:border-zinc-800"><td class="px-3 py-2 font-mono">' + r[0] + '</td><td class="px-3 py-2 text-right font-mono">' + r[1] + '</td><td class="px-3 py-2 text-right font-mono">' + r[2] + '</td></tr>'; }).join('')
+        + '</tbody></table></div><div class="mt-2 flex flex-wrap items-center gap-2"><span class="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-zinc-300 px-3 py-1.5 text-xs text-zinc-500 dark:border-zinc-700">' + icon('plus', 'h-3.5 w-3.5') + esc(T('Add stock', 'Tambah saham')) + '</span>'
+        + '<span class="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 px-3 py-1.5 text-xs font-medium text-white opacity-70">' + icon('sparkles', 'h-3.5 w-3.5') + esc(T('Analyze with AI', 'Analisa dengan AI')) + '</span></div>';
+
+      // 2. AI advice per stock
+      var adv = [
+        ['AAAA', T('ADD', 'TAMBAH'), 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300', 78, T('Positive', 'Positif'),
+          T('Earnings momentum and foreign net buy support the trend. Add in tranches near support; keep the average price under control.', 'Momentum laba dan net buy asing mendukung tren. Tambah bertahap dekat support; jaga harga rata-rata.')],
+        ['BBBB', T('HOLD', 'TAHAN'), 'bg-amber-500/15 text-amber-700 dark:text-amber-300', 55, T('Neutral', 'Netral'),
+          T('Sideways, mixed news. Wait for a volume breakout above resistance; set a stop below the last swing low.', 'Sideways, berita campuran. Tunggu breakout volume di atas resisten; pasang stop di bawah swing low terakhir.')],
+        ['CCCC', T('TRIM', 'KURANGI'), 'bg-rose-500/15 text-rose-700 dark:text-rose-300', 38, T('Negative', 'Negatif'),
+          T('Negative sentiment on regulation news and weakening liquidity. Reduce exposure and rebalance into stronger names.', 'Sentimen negatif dari berita regulasi dan likuiditas melemah. Kurangi porsi dan alihkan ke saham lebih kuat.')]
+      ];
+      var s2 = h(T('2 · AI advice per stock', '2 · Saran AI per saham')) + '<div class="space-y-2">'
+        + adv.map(function (a) {
+            return '<div class="p-3 ' + box + '"><div class="flex flex-wrap items-center justify-between gap-2"><span class="font-mono text-sm font-semibold">' + a[0] + '</span><span class="flex items-center gap-2">' + chip(T('Sentiment: ', 'Sentimen: ') + a[4], 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300') + chip(a[1], a[2]) + '</span></div>'
+              + '<div class="mt-2 h-1.5 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800"><div class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500" style="width:' + a[3] + '%"></div></div>'
+              + '<div class="mt-1 font-mono text-[10px] text-zinc-500">' + esc(T('Confidence ', 'Keyakinan ')) + a[3] + '%</div>'
+              + '<p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-300">' + esc(a[5]) + '</p></div>';
+          }).join('') + '</div>';
+
+      // 3. Out-of-the-box signals
+      var sig = [
+        [T('Fundamental', 'Fundamental'), T('Valuation, growth, dividend, debt', 'Valuasi, pertumbuhan, dividen, utang')],
+        [T('Technical', 'Teknikal'), T('Trend, support/resistance, volume, momentum', 'Tren, support/resistance, volume, momentum')],
+        [T('News & social sentiment', 'Sentimen berita & sosial'), T('Live web search, scored per stock', 'Web search langsung, diberi skor per saham')],
+        [T('Foreign & broker flow', 'Aliran asing & broker'), T('Net foreign buy/sell, broker accumulation', 'Net buy/sell asing, akumulasi broker')],
+        [T('Liquidity & ARA/ARB risk', 'Likuiditas & risiko ARA/ARB'), T('Can you actually exit your lots at that price?', 'Apakah lot-mu benar-benar bisa dijual di harga itu?')],
+        [T('Ownership changes', 'Perubahan kepemilikan'), T('Insider moves, major holder & index inclusion', 'Pergerakan insider, pemegang besar & masuk indeks')],
+        [T('Portfolio concentration', 'Konsentrasi portofolio'), T('Sector overlap, correlation, position size', 'Tumpang tindih sektor, korelasi, ukuran posisi')],
+        [T('Stress scenarios', 'Skenario stres'), T('What if IHSG -5%, rupiah weakens, oil spikes?', 'Bagaimana jika IHSG -5%, rupiah melemah, minyak melonjak?')]
+      ];
+      var s3 = h(T('3 · What the AI looks at', '3 · Yang dilihat AI'))
+        + '<div class="grid gap-2 sm:grid-cols-2">' + sig.map(function (x) { return '<div class="p-2.5 ' + box + '"><div class="text-sm font-medium">' + esc(x[0]) + '</div><div class="text-xs text-zinc-500">' + esc(x[1]) + '</div></div>'; }).join('') + '</div>';
+
+      // 4. Market briefing
+      var br = [
+        ['IHSG', T('Trend, foreign flow, breadth', 'Tren, aliran asing, breadth')],
+        ['MSCI', T('Index review, inclusion/exclusion watch', 'Review indeks, pantauan masuk/keluar')],
+        [T('Economy', 'Ekonomi'), T('BI rate, inflation, GDP, rupiah', 'BI rate, inflasi, PDB, rupiah')],
+        [T('Policy & news', 'Kebijakan & berita'), T('OJK/IDX rules, fiscal, geopolitics', 'Aturan OJK/BEI, fiskal, geopolitik')]
+      ];
+      var s4 = h(T('4 · Market briefing (before you enter)', '4 · Briefing pasar (sebelum masuk)'))
+        + '<div class="grid gap-2 sm:grid-cols-2">' + br.map(function (x) { return '<div class="p-2.5 ' + box + '"><div class="font-mono text-xs font-semibold">' + esc(x[0]) + '</div><div class="text-xs text-zinc-500">' + esc(x[1]) + '</div></div>'; }).join('') + '</div>'
+        + '<p class="mt-2 rounded-lg bg-zinc-50 p-2.5 text-xs text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300">' + esc(T('Summary: cautious-positive. Foreign flow improving; watch rupiah and the upcoming rate decision.', 'Ringkasan: hati-hati cenderung positif. Aliran asing membaik; pantau rupiah dan keputusan suku bunga mendatang.')) + '</p>';
+
+      // 5. Global top 20
+      var gl = [
+        ['S&P 500', '+0.4%'], ['Nasdaq', '+0.7%'], ['Dow Jones', '+0.2%'], ['Nikkei 225', '-0.3%'], ['Hang Seng', '+1.1%'],
+        ['Shanghai', '+0.1%'], ['KOSPI', '-0.2%'], ['STI', '+0.3%'], ['FTSE 100', '+0.1%'], ['DAX', '-0.1%'],
+        ['Bitcoin', '+2.3%'], ['Ethereum', '+1.6%'], [T('Gold', 'Emas'), '+0.5%'], [T('Silver', 'Perak'), '+0.9%'], ['Brent', '-0.8%'],
+        ['WTI', '-0.7%'], [T('Natural gas', 'Gas alam'), '+1.4%'], [T('Copper', 'Tembaga'), '+0.6%'], [T('Coal', 'Batubara'), '-0.4%'], ['USD/IDR', '+0.1%']
+      ];
+      var s5 = h(T('5 · Global markets & commodities (top 20)', '5 · Pasar global & komoditas (top 20)'))
+        + '<div class="grid grid-cols-2 gap-1.5 sm:grid-cols-4">' + gl.map(function (g) { return '<div class="flex items-center justify-between gap-2 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs dark:border-zinc-800"><span class="truncate">' + esc(g[0]) + '</span>' + pct(g[1]) + '</div>'; }).join('') + '</div>';
+
+      // 6. Calendar
+      var cal = [
+        [T('Global', 'Global'), 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300', T('US Fed rate decision (FOMC)', 'Keputusan suku bunga The Fed (FOMC)')],
+        [T('Global', 'Global'), 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300', T('US CPI & non-farm payrolls', 'CPI AS & non-farm payrolls')],
+        [T('Global', 'Global'), 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300', T('China PMI, ECB & BOJ meetings', 'PMI China, rapat ECB & BOJ')],
+        [T('Local', 'Lokal'), 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300', T('Bank Indonesia rate meeting', 'Rapat suku bunga Bank Indonesia')],
+        [T('Local', 'Lokal'), 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300', T('Indonesia inflation, GDP, trade balance', 'Inflasi, PDB, neraca dagang Indonesia')],
+        [T('Local', 'Lokal'), 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300', T('MSCI review, earnings season, dividend cum-date, AGM (RUPS)', 'Review MSCI, musim laporan keuangan, cum-date dividen, RUPS')]
+      ];
+      var s6 = h(T('6 · Economic calendar — global & local', '6 · Kalender ekonomi — global & lokal'))
+        + '<ul class="space-y-1.5">' + cal.map(function (c) { return '<li class="flex items-start gap-2 text-sm">' + chip(c[0], c[1]) + '<span class="text-zinc-600 dark:text-zinc-300">' + esc(c[2]) + '</span></li>'; }).join('') + '</ul>';
+
+      var engine = '<p class="mb-1 flex flex-wrap items-center gap-1.5 text-xs text-zinc-500">' + icon('workflow', 'h-3.5 w-3.5') + esc(T('Engine:', 'Engine:')) + ' ' + ['n8n', 'RAG', 'Web search', 'LLM'].map(function (x) { return chip(x, 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300'); }).join('') + '</p>';
+
+      return engine + s1 + s2 + s3 + s4 + s5 + s6
+        + '<p class="mt-4 font-mono text-[10px] text-zinc-500">' + esc(T('Tickers, figures and dates are illustrative. Not investment advice — the final decision is yours.', 'Kode, angka, dan tanggal hanyalah ilustrasi. Bukan rekomendasi investasi — keputusan akhir ada padamu.')) + '</p>'
+        + mockNote() + features(m);
     }
   };
 
   var lastFocus = null, openId = null;
   function fillModal(m) {
-    var dlg = $('#modal'), wide = m.preview === 'gallery', chat = m.preview === 'chat' && m.api && /^https?:\/\//.test(m.api.endpoint || '');
+    var dlg = $('#modal'), wide = m.preview === 'gallery', midWide = m.preview === 'stocks', chat = m.preview === 'chat' && m.api && /^https?:\/\//.test(m.api.endpoint || '');
     dlg.classList.toggle('chat-dlg', !!chat);
-    dlg.classList.toggle('max-w-lg', !wide && !chat); dlg.classList.toggle('max-w-5xl', wide);
+    dlg.classList.toggle('max-w-lg', !wide && !chat && !midWide); dlg.classList.toggle('max-w-5xl', wide); dlg.classList.toggle('max-w-3xl', midWide);
     $('#modal-icon').innerHTML = icon(m.icon || 'box', 'h-5 w-5');
     $('#modal-title').textContent = L(m.name);
     $('#modal-meta').textContent = t('status_' + statusKey(m)) + (modMeta(m) ? ' · ' + modMeta(m) : '');

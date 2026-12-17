@@ -26,7 +26,7 @@
           "Full-screen lightbox"
         ]
       },
-      "release": "2026-05"
+      "release": "2026-04"
     },
     {
       "id": "profile",
@@ -95,7 +95,7 @@
           "Profile API + PostgreSQL（フェーズ1）"
         ]
       },
-      "release": "2026-05"
+      "release": "2026-04"
     },
     {
       "id": "pesan",
@@ -161,7 +161,7 @@
         "provider": "formsubmit",
         "endpoint": "https://formsubmit.co/ajax/2f2e5b10b4e17c9de10dd4a9009fd0db"
       },
-      "release": "2026-05"
+      "release": "2026-04"
     },
     {
       "id": "chatbot",
@@ -223,7 +223,7 @@
           "ユースケース：資産・旅行プランナー"
         ]
       },
-      "release": "2026-05",
+      "release": "2026-04",
       "api": {
         "endpoint": "https://custom-delivery-faculty-agricultural.trycloudflare.com/api/chat"
       }
@@ -234,58 +234,39 @@
       "preview": "stocks",
       "status": "planned",
       "name": {
-        "en": "IDX Stock Journal",
-        "id": "Jurnal Saham IDX",
-        "zh": "IDX 股票日志",
-        "es": "Diario de acciones IDX",
-        "de": "IDX-Aktienjournal",
-        "fr": "Journal boursier IDX",
-        "ja": "IDX 株式ジャーナル"
+        "en": "AI Stock Advisor (IDX)",
+        "id": "AI Penasihat Saham IDX",
+        "zh": "AI 股票顾问（IDX）",
+        "es": "Asesor de acciones con IA (IDX)",
+        "de": "KI-Aktienberater (IDX)",
+        "fr": "Conseiller boursier IA (IDX)",
+        "ja": "AI 株式アドバイザー（IDX）"
       },
       "tagline": {
-        "en": "Trading journal for the Indonesia Stock Exchange (IDX) with a performance dashboard and price alerts.",
-        "id": "Jurnal trading saham IDX dengan dashboard performa dan alert harga.",
-        "zh": "印尼证券交易所（IDX）交易日志，含业绩看板与价格提醒。",
-        "es": "Diario de trading para la Bolsa de Indonesia (IDX) con panel de rendimiento y alertas de precio.",
-        "de": "Trading-Journal für die Indonesische Börse (IDX) mit Performance-Dashboard und Preisalarmen.",
-        "fr": "Journal de trading pour la Bourse d'Indonésie (IDX) avec tableau de bord de performance et alertes de prix.",
-        "ja": "インドネシア証券取引所（IDX）向けトレード日誌。パフォーマンスダッシュボードと価格アラート付き。"
+        "en": "Enter your IDX stocks, lots and entry prices — the AI returns detailed advice using fresh data, news sentiment and market context.",
+        "id": "Masukkan saham IDX, jumlah lot, dan harga belimu — AI memberi rekomendasi rinci berdasarkan data terbaru, sentimen berita, dan kondisi pasar.",
+        "zh": "输入你的 IDX 股票、手数和买入价，AI 基于最新数据、新闻情绪与市场环境给出详细建议。",
+        "es": "Introduce tus acciones IDX, lotes y precios de entrada: la IA ofrece recomendaciones detalladas con datos recientes, sentimiento de noticias y contexto de mercado.",
+        "de": "Gib deine IDX-Aktien, Lots und Einstiegskurse ein – die KI liefert detaillierte Empfehlungen auf Basis aktueller Daten, Nachrichtenstimmung und Marktlage.",
+        "fr": "Saisissez vos actions IDX, lots et prix d'entrée : l'IA fournit des conseils détaillés fondés sur des données récentes, le sentiment des actualités et le contexte de marché.",
+        "ja": "IDX の銘柄・ロット数・取得価格を入力すると、最新データ、ニュースのセンチメント、市況をもとに AI が詳細なアドバイスを返します。"
       },
       "features": {
         "en": [
-          "IDX stock journal integration",
-          "Portfolio dashboard",
-          "Price & volume alerts"
+          "Portfolio input: ticker, lots, entry price",
+          "AI advice per stock: fundamentals, technicals, news sentiment and out-of-the-box signals",
+          "Market briefing: IHSG, MSCI, macro conditions",
+          "Global markets & commodities: top 20 (BTC, gold, oil, S&P 500, Nikkei, Hang Seng, STI)",
+          "Global & local economic calendar",
+          "Powered by our n8n engine: RAG + live web search"
         ],
         "id": [
-          "Integrasi jurnal saham IDX",
-          "Dashboard portofolio",
-          "Alert harga & volume"
-        ],
-        "zh": [
-          "IDX 股票日志集成",
-          "投资组合看板",
-          "价格与成交量提醒"
-        ],
-        "es": [
-          "Integración del diario de acciones IDX",
-          "Panel de cartera",
-          "Alertas de precio y volumen"
-        ],
-        "de": [
-          "Integration des IDX-Aktienjournals",
-          "Portfolio-Dashboard",
-          "Preis- & Volumenalarme"
-        ],
-        "fr": [
-          "Intégration du journal boursier IDX",
-          "Tableau de bord du portefeuille",
-          "Alertes de prix et de volume"
-        ],
-        "ja": [
-          "IDX 株式ジャーナル連携",
-          "ポートフォリオダッシュボード",
-          "価格・出来高アラート"
+          "Input portofolio: kode saham, lot, harga beli",
+          "Saran AI per saham: fundamental, teknikal, sentimen berita, dan sinyal di luar kebiasaan",
+          "Briefing pasar: IHSG, MSCI, kondisi makro",
+          "Pasar global & komoditas: top 20 (BTC, emas, minyak, S&P 500, Nikkei, Hang Seng, STI)",
+          "Kalender ekonomi global & lokal",
+          "Ditenagai engine n8n kita: RAG + web search langsung"
         ]
       },
       "release": "2027-01"
