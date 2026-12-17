@@ -41,6 +41,7 @@
   h3,h4,h5{font-weight:600;letter-spacing:-.005em}
   h3{font-size:1rem;line-height:1.4}h4{font-size:.9375rem;line-height:1.4}h5{font-size:.875rem;line-height:1.4}
   .font-mono{font-variant-ligatures:none}
+  #hero-stats>*{display:flex;flex-direction:column;justify-content:center}
 
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   body { font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -200,8 +201,17 @@
           </div>
         </div>
         <p id="hero-loc" class="mt-4 flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400"></p>
-        <p id="hero-summary" class="justify mt-6 max-w-5xl leading-relaxed text-zinc-600 dark:text-zinc-400"></p>
-        <div class="no-print mt-8">
+        <div class="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_25rem]">
+          <div class="rounded-2xl border border-l-4 border-zinc-200 border-l-cyan-500 bg-white/70 p-5 shadow-sm sm:p-6 dark:border-zinc-800 dark:border-l-cyan-400 dark:bg-zinc-900/40">
+            <p id="hero-summary" class="justify leading-7 text-zinc-600 dark:text-zinc-300"></p>
+            <div class="mt-5 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+              <h2 class="mb-3 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500" data-i18n="competencies">Core competencies</h2>
+              <div id="hero-competencies" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+          <dl id="hero-stats" class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 shadow-sm dark:border-zinc-800 dark:bg-zinc-800"></dl>
+        </div>
+        <div class="no-print mt-8 border-t border-zinc-200 pt-6 dark:border-zinc-800">
           <h2 class="mb-3 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500" data-i18n="connect">Connect</h2>
           <div class="flex flex-wrap gap-2">
             <button type="button" data-module="pesan" class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:opacity-90">
@@ -213,11 +223,6 @@
             <div id="hero-links" class="contents"></div>
           </div>
         </div>
-      </div>
-      <dl id="hero-stats" class="reveal mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800 sm:grid-cols-4"></dl>
-      <div class="reveal mt-5">
-        <h2 class="mb-3 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500" data-i18n="competencies">Core competencies</h2>
-        <div id="hero-competencies" class="flex flex-wrap gap-2"></div>
       </div>
     </section>
 

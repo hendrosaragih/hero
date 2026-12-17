@@ -33,9 +33,9 @@
   textarea.inp { line-height: 1.55; resize: vertical; }
   .tab { border: 1px solid transparent; transition: background .15s, color .15s; }
   .tab:hover { background: rgba(113,113,122,.10); }
-  .tab[aria-selected="true"] { background: #fff; color: #18181b; border-color: #e4e4e7; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
-  html.dark .tab[aria-selected="true"] { background: #27272a; color: #fff; border-color: #3f3f46; box-shadow: none; }
-  .tab[aria-selected="true"] svg { color: #0891b2; } html.dark .tab[aria-selected="true"] svg { color: #22d3ee; }
+  .tab[aria-selected="true"] { background: linear-gradient(135deg,#0ea5e9,#2563eb); color: #fff; border-color: transparent; box-shadow: 0 2px 8px rgba(37,99,235,.35); font-weight: 600; }
+  html.dark .tab[aria-selected="true"] { background: linear-gradient(135deg,#0284c7,#2563eb); color: #fff; border-color: transparent; box-shadow: 0 2px 8px rgba(37,99,235,.45); }
+  .tab[aria-selected="true"] svg, html.dark .tab[aria-selected="true"] svg { color: #fff; }
   .btn:disabled, button:disabled { cursor: not-allowed; opacity: .4; }
   .card-soft { border-radius: 1rem; border: 1px solid #e4e4e7; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.03); } html.dark .card-soft { border-color: #27272a; background: #18181b; box-shadow: none; }
   [data-panel] { animation: fade .18s ease-out; } @keyframes fade { from { opacity: 0; transform: translateY(4px); } }
@@ -884,7 +884,7 @@
   CH.mode = 'ai'; CH.msgs = []; CH.tables = [];
   function setMode(m) {
     CH.mode = m;
-    $$('.ch-mode').forEach(function (b) { var on = b.getAttribute('data-mode') === m; b.classList.toggle('bg-cyan-500', on); b.classList.toggle('text-white', on); });
+    $$('.ch-mode').forEach(function (b) { var on = b.getAttribute('data-mode') === m; b.classList.toggle('bg-blue-600', on); b.classList.toggle('text-white', on); });
     $('#ch-wrap').classList.toggle('hidden', m !== 'ai'); $('#msg-wrap').classList.toggle('hidden', m !== 'msg');
     $('#ch-search').placeholder = m === 'ai' ? 'Search questions and answers…' : 'Search name, email, message…';
     if (m === 'ai') renderChats(); else loadMsgs();

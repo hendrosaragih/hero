@@ -96,7 +96,7 @@
     $('#gh-fields').classList.toggle('hidden', mode === 'staff');
     $$('[data-login-mode]').forEach(function (b) {
       var on = b.getAttribute('data-login-mode') === mode;
-      b.className = 'flex-1 rounded-md px-3 py-1.5 text-xs font-medium transition ' + (on ? 'bg-white text-zinc-900 shadow-sm dark:bg-zinc-700 dark:text-white' : 'text-zinc-500');
+      b.className = 'flex-1 rounded-md px-3 py-1.5 text-xs font-medium transition ' + (on ? 'bg-blue-600 text-white shadow-sm' : 'text-zinc-500');
     });
     $('#login-sub').textContent = mode === 'staff' ? 'Sign in with your staff account.' : 'Sign in with a GitHub token to manage the site.';
     $('#login-error').classList.add('hidden'); $('#gh-help').classList.toggle('hidden', mode === 'staff');
@@ -443,7 +443,7 @@
       '<div class="flex flex-wrap items-center gap-2">' + (UI.list ? '' : '<select id="pd-sel" class="inp !w-auto max-w-[16rem]" aria-label="Page">' + P.pages.map(function (p) { return '<option value="' + esc(p.slug) + '"' + (p.slug === P.slug ? ' selected' : '') + '>' + esc(p.title) + '</option>'; }).join('') + '</select>') + listBtn() + wideBtn() +
       (can('docs.write') ? '<button id="pd-new" class="' + BTN + '"><i data-lucide="file-plus" class="h-4 w-4"></i>New page</button>' : '') + '</div>') +
       '<div id="pd-grid" class="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-6' + (UI.list ? '' : ' pd-nolist') + '"><div class="scroll-thin mb-4 flex gap-1 overflow-x-auto lg:mb-0 lg:flex-col lg:overflow-visible" id="pd-nav">' +
-      P.pages.map(function (p) { return '<button data-slug="' + esc(p.slug) + '" class="shrink-0 whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm lg:whitespace-normal ' + (p.slug === P.slug ? 'bg-zinc-900 font-semibold text-white dark:bg-white dark:text-zinc-900' : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800') + '">' + esc(p.title) + '</button>'; }).join('') +
+      P.pages.map(function (p) { return '<button data-slug="' + esc(p.slug) + '" class="shrink-0 whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm lg:whitespace-normal ' + (p.slug === P.slug ? 'bg-gradient-to-br from-sky-500 to-blue-600 font-semibold text-white shadow-md shadow-blue-600/30' : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800') + '">' + esc(p.title) + '</button>'; }).join('') +
       '</div><div id="pd-body" class="' + CARD + ' min-w-0 p-5 text-sm"></div></div>';
     $$('#pd-nav [data-slug]').forEach(function (b) { b.addEventListener('click', function () { P.slug = b.getAttribute('data-slug'); drawProductDocs(); }); });
     if ($('#pd-new')) $('#pd-new').addEventListener('click', function () { pageForm(null); });
