@@ -423,8 +423,26 @@
       "url": "https://hendrosaragih.medium.com/persamaan-saint-venant-8f23b22cce66"
     }
   ],
-  "quote": {
-    "text": "The best way to predict the future is to invent it.",
-    "author": "Alan Kay, computer scientist"
-  }
+  "quotes": [
+    {
+      "text": "The best way to predict the future is to invent it.",
+      "author": "Alan Kay, computer scientist and pioneer of object-oriented programming"
+    },
+    {
+      "text": "AI is the new electricity.",
+      "author": "Andrew Ng, AI pioneer and co-founder of Google Brain and Coursera"
+    },
+    {
+      "text": "We can only see a short distance ahead, but we can see plenty there that needs to be done.",
+      "author": "Alan Turing, father of theoretical computer science and AI"
+    },
+    {
+      "text": "The only way to do great work is to love what you do.",
+      "author": "Steve Jobs, co-founder of Apple"
+    },
+    {
+      "text": "The purpose of computing is insight, not numbers.",
+      "author": "Richard Hamming, mathematician and Turing Award laureate"
+    }
+  ]
 }

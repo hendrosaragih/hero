@@ -266,10 +266,10 @@
   <span class="text-sm font-bold tracking-tight">Hero-AI</span>
 </button>
 <footer class="border-t border-zinc-200 px-4 py-10 text-center dark:border-zinc-800">
-  <figure id="hero-quote" class="hidden mx-auto mb-8 max-w-2xl rounded-2xl border border-zinc-200 bg-gradient-to-br from-cyan-500/5 via-transparent to-indigo-500/5 px-6 py-5 text-center shadow-sm dark:border-zinc-800">
+  <figure id="hero-quote" class="hidden mx-auto mb-8 max-w-2xl rounded-2xl border border-zinc-200 bg-gradient-to-br from-cyan-500/5 via-transparent to-indigo-500/5 px-6 py-5 text-center shadow-sm dark:border-zinc-800" aria-live="off">
     <span aria-hidden="true" class="block h-6 bg-gradient-to-br from-cyan-500 to-indigo-500 bg-clip-text font-serif text-5xl font-bold leading-none text-transparent">&ldquo;</span>
-    <blockquote id="hero-quote-text" class="mt-1 text-base font-medium leading-7 text-zinc-800 dark:text-zinc-100"></blockquote>
-    <figcaption class="mt-3 flex items-center justify-center gap-2 text-xs text-zinc-500"><span aria-hidden="true" class="h-px w-6 bg-cyan-500/70"></span><span id="hero-quote-by"></span><span aria-hidden="true" class="h-px w-6 bg-cyan-500/70"></span></figcaption>
+    <div id="hero-quote-slides" class="mt-1 grid"></div>
+    <div id="hero-quote-dots" class="mt-4 flex justify-center gap-1.5"></div>
   </figure>
   <p class="mb-4 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500" data-i18n="follow">Follow</p>
   <div id="footer-social" class="mx-auto mb-6 flex max-w-xl flex-wrap justify-center gap-2.5"></div>
@@ -474,9 +474,7 @@
       return '<span class="rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300">' + esc(L(c)) + '</span>';
     }).join('');
 
-    var q = p.quote;
-    if (q && L(q.text)) { $('#hero-quote-text').textContent = L(q.text); $('#hero-quote-by').textContent = L(q.author) || ''; $('#hero-quote').classList.remove('hidden'); }
-    else $('#hero-quote').classList.add('hidden');
+    renderQuotes(p);
 
     // Experience (full width) + masonry cards (no empty space inside cards)
     $('#exp-card').innerHTML = card('briefcase', t('card_experience'), timelineExperience(exp));
@@ -541,6 +539,32 @@
     return '<article class="reveal print-avoid ' + CARD + ' p-4 sm:p-6">'
       + '<h3 class="mb-4 flex items-center gap-2 text-sm font-semibold"><span class="grid h-7 w-7 place-items-center rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">' + icon(ic, 'h-3.5 w-3.5') + '</span>' + esc(title) + '</h3>'
       + body + '</article>';
+  }
+
+  // Rotating quotes: all slides share one grid cell (card height = tallest slide, no layout jump).
+  var quoteTimer = null;
+  function renderQuotes(p) {
+    var fig = $('#hero-quote'), list = (Array.isArray(p.quotes) ? p.quotes : (p.quote ? [p.quote] : [])).filter(function (q) { return q && L(q.text); });
+    clearInterval(quoteTimer);
+    if (!list.length) { fig.classList.add('hidden'); return; }
+    var slides = $('#hero-quote-slides'), dots = $('#hero-quote-dots'), cur = 0, paused = false;
+    slides.innerHTML = list.map(function (q, i) {
+      return '<blockquote class="q-slide col-start-1 row-start-1 transition-opacity duration-700 ' + (i ? 'opacity-0' : 'opacity-100') + '" ' + (i ? 'aria-hidden="true"' : '') + '>'
+        + '<p class="text-base font-medium leading-7 text-zinc-800 dark:text-zinc-100">' + esc(L(q.text)) + '</p>'
+        + '<footer class="mt-3 flex items-center justify-center gap-2 text-xs text-zinc-500"><span aria-hidden="true" class="h-px w-6 shrink-0 bg-cyan-500/70"></span><cite class="not-italic">' + esc(L(q.author) || '') + '</cite><span aria-hidden="true" class="h-px w-6 shrink-0 bg-cyan-500/70"></span></footer></blockquote>';
+    }).join('');
+    dots.innerHTML = list.length < 2 ? '' : list.map(function (q, i) {
+      return '<button type="button" data-q="' + i + '" aria-label="Quote ' + (i + 1) + '" class="h-1.5 rounded-full transition-all ' + (i ? 'w-1.5 bg-zinc-300 dark:bg-zinc-700' : 'w-5 bg-cyan-500') + '"></button>';
+    }).join('');
+    fig.classList.remove('hidden');
+    function show(n) {
+      cur = (n + list.length) % list.length;
+      [].forEach.call(slides.children, function (el, i) { el.classList.toggle('opacity-100', i === cur); el.classList.toggle('opacity-0', i !== cur); el.setAttribute('aria-hidden', i === cur ? 'false' : 'true'); });
+      [].forEach.call(dots.children, function (el, i) { el.className = 'h-1.5 rounded-full transition-all ' + (i === cur ? 'w-5 bg-cyan-500' : 'w-1.5 bg-zinc-300 dark:bg-zinc-700'); });
+    }
+    dots.onclick = function (e) { var b = e.target.closest('[data-q]'); if (b) show(+b.getAttribute('data-q')); };
+    fig.onmouseenter = function () { paused = true; }; fig.onmouseleave = function () { paused = false; };
+    if (list.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) quoteTimer = setInterval(function () { if (!paused && !document.hidden) show(cur + 1); }, 8000);
   }
 
   // Lines that start with "- " are sub-points of the bullet above them ("Label: description" -> bold label).
