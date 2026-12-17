@@ -347,6 +347,34 @@
     }
   });
 
+  /* ================= reading layout: full width + hideable page list (docs panels) ================= */
+  var UI = { wide: false, list: true, tab: '' };
+  try { var u0 = JSON.parse(localStorage.getItem('hero_docs_ui') || '{}'); UI.wide = !!u0.wide; UI.list = u0.list !== false; } catch (e) {}
+  (function () {
+    var st = document.createElement('style');
+    st.textContent = 'body.docs-wide [data-shell]{max-width:none!important;grid-template-columns:minmax(0,1fr)!important}' +
+      'body.docs-wide [data-shell]>nav{display:none!important}' +
+      '.pd-nolist{grid-template-columns:minmax(0,1fr)!important}.pd-nolist #pd-nav{display:none!important}';
+    document.head.appendChild(st);
+  })();
+  var saveUI = function () { try { localStorage.setItem('hero_docs_ui', JSON.stringify({ wide: UI.wide, list: UI.list })); } catch (e) {} };
+  var applyWide = function () { document.body.classList.toggle('docs-wide', UI.wide && (UI.tab === 'apidocs' || UI.tab === 'prodocs')); };
+  var wideBtn = function () {
+    return '<button type="button" data-docs-ui="wide" class="' + BTN + '" title="' + (UI.wide ? 'Show the menu again (Esc)' : 'Hide the menu and use the full width') + '"><i data-lucide="' + (UI.wide ? 'minimize-2' : 'maximize-2') + '" class="h-4 w-4"></i>' + (UI.wide ? 'Exit full width' : 'Full width') + '</button>';
+  };
+  var listBtn = function () {
+    return '<button type="button" data-docs-ui="list" class="' + BTN + ' hidden lg:inline-flex" title="Show or hide the page list"><i data-lucide="' + (UI.list ? 'panel-left-close' : 'panel-left-open') + '" class="h-4 w-4"></i>' + (UI.list ? 'Hide pages' : 'Show pages') + '</button>';
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-docs-ui]'); if (!b) return;
+    if (b.getAttribute('data-docs-ui') === 'wide') UI.wide = !UI.wide; else UI.list = !UI.list;
+    saveUI(); applyWide();
+    if (UI.tab === 'apidocs' && DOC.data) drawApiDocs(); else if (UI.tab === 'prodocs') drawProductDocs();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && UI.wide && (UI.tab === 'apidocs' || UI.tab === 'prodocs') && !document.querySelector('[role="dialog"]')) { UI.wide = false; saveUI(); applyWide(); if (UI.tab === 'apidocs' && DOC.data) drawApiDocs(); else drawProductDocs(); }
+  });
+
   /* ================= API docs ================= */
   var METHOD_TONE = { GET: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300', POST: 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300', PUT: 'bg-amber-500/15 text-amber-700 dark:text-amber-300', PATCH: 'bg-amber-500/15 text-amber-700 dark:text-amber-300', DELETE: 'bg-rose-500/15 text-rose-700 dark:text-rose-300' };
   var DOC = { data: null, q: '' };
@@ -378,7 +406,7 @@
     var d = DOC.data, host = $('[data-panel="apidocs"]'), groups = [], by = {};
     d.endpoints.forEach(function (e) { if (!by[e.group]) { by[e.group] = []; groups.push(e.group); } by[e.group].push(e); });
     host.innerHTML = head('API docs', esc(d.title) + ' · v' + esc(d.version) + ' · ' + d.endpoints.length + ' endpoints',
-      '<input id="doc-q" class="inp !w-64" placeholder="Filter: path, method, permission…" aria-label="Filter endpoints">') +
+      '<div class="flex flex-wrap items-center gap-2"><input id="doc-q" class="inp !w-64" placeholder="Filter: path, method, permission…" aria-label="Filter endpoints">' + wideBtn() + '</div>') +
       '<div class="' + CARD + ' mb-5 p-4"><h3 class="text-sm font-semibold">How requests flow</h3>' +
       '<p class="mt-1 text-sm text-zinc-500">Browser → <b>nginx gateway</b> (rate limits, body limits, CORS) → <b>Message API</b> (auth, permissions, audit) → PostgreSQL and the private n8n webhooks. n8n, RustFS and pgvector are never reachable from a browser.</p>' +
       '<div class="scroll-thin mt-3 overflow-x-auto"><table class="w-full text-left text-xs"><thead><tr class="text-zinc-500"><th class="py-1.5 pr-3 font-medium">Public path</th><th class="py-1.5 pr-3 font-medium">Goes to</th><th class="py-1.5 pr-3 font-medium">Limits</th><th class="py-1.5 font-medium">Notes</th></tr></thead><tbody>' +
@@ -412,12 +440,14 @@
   function drawProductDocs() {
     var host = $('[data-panel="prodocs"]');
     host.innerHTML = head('Product docs', 'What the platform is, how it is built and how to run it. Stored in PostgreSQL (<code class="font-mono">hero.product_docs</code>).',
-      can('docs.write') ? '<button id="pd-new" class="' + BTN + '"><i data-lucide="file-plus" class="h-4 w-4"></i>New page</button>' : '') +
-      '<div class="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-6"><div class="scroll-thin mb-4 flex gap-1 overflow-x-auto lg:mb-0 lg:flex-col lg:overflow-visible" id="pd-nav">' +
+      '<div class="flex flex-wrap items-center gap-2">' + (UI.list ? '' : '<select id="pd-sel" class="inp !w-auto max-w-[16rem]" aria-label="Page">' + P.pages.map(function (p) { return '<option value="' + esc(p.slug) + '"' + (p.slug === P.slug ? ' selected' : '') + '>' + esc(p.title) + '</option>'; }).join('') + '</select>') + listBtn() + wideBtn() +
+      (can('docs.write') ? '<button id="pd-new" class="' + BTN + '"><i data-lucide="file-plus" class="h-4 w-4"></i>New page</button>' : '') + '</div>') +
+      '<div id="pd-grid" class="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-6' + (UI.list ? '' : ' pd-nolist') + '"><div class="scroll-thin mb-4 flex gap-1 overflow-x-auto lg:mb-0 lg:flex-col lg:overflow-visible" id="pd-nav">' +
       P.pages.map(function (p) { return '<button data-slug="' + esc(p.slug) + '" class="shrink-0 whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm lg:whitespace-normal ' + (p.slug === P.slug ? 'bg-zinc-900 font-semibold text-white dark:bg-white dark:text-zinc-900' : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800') + '">' + esc(p.title) + '</button>'; }).join('') +
       '</div><div id="pd-body" class="' + CARD + ' min-w-0 p-5 text-sm"></div></div>';
     $$('#pd-nav [data-slug]').forEach(function (b) { b.addEventListener('click', function () { P.slug = b.getAttribute('data-slug'); drawProductDocs(); }); });
     if ($('#pd-new')) $('#pd-new').addEventListener('click', function () { pageForm(null); });
+    if ($('#pd-sel')) $('#pd-sel').addEventListener('change', function () { P.slug = this.value; drawProductDocs(); });
     if (!P.slug) { $('#pd-body').innerHTML = '<p class="text-zinc-500">No pages yet.</p>'; icons(); return; }
     api('/docs/product/' + encodeURIComponent(P.slug)).then(function (d) {
       var meta = '<p class="mb-3 text-xs text-zinc-500">Updated ' + esc(date(d.updated_at)) + (d.updated_by ? ' by ' + esc(d.updated_by) : '') + '</p>';
@@ -460,6 +490,7 @@
     clear: clearSession,
     logout: logout,
     open: function (tab) {
+      UI.tab = tab; applyWide();
       if (tab === 'users') openUsers();
       else if (tab === 'apidocs') openApiDocs();
       else if (tab === 'prodocs') openProductDocs();
