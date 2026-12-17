@@ -256,7 +256,7 @@
           "Portfolio input: ticker, lots, entry price",
           "AI advice per stock: fundamentals, technicals, news sentiment and out-of-the-box signals",
           "Market briefing: IHSG, MSCI, macro conditions",
-          "Global markets & commodities: top 20 (BTC, gold, oil, S&P 500, Nikkei, Hang Seng, STI)",
+          "Global markets: top 5 each for indices, commodities, crypto and currencies",
           "Global & local economic calendar",
           "Powered by our n8n engine: RAG + live web search"
         ],
@@ -264,7 +264,7 @@
           "Input portofolio: kode saham, lot, harga beli",
           "Saran AI per saham: fundamental, teknikal, sentimen berita, dan sinyal di luar kebiasaan",
           "Briefing pasar: IHSG, MSCI, kondisi makro",
-          "Pasar global & komoditas: top 20 (BTC, emas, minyak, S&P 500, Nikkei, Hang Seng, STI)",
+          "Pasar global: top 5 masing-masing untuk indeks, komoditas, crypto, dan mata uang",
           "Kalender ekonomi global & lokal",
           "Ditenagai engine n8n kita: RAG + web search langsung"
         ]

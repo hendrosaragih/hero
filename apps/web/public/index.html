@@ -810,21 +810,41 @@
       var pct = function (v) { return '<span class="font-mono ' + (v[0] === '-' ? dn : up) + '">' + v + '</span>'; };
 
       // 1. Portfolio input
-      var pf = [['AAAA', 20, '1,250'], ['BBBB', 50, '3,480'], ['CCCC', 10, '9,800']];
+      // [ticker, lot (1 lot = 100 shares), entry price, current price] — prices are illustrative placeholders
+      var pf = [['BMRI', 600, 5100, 4800], ['TPIA', 250, 6200, 7000], ['BUMI', 15000, 120, 150], ['PGEO', 1500, 1100, 1000], ['MEDC', 1250, 1150, 1300]];
+      var idr = function (n) { return Math.round(n).toLocaleString('id-ID'); };
+      var sgn = function (n) { return (n >= 0 ? '+' : '−') + idr(Math.abs(n)); };
+      var tCost = 0, tVal = 0;
+      var pfRows = pf.map(function (r) {
+        var sh = r[1] * 100, cost = sh * r[2], val = sh * r[3], pl = val - cost, pp = pl / cost * 100; tCost += cost; tVal += val;
+        var c = pl >= 0 ? up : dn;
+        return '<tr class="border-t border-zinc-200 dark:border-zinc-800"><td class="px-3 py-2 font-mono font-semibold">' + r[0] + '</td><td class="px-3 py-2 text-right font-mono">' + idr(r[1]) + '</td><td class="px-3 py-2 text-right font-mono">' + idr(r[2]) + '</td><td class="px-3 py-2 text-right font-mono">' + idr(r[3]) + '</td><td class="px-3 py-2 text-right font-mono">' + idr(val) + '</td><td class="px-3 py-2 text-right font-mono whitespace-nowrap ' + c + '">' + sgn(pl) + '<div class="text-[10px]">' + (pl >= 0 ? '+' : '−') + Math.abs(pp).toFixed(1) + '%</div></td></tr>';
+      }).join('');
+      var tPl = tVal - tCost, tPp = tPl / tCost * 100;
+      var stat = function (label, val, cls) { return '<div class="p-2.5 ' + box + '"><div class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">' + esc(label) + '</div><div class="mt-0.5 font-mono text-sm font-semibold ' + (cls || '') + '">' + val + '</div></div>'; };
+      var th = function (txt, left) { return '<th class="px-3 py-2 ' + (left ? 'text-left' : 'text-right') + '">' + esc(txt) + '</th>'; };
       var s1 = h(T('1 · Your portfolio', '1 · Portofoliomu'))
-        + '<div class="overflow-x-auto ' + box + '"><table class="w-full text-sm"><thead class="bg-zinc-50 font-mono text-[11px] uppercase text-zinc-500 dark:bg-zinc-900"><tr><th class="px-3 py-2 text-left">' + esc(t('st_code')) + '</th><th class="px-3 py-2 text-right">Lot</th><th class="px-3 py-2 text-right">' + esc(T('Entry price (Rp)', 'Harga beli (Rp)')) + '</th></tr></thead><tbody>'
-        + pf.map(function (r) { return '<tr class="border-t border-zinc-200 dark:border-zinc-800"><td class="px-3 py-2 font-mono">' + r[0] + '</td><td class="px-3 py-2 text-right font-mono">' + r[1] + '</td><td class="px-3 py-2 text-right font-mono">' + r[2] + '</td></tr>'; }).join('')
+        + '<div class="mb-2 grid grid-cols-1 gap-2 sm:grid-cols-3">'
+        + stat(T('Invested', 'Modal'), 'Rp ' + idr(tCost))
+        + stat(T('Current value', 'Nilai sekarang'), 'Rp ' + idr(tVal))
+        + stat(T('Profit / loss', 'Untung / rugi'), 'Rp ' + sgn(tPl) + ' (' + (tPl >= 0 ? '+' : '−') + Math.abs(tPp).toFixed(1) + '%)', tPl >= 0 ? up : dn)
+        + '</div>'
+        + '<div class="overflow-x-auto ' + box + '"><table class="w-full text-sm"><thead class="bg-zinc-50 font-mono text-[11px] uppercase text-zinc-500 dark:bg-zinc-900"><tr>' + th(t('st_code'), true) + th('Lot') + th(T('Entry', 'Beli')) + th(T('Now', 'Kini')) + th(T('Value (Rp)', 'Nilai (Rp)')) + th(T('P/L (Rp)', 'L/R (Rp)')) + '</tr></thead><tbody>' + pfRows
         + '</tbody></table></div><div class="mt-2 flex flex-wrap items-center gap-2"><span class="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-zinc-300 px-3 py-1.5 text-xs text-zinc-500 dark:border-zinc-700">' + icon('plus', 'h-3.5 w-3.5') + esc(T('Add stock', 'Tambah saham')) + '</span>'
         + '<span class="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 px-3 py-1.5 text-xs font-medium text-white opacity-70">' + icon('sparkles', 'h-3.5 w-3.5') + esc(T('Analyze with AI', 'Analisa dengan AI')) + '</span></div>';
 
       // 2. AI advice per stock
       var adv = [
-        ['AAAA', T('ADD', 'TAMBAH'), 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300', 78, T('Positive', 'Positif'),
-          T('Earnings momentum and foreign net buy support the trend. Add in tranches near support; keep the average price under control.', 'Momentum laba dan net buy asing mendukung tren. Tambah bertahap dekat support; jaga harga rata-rata.')],
-        ['BBBB', T('HOLD', 'TAHAN'), 'bg-amber-500/15 text-amber-700 dark:text-amber-300', 55, T('Neutral', 'Netral'),
-          T('Sideways, mixed news. Wait for a volume breakout above resistance; set a stop below the last swing low.', 'Sideways, berita campuran. Tunggu breakout volume di atas resisten; pasang stop di bawah swing low terakhir.')],
-        ['CCCC', T('TRIM', 'KURANGI'), 'bg-rose-500/15 text-rose-700 dark:text-rose-300', 38, T('Negative', 'Negatif'),
-          T('Negative sentiment on regulation news and weakening liquidity. Reduce exposure and rebalance into stronger names.', 'Sentimen negatif dari berita regulasi dan likuiditas melemah. Kurangi porsi dan alihkan ke saham lebih kuat.')]
+        ['BMRI', T('HOLD', 'TAHAN'), 'bg-amber-500/15 text-amber-700 dark:text-amber-300', 60, T('Neutral', 'Netral'),
+          T('Solid fundamentals and dividend, but you are below entry and bank sector flow is mixed. Hold; average down only if foreign net buy returns.', 'Fundamental dan dividen solid, tapi posisimu di bawah harga beli dan aliran sektor bank campuran. Tahan; average down hanya jika net buy asing kembali.')],
+        ['TPIA', T('HOLD', 'TAHAN'), 'bg-amber-500/15 text-amber-700 dark:text-amber-300', 58, T('Neutral', 'Netral'),
+          T('In profit, but valuation is rich and liquidity is thinner. Consider securing partial profit and trailing the stop.', 'Sudah profit, tapi valuasi mahal dan likuiditas lebih tipis. Pertimbangkan ambil sebagian profit dan trailing stop.')],
+        ['BUMI', T('TRIM', 'KURANGI'), 'bg-rose-500/15 text-rose-700 dark:text-rose-300', 40, T('Mixed', 'Campuran'),
+          T('Large profit but high volatility and coal price risk. Lock in part of the gain to reduce the position size.', 'Profit besar tapi volatilitas tinggi dan ada risiko harga batubara. Kunci sebagian profit untuk memperkecil ukuran posisi.')],
+        ['PGEO', T('ADD', 'TAMBAH'), 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300', 72, T('Positive', 'Positif'),
+          T('Renewable-energy theme and stable cash flow. Add in tranches near support while below your entry.', 'Tema energi terbarukan dan arus kas stabil. Tambah bertahap dekat support selama masih di bawah harga beli.')],
+        ['MEDC', T('HOLD', 'TAHAN'), 'bg-amber-500/15 text-amber-700 dark:text-amber-300', 62, T('Neutral', 'Netral'),
+          T('Moves with oil and gas prices. Hold; watch Brent and production news before adding.', 'Bergerak mengikuti harga minyak dan gas. Tahan; pantau Brent dan berita produksi sebelum menambah.')]
       ];
       var s2 = h(T('2 · AI advice per stock', '2 · Saran AI per saham')) + '<div class="space-y-2">'
         + adv.map(function (a) {
@@ -861,30 +881,60 @@
 
       // 5. Global top 20
       var gl = [
-        ['S&P 500', '+0.4%'], ['Nasdaq', '+0.7%'], ['Dow Jones', '+0.2%'], ['Nikkei 225', '-0.3%'], ['Hang Seng', '+1.1%'],
-        ['Shanghai', '+0.1%'], ['KOSPI', '-0.2%'], ['STI', '+0.3%'], ['FTSE 100', '+0.1%'], ['DAX', '-0.1%'],
-        ['Bitcoin', '+2.3%'], ['Ethereum', '+1.6%'], [T('Gold', 'Emas'), '+0.5%'], [T('Silver', 'Perak'), '+0.9%'], ['Brent', '-0.8%'],
-        ['WTI', '-0.7%'], [T('Natural gas', 'Gas alam'), '+1.4%'], [T('Copper', 'Tembaga'), '+0.6%'], [T('Coal', 'Batubara'), '-0.4%'], ['USD/IDR', '+0.1%']
+        [T('Indices', 'Indeks'), 'bar-chart-3', [['S&P 500', '+0.4%'], ['Nasdaq', '+0.7%'], ['Dow Jones', '+0.2%'], ['Nikkei 225', '-0.3%'], ['Hang Seng', '+1.1%']]],
+        [T('Commodities', 'Komoditas'), 'flame', [[T('Gold', 'Emas'), '+0.5%'], [T('Silver', 'Perak'), '+0.9%'], ['Brent', '-0.8%'], ['WTI', '-0.7%'], [T('Natural gas', 'Gas alam'), '+1.4%']]],
+        ['Crypto', 'bitcoin', [['Bitcoin', '+2.3%'], ['Ethereum', '+1.6%'], ['BNB', '+0.8%'], ['XRP', '-1.2%'], ['Solana', '+3.1%']]],
+        [T('Currencies', 'Mata uang'), 'banknote', [['USD/IDR', '+0.1%'], ['EUR/IDR', '-0.1%'], ['SGD/IDR', '+0.2%'], ['JPY/IDR', '-0.3%'], ['CNY/IDR', '+0.1%']]]
       ];
-      var s5 = h(T('5 · Global markets & commodities (top 20)', '5 · Pasar global & komoditas (top 20)'))
-        + '<div class="grid grid-cols-2 gap-1.5 sm:grid-cols-4">' + gl.map(function (g) { return '<div class="flex items-center justify-between gap-2 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs dark:border-zinc-800"><span class="truncate">' + esc(g[0]) + '</span>' + pct(g[1]) + '</div>'; }).join('') + '</div>';
+      var s5 = h(T('5 · Global markets (top 5 per bucket)', '5 · Pasar global (top 5 per kelompok)'))
+        + '<div class="grid gap-3 sm:grid-cols-2">' + gl.map(function (b) {
+            return '<div class="p-3 ' + box + '"><div class="mb-2 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-zinc-500">' + icon(b[1], 'h-3.5 w-3.5') + esc(b[0]) + '</div><ul class="divide-y divide-zinc-200 dark:divide-zinc-800">'
+              + b[2].map(function (g, i) { return '<li class="flex items-center justify-between gap-2 py-1 text-xs"><span class="truncate"><span class="mr-2 font-mono text-[10px] text-zinc-400">' + (i + 1) + '</span>' + esc(g[0]) + '</span>' + pct(g[1]) + '</li>'; }).join('')
+              + '</ul></div>';
+          }).join('') + '</div>';
 
-      // 6. Calendar
+      // 6. Calendar (Google-Calendar style month grid, current month; event dates are illustrative)
+      var G = 'g', Lc = 'l';
       var cal = [
-        [T('Global', 'Global'), 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300', T('US Fed rate decision (FOMC)', 'Keputusan suku bunga The Fed (FOMC)')],
-        [T('Global', 'Global'), 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300', T('US CPI & non-farm payrolls', 'CPI AS & non-farm payrolls')],
-        [T('Global', 'Global'), 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300', T('China PMI, ECB & BOJ meetings', 'PMI China, rapat ECB & BOJ')],
-        [T('Local', 'Lokal'), 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300', T('Bank Indonesia rate meeting', 'Rapat suku bunga Bank Indonesia')],
-        [T('Local', 'Lokal'), 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300', T('Indonesia inflation, GDP, trade balance', 'Inflasi, PDB, neraca dagang Indonesia')],
-        [T('Local', 'Lokal'), 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300', T('MSCI review, earnings season, dividend cum-date, AGM (RUPS)', 'Review MSCI, musim laporan keuangan, cum-date dividen, RUPS')]
+        [3, G, T('China PMI', 'PMI China')], [5, G, T('US non-farm payrolls', 'US non-farm payrolls')], [7, Lc, T('Consumer confidence (ID)', 'Keyakinan konsumen (ID)')],
+        [10, Lc, T('Trade balance (ID)', 'Neraca dagang (ID)')], [12, G, T('US CPI inflation', 'Inflasi CPI AS')], [15, Lc, T('Dividend cum-date (sample)', 'Cum-date dividen (contoh)')],
+        [17, G, T('FOMC rate decision', 'Keputusan suku bunga FOMC')], [18, Lc, T('BI rate meeting', 'Rapat suku bunga BI')], [19, G, T('BOJ policy meeting', 'Rapat kebijakan BOJ')],
+        [22, Lc, T('AGM (RUPS) — sample', 'RUPS — contoh')], [24, G, T('ECB meeting', 'Rapat ECB')], [26, Lc, T('MSCI index review', 'Review indeks MSCI')], [29, Lc, T('Inflation (ID, BPS)', 'Inflasi (ID, BPS)')], [30, G, T('US GDP / PCE', 'PDB / PCE AS')]
       ];
+      var now = new Date(), cy = now.getFullYear(), cm = now.getMonth(), today = now.getDate();
+      var first = (new Date(cy, cm, 1).getDay() + 6) % 7, dim = new Date(cy, cm + 1, 0).getDate();
+      var monthName = now.toLocaleDateString(LANG === 'id' ? 'id-ID' : 'en-US', { month: 'long', year: 'numeric' });
+      var byDay = {}; cal.forEach(function (e) { if (e[0] <= dim) (byDay[e[0]] = byDay[e[0]] || []).push(e); });
+      var dow = (LANG === 'id' ? ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']);
+      var gLink = function (e) { return 'https://www.google.com/search?q=' + encodeURIComponent(e[2] + ' ' + e[0] + ' ' + monthName); };
+      var tone = function (k) { return k === G ? 'bg-cyan-500/15 text-cyan-700 hover:bg-cyan-500/25 dark:text-cyan-300' : 'bg-indigo-500/15 text-indigo-700 hover:bg-indigo-500/25 dark:text-indigo-300'; };
+      var cellBase = 'min-h-[3.2rem] p-1 sm:min-h-[4.75rem] ';
+      var ghost = function (n) { return '<div class="' + cellBase + 'bg-zinc-50 font-mono text-[10px] text-zinc-300 dark:bg-zinc-900/60 dark:text-zinc-700">' + n + '</div>'; };
+      var pad = (7 - (first + dim) % 7) % 7, prevDim = new Date(cy, cm, 0).getDate(), cells = '';
+      for (var i = 0; i < first; i++) cells += ghost(prevDim - first + 1 + i);
+      for (var d = 1; d <= dim; d++) {
+        var ev = byDay[d] || [], isT = d === today;
+        cells += '<div class="' + cellBase + 'bg-white dark:bg-zinc-950"><span class="inline-grid h-5 min-w-[1.25rem] place-items-center rounded-full px-1 font-mono text-[10px] ' + (isT ? 'bg-cyan-500 font-semibold text-white' : 'text-zinc-600 dark:text-zinc-400') + '">' + d + '</span>'
+          + ev.map(function (e) {
+              return '<a href="' + gLink(e) + '" target="_blank" rel="noopener noreferrer" title="' + esc(e[2]) + ' — Google" class="mt-0.5 hidden truncate rounded px-1 py-0.5 text-[9px] leading-tight sm:block ' + tone(e[1]) + '">' + esc(e[2]) + '</a>'
+                + '<span class="mt-0.5 inline-block h-1.5 w-1.5 rounded-full sm:hidden ' + (e[1] === G ? 'bg-cyan-500' : 'bg-indigo-500') + '"></span>';
+            }).join('') + '</div>';
+      }
+      for (var j = 1; j <= pad; j++) cells += ghost(j);
+      var evList = Object.keys(byDay).map(Number).sort(function (a, b) { return a - b; }).map(function (k) {
+        return byDay[k].map(function (e) { return '<li class="flex items-start gap-2 text-sm"><span class="grid h-6 w-6 shrink-0 place-items-center rounded bg-zinc-100 font-mono text-[11px] dark:bg-zinc-800">' + k + '</span><a href="' + gLink(e) + '" target="_blank" rel="noopener noreferrer" class="text-zinc-600 underline-offset-2 hover:underline dark:text-zinc-300">' + esc(e[2]) + '</a></li>'; }).join('');
+      }).join('');
       var s6 = h(T('6 · Economic calendar — global & local', '6 · Kalender ekonomi — global & lokal'))
-        + '<ul class="space-y-1.5">' + cal.map(function (c) { return '<li class="flex items-start gap-2 text-sm">' + chip(c[0], c[1]) + '<span class="text-zinc-600 dark:text-zinc-300">' + esc(c[2]) + '</span></li>'; }).join('') + '</ul>';
+        + '<div class="mb-1.5 flex flex-wrap items-center justify-between gap-2"><span class="inline-flex items-center gap-1.5 text-sm font-semibold">' + icon('calendar-days', 'h-4 w-4') + esc(monthName) + '</span>'
+        + '<span class="flex items-center gap-3 font-mono text-[10px] text-zinc-500"><span class="inline-flex items-center gap-1"><span class="h-1.5 w-1.5 rounded-full bg-cyan-500"></span>' + esc(T('Global', 'Global')) + '</span><span class="inline-flex items-center gap-1"><span class="h-1.5 w-1.5 rounded-full bg-indigo-500"></span>' + esc(T('Local', 'Lokal')) + '</span><span>' + esc(T('Click an event to open Google', 'Klik event untuk buka Google')) + '</span></span></div>'
+        + '<div class="overflow-hidden ' + box + '"><div class="grid grid-cols-7 gap-px bg-zinc-200 dark:bg-zinc-800">'
+        + dow.map(function (x) { return '<div class="bg-zinc-50 py-1 text-center font-mono text-[9px] uppercase text-zinc-500 dark:bg-zinc-900">' + x + '</div>'; }).join('') + cells + '</div></div>'
+        + '<ul class="mt-3 space-y-1.5 sm:hidden">' + evList + '</ul>';
 
       var engine = '<p class="mb-1 flex flex-wrap items-center gap-1.5 text-xs text-zinc-500">' + icon('workflow', 'h-3.5 w-3.5') + esc(T('Engine:', 'Engine:')) + ' ' + ['n8n', 'RAG', 'Web search', 'LLM'].map(function (x) { return chip(x, 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300'); }).join('') + '</p>';
 
       return engine + s1 + s2 + s3 + s4 + s5 + s6
-        + '<p class="mt-4 font-mono text-[10px] text-zinc-500">' + esc(T('Tickers, figures and dates are illustrative. Not investment advice — the final decision is yours.', 'Kode, angka, dan tanggal hanyalah ilustrasi. Bukan rekomendasi investasi — keputusan akhir ada padamu.')) + '</p>'
+        + '<p class="mt-4 font-mono text-[10px] text-zinc-500">' + esc(T('Prices, figures and dates are illustrative (not current market prices). Not investment advice — the final decision is yours.', 'Harga, angka, dan tanggal hanyalah ilustrasi (bukan harga pasar saat ini). Bukan rekomendasi investasi — keputusan akhir ada padamu.')) + '</p>'
         + mockNote() + features(m);
     }
   };
