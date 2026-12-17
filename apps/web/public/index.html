@@ -72,6 +72,8 @@
   @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
   select.lang { -webkit-appearance: none; appearance: none; background-image: none; }
   .hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
+  .exp-in { animation: pop .28s ease both; }
+  .exp-rail { scrollbar-width: none; } .exp-rail::-webkit-scrollbar { display: none; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
@@ -561,43 +563,71 @@
     }).join('') + (more > 0 ? '<span class="px-1 py-0.5 font-mono text-[10px] text-zinc-400">+' + more + '</span>' : '') + '</div>';
   }
 
-  // Work experience: on large screens each employer is a row (company + dates on the left, roles on the right,
-  // role cards side by side), so the section is short and the modules below stay close.
-  function timelineExperience(exp) {
-    return '<ol class="relative ml-1.5 space-y-5 border-l-2 border-zinc-200 dark:border-zinc-800">' + exp.map(function (c) {
-      var current = /present|sekarang/i.test(L(c.period) || '');
-      var roles = arr(c.roles);
-      var single = roles.length === 1 && !L(roles[0].period);
-      var parts = String(L(c.company) || '').split(/\s+[—–]\s+/);
-      var left = '<div class="min-w-0"><h4 class="font-semibold leading-5">' + esc(parts[0]) + '</h4>'
-        + (parts[1] ? '<p class="mt-0.5 text-xs leading-4 text-zinc-500">' + esc(parts.slice(1).join(' — ')) + '</p>' : '')
-        + '<div class="mt-1.5 flex flex-wrap items-center gap-1.5"><span class="' + MONO_BADGE + '">' + esc(L(c.period)) + '</span>'
-        + (current ? '<span class="rounded-md bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-cyan-700 dark:text-cyan-300">' + esc(t('current')) + '</span>' : '') + '</div>'
-        + (L(c.location) ? '<p class="mt-1.5 flex items-center gap-1 text-[11px] text-zinc-500">' + icon('map-pin', 'h-3 w-3') + esc(L(c.location)) + '</p>' : '') + '</div>';
-      var body;
-      if (single) {
-        var b = arr(L(roles[0].bullets));
-        body = '<p class="text-sm font-medium text-indigo-600 dark:text-indigo-300">' + esc(L(roles[0].title)) + '</p>' + (b.length ? cbullets(b) : '');
-      } else {
-        body = '<div class="mt-3 grid gap-3 lg:grid-cols-2 xl:grid-cols-3">' + roles.map(function (r) {
-          var b = arr(L(r.bullets));
-          return '<div class="min-w-0 rounded-xl border border-zinc-200 bg-zinc-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/40 lg:[&:last-child:nth-child(odd)]:col-span-2 xl:[&:last-child:nth-child(odd)]:col-span-1">'
-            + '<div class="flex flex-wrap items-baseline justify-between gap-x-3"><h5 class="text-[13px] font-semibold leading-5 text-indigo-600 dark:text-indigo-300">' + esc(L(r.title)) + '</h5>'
-            + (L(r.period) ? '<span class="font-mono text-[11px] text-zinc-500">' + esc(L(r.period)) + '</span>' : '') + '</div>'
-            + (b.length ? cbullets(b) : '') + stackChips(r) + '</div>';
-        }).join('') + '</div>';
-      }
-      if (!single && roles.length > 1) {
-        var bar = '<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1"><h4 class="font-semibold leading-6">' + esc(parts[0]) + '</h4>'
-          + (parts[1] ? '<span class="text-xs text-zinc-500">' + esc(parts.slice(1).join(' — ')) + '</span>' : '')
-          + '<span class="' + MONO_BADGE + '">' + esc(L(c.period)) + '</span>'
-          + (current ? '<span class="rounded-md bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-cyan-700 dark:text-cyan-300">' + esc(t('current')) + '</span>' : '')
-          + (L(c.location) ? '<span class="flex items-center gap-1 text-[11px] text-zinc-500">' + icon('map-pin', 'h-3 w-3') + esc(L(c.location)) + '</span>' : '') + '</div>';
-        return '<li class="relative pl-7">' + NODE(true, current) + bar + body + '</li>';
-      }
-      return '<li class="relative pl-7 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-6">' + NODE(true, current) + '<div class="mb-2 lg:mb-0">' + left + '</div><div class="min-w-0">' + body + '</div></li>';
-    }).join('') + '</ol>';
+  // Work experience as a "career console": a rail of employer cards (bar = relative duration) and one detail panel.
+  // Same data as before, but only one employer is expanded at a time, so the section stays short.
+  var EXP = { data: [], sel: 0 };
+  var MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, mei: 4, jun: 5, jul: 6, aug: 7, agu: 7, sep: 8, oct: 9, okt: 9, nov: 10, dec: 11, des: 11 };
+  function parsePeriod(txt) {
+    var str = String(txt || ''), now = new Date(), cur = /present|sekarang/i.test(str);
+    var m = str.match(/(?:([A-Za-z]{3})[a-z]*\.?\s+)?(\d{4})(?:\s*[–-]\s*(?:(?:([A-Za-z]{3})[a-z]*\.?\s+)?(\d{4})|present|sekarang))?/i);
+    if (!m) return null;
+    var mon = function (x, d) { return x && MONTHS[x.toLowerCase()] != null ? MONTHS[x.toLowerCase()] : d; };
+    var start = +m[2] * 12 + mon(m[1], 0);
+    var end = cur ? now.getFullYear() * 12 + now.getMonth() : (m[4] ? +m[4] * 12 + mon(m[3], 11) : start);
+    return { start: start, end: Math.max(end, start + 1) };
   }
+  function shortCompany(name) {
+    return String(name || '').split(/\s+[—–]\s+/)[0].replace(/^PT\.?\s+/i, '').replace(/\s*\(Persero\)\s*Tbk\.?/i, '').replace(/\s*\(part-time\)/i, '').trim();
+  }
+  function expRail() {
+    var spans = EXP.data.map(function (c) { return parsePeriod(L(c.period)); });
+    var max = Math.max.apply(null, spans.map(function (x) { return x ? x.end - x.start : 1; }).concat([1]));
+    return '<div class="exp-rail -mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1 lg:grid lg:grid-cols-6 lg:overflow-visible" role="tablist" aria-label="Employers">' + EXP.data.map(function (c, i) {
+      var on = i === EXP.sel, cur = /present|sekarang/i.test(L(c.period) || ''), sp = spans[i];
+      var pct = sp ? Math.max(8, Math.round((sp.end - sp.start) / max * 100)) : 10;
+      var last = arr(c.roles)[0] || {};
+      return '<button type="button" role="tab" aria-selected="' + on + '" data-exp="' + i + '" class="group relative min-w-[10.5rem] shrink-0 snap-start rounded-xl border p-3 text-left transition lg:min-w-0 '
+        + (on ? 'border-cyan-500/60 bg-cyan-500/[.06] shadow-[0_0_0_3px_rgba(6,182,212,.10)]' : 'border-zinc-200 bg-white hover:border-cyan-500/40 dark:border-zinc-800 dark:bg-zinc-900/40') + '">'
+        + '<span class="flex items-center gap-1.5"><span class="min-w-0 flex-1 truncate text-[13px] font-semibold leading-5">' + esc(shortCompany(L(c.company))) + '</span>'
+        + (cur ? '<span class="relative grid h-2 w-2 shrink-0 place-items-center"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-60"></span><span class="relative h-2 w-2 rounded-full bg-cyan-500"></span></span>' : '') + '</span>'
+        + '<span class="mt-0.5 block truncate text-[11px] leading-4 text-zinc-500">' + esc(L(last.title) || '') + '</span>'
+        + '<span class="mt-1.5 block font-mono text-[10px] text-zinc-500">' + esc(L(c.period)) + '</span>'
+        + '<span class="mt-1.5 block h-1 overflow-hidden rounded-full bg-zinc-200/80 dark:bg-zinc-800"><span class="block h-full rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500" style="width:' + pct + '%"></span></span></button>';
+    }).join('') + '</div>';
+  }
+  function expPanel() {
+    var c = EXP.data[EXP.sel]; if (!c) return '';
+    var roles = arr(c.roles), parts = String(L(c.company) || '').split(/\s+[—–]\s+/);
+    var current = /present|sekarang/i.test(L(c.period) || '');
+    var bar = '<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1"><h4 class="text-base font-semibold leading-6">' + esc(parts[0]) + '</h4>'
+      + (parts[1] ? '<span class="text-xs text-zinc-500">' + esc(parts.slice(1).join(' — ')) + '</span>' : '')
+      + '<span class="' + MONO_BADGE + '">' + esc(L(c.period)) + '</span>'
+      + (current ? '<span class="rounded-md bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-cyan-700 dark:text-cyan-300">' + esc(t('current')) + '</span>' : '')
+      + (L(c.location) ? '<span class="flex items-center gap-1 text-[11px] text-zinc-500">' + icon('map-pin', 'h-3 w-3') + esc(L(c.location)) + '</span>' : '') + '</div>';
+    var cols = roles.length >= 3 ? 'lg:grid-cols-2 xl:grid-cols-3' : roles.length === 2 ? 'lg:grid-cols-2' : '';
+    var cards = roles.map(function (r) {
+      var b = arr(L(r.bullets));
+      return '<div class="min-w-0 rounded-xl border border-zinc-200 bg-zinc-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/40 lg:[&:last-child:nth-child(odd)]:col-span-2 xl:[&:last-child:nth-child(odd)]:col-span-1">'
+        + '<div class="flex flex-wrap items-baseline justify-between gap-x-3"><h5 class="text-[13px] font-semibold leading-5 text-indigo-600 dark:text-indigo-300">' + esc(L(r.title)) + '</h5>'
+        + (L(r.period) ? '<span class="font-mono text-[11px] text-zinc-500">' + esc(L(r.period)) + '</span>' : '') + '</div>'
+        + (L(r.team) ? '<p class="mt-0.5 text-[11px] leading-4 text-zinc-500">' + esc(L(r.team)) + '</p>' : '')
+        + (b.length ? cbullets(b) : '') + stackChips(r) + '</div>';
+    }).join('');
+    return '<div class="exp-in mt-4">' + bar + '<div class="mt-3 grid gap-3 ' + cols + '">' + cards + '</div></div>';
+  }
+  function expInner() { return expRail() + '<div id="exp-panel" aria-live="polite">' + expPanel() + '</div>'; }
+  function timelineExperience(exp) {
+    EXP.data = exp; if (EXP.sel >= exp.length) EXP.sel = 0;
+    return '<div id="exp-wrap">' + expInner() + '</div>';
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-exp]'); if (!btn) return;
+    var wrap = $('#exp-wrap'); if (!wrap) return;
+    var rail = btn.parentElement, left = rail.scrollLeft;
+    EXP.sel = +btn.getAttribute('data-exp');
+    wrap.innerHTML = expInner(); drawIcons();
+    var nb = $('#exp-wrap [data-exp="' + EXP.sel + '"]'); if (nb && nb.parentElement) { nb.parentElement.scrollLeft = left; if (nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }
+  });
 
   function timelineEducation(edu) {
     return '<ol class="relative ml-1.5 space-y-5 border-l-2 border-zinc-200 dark:border-zinc-800">' + edu.map(function (e) {
