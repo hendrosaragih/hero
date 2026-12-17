@@ -543,9 +543,11 @@
             + '<div class="flex items-start gap-2"><div class="grid flex-1 gap-2 sm:grid-cols-3">'
             + fld('Role / title', 'title', r.title, 'sm:col-span-2', 'Data Engineer, Team')
             + fld('Period', 'r.period', r.period, '', 'Aug 2025 – Present (empty = company period)')
-            + fld('Team (CV, optional)', 'team', r.team, 'sm:col-span-3', 'IT Regulatory Reporting Team – IT Application Development')
+            + fld('Group (optional)', 'group', r.group, '', 'IT Application Development')
+            + fld('Department (optional)', 'department', r.department, '', 'Data, Risk & Compliance Development')
+            + fld('Team (optional)', 'team', r.team, '', 'IT Regulatory Reporting Team')
             + '</div>' + ctl('r', j, roles.length) + '</div>'
-            + '<label class="mt-2 block"><span class="mb-1 block text-[11px] text-zinc-500">Description — one bullet per line</span><textarea data-f="bullets" rows="' + Math.max(3, (r.bullets || []).length + 1) + '" class="inp text-sm">' + esc((r.bullets || []).join('\n')) + '</textarea></label>'
+            + '<label class="mt-2 block"><span class="mb-1 block text-[11px] text-zinc-500">Description — one bullet per line; start a line with "- " to make it a sub-point of the line above (use "Label: text")</span><textarea data-f="bullets" rows="' + Math.max(3, (r.bullets || []).length + 1) + '" class="inp text-sm">' + esc((r.bullets || []).join('\n')) + '</textarea></label>'
             + '<label class="mt-2 block"><span class="mb-1 block text-[11px] text-zinc-500">Tech stack (CV, optional)</span><input data-f="stack" class="inp font-mono text-xs" value="' + esc(r.stack) + '" placeholder="Python, SQL, Kafka"></label>'
             + '</div>';
         }).join('')

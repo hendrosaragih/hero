@@ -122,11 +122,11 @@
   ],
   "experience": [
     {
-      "company": "PT Bank Mandiri (Persero) Tbk. — IT Application Development Group",
-      "period": "Sep 2022 – Present",
+      "company": "PT Bank Mandiri (Persero) Tbk.",
+      "period": "Aug 2022 – Present",
       "roles": [
         {
-          "title": "Manager – AI & Data Engineer, Data Services Development",
+          "title": "Manager – AI & Data Engineer",
           "period": "Aug 2025 – Present",
           "bullets": [
             "Lead architecture and delivery of Bank Mandiri's enterprise Generative AI and Agentic AI platform, serving Chatbanking, Call Center, Mobile Banking and Compliance.",
@@ -135,31 +135,49 @@
             "Build the real-time, event-driven data backbone on Kafka, RabbitMQ, Redis and ClickHouse that feeds AI and analytics workloads.",
             "Run self-hosted LLM workloads hands-on on NVIDIA H100 and B300 GPU servers, building the know-how for on-premise AI infrastructure."
           ],
-          "team": "AI & Machine Learning Platform Team – IT Application Delivery",
-          "stack": "Agentic AI, LLM (OpenAI, Gemma, Qwen, Voyager), RAG, MCP, Docker, Kubernetes, Jenkins, n8n, Kafka, RabbitMQ, Redis, Milvus, Clickhouse, HDFS (Hive & Impala), MinIO, AWS S3"
+          "team": "AI & Machine Learning Platform Team",
+          "stack": "Agentic AI, LLM (OpenAI, Gemma, Qwen, Voyager), RAG, MCP, Docker, Kubernetes, Jenkins, n8n, Kafka, RabbitMQ, Redis, Milvus, Clickhouse, HDFS (Hive & Impala), MinIO, AWS S3",
+          "department": "AI & Automation Development",
+          "group": "IT Application Delivery"
         },
         {
-          "title": "Manager – Solution Analyst, Data, Risk & Compliance Development",
-          "period": "Oct 2023 – Aug 2025",
+          "title": "Manager – Solution Analyst",
+          "period": "Oct 2023 – Mar 2026",
           "bullets": [
-            "Directed delivery of the bank's UU PDP compliance systems: Consent Management, Data Subject Rights, ROPA, DPIA and Data Breach Management, turning regulation into working applications.",
-            "Owned the solution architecture and integration across 18 banking channels and applications, so personal-data controls work consistently wherever customer data flows.",
-            "Led design and integration of a new Anti-Money Laundering platform covering KYC risk scoring, suspicious-activity monitoring and Enhanced Due Diligence (EDD).",
-            "Applied the data-engineering toolkit (DataStage, SSIS, Talend, Kafka, Cloudera ML, Python, SQL) to keep compliance data flowing reliably."
+            "Responsible for delivery of the UU PDP (Personal Data Protection) readiness implementation, including development and integration of the key privacy and data protection components below.",
+            "- Consent Management System (CMS): manages and tracks user consents in compliance with regulatory requirements.",
+            "- Data Subject Rights (DSR): mechanisms for data access, correction, deletion and portability.",
+            "- Privacy Notice: creation and publishing of clear, transparent data processing disclosures.",
+            "- Cookie Consent Management: gives users control over tracking technologies in digital channels.",
+            "- Records of Processing Activities (ROPA): documentation of data processing activities across business units.",
+            "- Data Protection Impact Assessment (DPIA): impact assessments for high-risk data processing.",
+            "- Data Breach Management (DBM): readiness planning for incident response and breach notification.",
+            "- Other supporting components that keep the programme fully aligned with UU PDP (Undang-Undang Pelindungan Data Pribadi) standards.",
+            "Responsible for delivery of the new Anti-Money Laundering platform, including integration and data distribution to upstream and downstream channels.",
+            "- Transaction Monitoring: detects suspicious activity with scenario rules, segmentation and AI/machine learning to prioritise high-risk alerts.",
+            "- Customer Due Diligence (CDD): assesses customer profiles and relationships to determine overall entity risk levels.",
+            "- Investigation & Case Management: streamlines alert triage, case investigation and audit-trail documentation through a centralised web interface.",
+            "- Regulatory & Management Reporting: generates automated regulatory filings and operational dashboards with SAS Visual Analytics.",
+            "Owned the solution architecture and integration across 18 banking channels and applications, keeping personal-data controls consistent wherever customer data flows.",
+            "Served on the taskforce supporting the new Treasury Core System, including data integration and reconciliation alongside the compliance delivery above."
           ],
-          "team": "IT Compliance Team – Backend Application Development",
-          "stack": "Workflow, IBM DataStage, SSIS, Talend, Kafka, Cloudera Machine Learning, Python, SQL, Power BI"
+          "team": "IT Compliance Team",
+          "stack": "Workflow, IBM DataStage, SSIS, Talend, Kafka, Cloudera Machine Learning, Python, SQL, Power BI",
+          "department": "Data Services Development",
+          "group": "Backend Application Development"
         },
         {
-          "title": "Data Engineer, IT Regulatory Reporting",
-          "period": "Sep 2022 – Oct 2023",
+          "title": "Data Engineer",
+          "period": "Aug 2022 – Mar 2026",
           "bullets": [
             "Joined the bank to build regulatory reporting products for OJK and Bank Indonesia (SLIK, SCV, MBOX and LLD), where accuracy and deadlines are mandatory.",
             "Supported LBUT reporting and automated the data pipelines feeding regulatory submissions, replacing manual preparation with dependable, repeatable delivery.",
             "Used IBM DataStage, SSIS, SQL and Python to build the data flows, with Tableau and Power BI presenting the results."
           ],
-          "team": "IT Regulatory Reporting Team – IT Application Development",
-          "stack": "IBM DataStage, SSIS, Tableau, Power BI, SQL, Python"
+          "team": "IT Regulatory Reporting Team",
+          "stack": "IBM DataStage, SSIS, Tableau, Power BI, SQL, Python",
+          "department": "Data, Risk & Compliance Development",
+          "group": "IT Application Development"
         }
       ],
       "location": "Jakarta, Indonesia"

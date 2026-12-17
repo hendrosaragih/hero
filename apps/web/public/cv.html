@@ -38,6 +38,8 @@
   .row { display: flex; justify-content: space-between; gap: 4mm; break-after: avoid; }
   .row b { font-weight: 700; }
   .row .d { font-style: italic; color: var(--mute); white-space: nowrap; }
+  ul.sub { margin: .6mm 0 .6mm 0; padding-left: 5mm; list-style: circle; text-align: left; }
+  ul.sub li { margin: .2mm 0; }
   .stack { margin: .6mm 0 0 6mm; font-style: italic; color: var(--mute); font-size: 9.5pt; }
   .stack b { color: #333; }
   .bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; justify-content: center; padding: 10px; background: #111827; }
@@ -70,7 +72,20 @@
   }
   function bullets(items) {
     items = (items || []).filter(Boolean);
-    return items.length ? '<ul>' + items.map(function (b) { return '<li>' + esc(dash(L(b))) + '</li>'; }).join('') + '</ul>' : '';
+    var groups = [];
+    items.forEach(function (b) {
+      var s = String(L(b) || ''), m = /^\s*[-•]\s+(.*)$/.exec(s);
+      if (m && groups.length) groups[groups.length - 1].sub.push(m[1]); else groups.push({ t: s, sub: [] });
+    });
+    var subHtml = function (s) { var m = /^([^:]{2,80}):\s+(.+)$/.exec(s); return '<li>' + (m ? '<b>' + esc(dash(m[1])) + ':</b> ' + esc(dash(m[2])) : esc(dash(s))) + '</li>'; };
+    return groups.length ? '<ul>' + groups.map(function (g) {
+      return '<li>' + esc(dash(g.t)) + (g.sub.length ? '<ul class="sub">' + g.sub.map(subHtml).join('') + '</ul>' : '') + '</li>';
+    }).join('') + '</ul>' : '';
+  }
+  function org(r) {
+    var parts = [['Group', r.group], ['Department', r.department], ['Team', r.team]].filter(function (x) { return x[1]; })
+      .map(function (x) { return '<b>' + x[0] + ':</b> ' + esc(dash(x[1])); });
+    return parts.length ? '<p class="it">' + parts.join(' &nbsp;|&nbsp; ') + '</p>' : (r.team ? '<p class="it">' + esc(r.team) + '</p>' : '');
   }
   function stack(s) { return s ? '<p class="stack"><b>Tech Stack:</b> ' + esc(s) + '</p>' : ''; }
   function section(title, html) { return html ? '<h2>' + title + '</h2>' + html : ''; }
@@ -88,7 +103,7 @@
         + '<p class="it">' + esc(loc) + (loc ? ' &nbsp;|&nbsp; ' : '') + esc(c.period) + '</p></div>'
         + roles.map(function (r) {
           return '<div class="role"><div class="row"><b>' + esc(dash(r.title)) + '</b><span class="d">' + esc(r.period) + '</span></div>'
-            + (r.team ? '<p class="it">' + esc(r.team) + '</p>' : '') + bullets(r.bullets) + stack(r.stack) + '</div>';
+            + org(r) + bullets(r.bullets) + stack(r.stack) + '</div>';
         }).join('') + '</div>';
     }).join('');
   }

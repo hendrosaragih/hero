@@ -532,10 +532,35 @@
       + body + '</article>';
   }
 
+  // Lines that start with "- " are sub-points of the bullet above them ("Label: description" -> bold label).
+  function groupBullets(items) {
+    var out = [];
+    items.forEach(function (x) {
+      var s = String(L(x) || ''), m = /^\s*[-•]\s+(.*)$/.exec(s);
+      if (m && out.length) out[out.length - 1].sub.push(m[1]); else out.push({ t: s, sub: [] });
+    });
+    return out;
+  }
+  function subItem(s) {
+    var m = /^([^:]{2,80}):\s+(.+)$/.exec(s);
+    return '<li class="flex gap-2.5"><span aria-hidden="true" class="mt-[11px] h-px w-3 shrink-0 bg-cyan-500/70"></span><span class="min-w-0">'
+      + (m ? '<b class="font-semibold text-zinc-800 dark:text-zinc-200">' + esc(m[1]) + '</b>: ' + esc(m[2]) : esc(s)) + '</span></li>';
+  }
   function bullets(items, cls, justify) {
-    return '<ul class="space-y-1.5 text-sm leading-6 text-zinc-600 dark:text-zinc-400' + (cls ? ' ' + cls : '') + '">' + items.map(function (x) {
-      return '<li class="flex gap-3">' + DOT + '<span class="min-w-0' + (justify ? ' justify' : '') + '">' + esc(L(x)) + '</span></li>';
+    return '<ul class="space-y-1.5 text-sm leading-6 text-zinc-600 dark:text-zinc-400' + (cls ? ' ' + cls : '') + '">' + groupBullets(items).map(function (x) {
+      return '<li><div class="flex gap-3">' + DOT + '<span class="min-w-0' + (justify ? ' justify' : '') + '">' + esc(x.t) + '</span></div>'
+        + (x.sub.length ? '<ul class="mb-1 ml-[22px] mt-1.5 space-y-1 border-l border-dashed border-cyan-500/30 pl-3.5 text-[13.5px] leading-6">' + x.sub.map(subItem).join('') + '</ul>' : '') + '</li>';
     }).join('') + '</ul>';
+  }
+  // Organisation of a role: three separate, labelled levels (Group > Department > Team)
+  function orgPanel(r) {
+    var tx = function (en, id) { return LANG === 'id' ? id : en; };
+    var cells = [['Group', 'Grup', r.group], ['Department', 'Departemen', r.department], ['Team', 'Tim', r.team]].filter(function (x) { return L(x[2]); });
+    if (!cells.length) return '';
+    return '<dl class="mt-2 grid gap-px overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200 text-xs dark:border-zinc-800 dark:bg-zinc-800 sm:grid-cols-' + cells.length + '">' + cells.map(function (x) {
+      return '<div class="bg-zinc-50 px-3 py-2 dark:bg-zinc-900/60"><dt class="font-mono text-[11px] uppercase tracking-[.14em] text-zinc-500">' + esc(tx(x[0], x[1])) + '</dt>'
+        + '<dd class="mt-0.5 text-sm font-medium leading-5 text-zinc-800 dark:text-zinc-200">' + esc(L(x[2])) + '</dd></div>';
+    }).join('') + '</dl>';
   }
 
   // Journey list: dots joined by a dashed line (cards: certifications, publications, awards, languages, Medium)
@@ -588,14 +613,14 @@
       var body;
       if (single) {
         var b = arr(L(roles[0].bullets));
-        body = '<p class="mt-0.5 text-sm font-medium text-indigo-600 dark:text-indigo-300">' + esc(L(roles[0].title)) + '</p>' + (b.length ? bullets(b, 'mt-2', true) : '');
+        body = '<p class="mt-0.5 text-sm font-medium text-indigo-600 dark:text-indigo-300">' + esc(L(roles[0].title)) + '</p>' + orgPanel(roles[0]) + (b.length ? bullets(b, 'mt-2', true) : '');
       } else {
         body = '<ol class="relative mt-3 ml-1 space-y-4 border-l border-dashed border-indigo-300 dark:border-indigo-500/40">' + roles.map(function (r) {
           var b = arr(L(r.bullets));
           return '<li class="relative pl-5">' + ROLE_NODE
             + '<div class="flex flex-wrap items-baseline justify-between gap-x-3"><h5 class="text-sm font-semibold text-indigo-600 dark:text-indigo-300">' + esc(L(r.title)) + '</h5>'
             + (L(r.period) ? '<span class="font-mono text-[11px] text-zinc-500">' + esc(L(r.period)) + '</span>' : '') + '</div>'
-            + (b.length ? bullets(b, 'mt-1.5', true) : '') + '</li>';
+            + orgPanel(r) + (b.length ? bullets(b, 'mt-2.5', true) : '') + '</li>';
         }).join('') + '</ol>';
       }
       return '<li id="exp-' + idx + '" class="relative scroll-mt-24 pl-7">' + NODE(true, current) + head + body + '</li>';
