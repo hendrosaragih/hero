@@ -129,11 +129,11 @@
           "title": "Manager – AI & Data Engineer, Data Services Development",
           "period": "Aug 2025 – Present",
           "bullets": [
-            "Lead architecture and end-to-end delivery of Bank Mandiri's enterprise Generative AI & Agentic AI platform, serving CORE Gen AI, Chatbanking, Call Center, Mobile Banking, Compliance and other enterprise use cases from one shared foundation.",
-            "Design retrieval-augmented (RAG) and agentic workflows that combine multiple LLMs (OpenAI, Gemma, Qwen) with a Milvus vector database, taking them from prototype to production.",
-            "Own the delivery pipeline and runtime: CI/CD and platform automation on Jenkins, Docker and Kubernetes, with n8n orchestrating agentic automations.",
-            "Build the event-driven, real-time data backbone on Kafka, RabbitMQ, Redis and ClickHouse that serves AI and analytics workloads.",
-            "Explore and run self-hosted LLM workloads hands-on on on-premise NVIDIA H100 and B300 GPU servers, building practical know-how for on-premise AI infrastructure."
+            "Lead architecture and delivery of Bank Mandiri's enterprise Generative AI and Agentic AI platform, serving Chatbanking, Call Center, Mobile Banking and Compliance.",
+            "Design RAG and agentic workflows that combine several LLMs (OpenAI, Gemma, Qwen) with a Milvus vector database, taking them from prototype to production.",
+            "Automate the full delivery path with CI/CD on Jenkins, Docker and Kubernetes, and orchestrate agentic automations with n8n so releases stay repeatable.",
+            "Build the real-time, event-driven data backbone on Kafka, RabbitMQ, Redis and ClickHouse that feeds AI and analytics workloads.",
+            "Run self-hosted LLM workloads hands-on on NVIDIA H100 and B300 GPU servers, building the know-how for on-premise AI infrastructure."
           ],
           "team": "AI & Machine Learning Platform Team – IT Application Delivery",
           "stack": "Agentic AI, LLM (OpenAI, Gemma, Qwen, Voyager), RAG, MCP, Docker, Kubernetes, Jenkins, n8n, Kafka, RabbitMQ, Redis, Milvus, Clickhouse, HDFS (Hive & Impala), MinIO, AWS S3"
@@ -142,9 +142,10 @@
           "title": "Manager – Solution Analyst, Data, Risk & Compliance Development",
           "period": "Oct 2023 – Aug 2025",
           "bullets": [
-            "Directed delivery of the bank's UU PDP (Personal Data Protection) compliance systems — Consent Management, Data Subject Rights, ROPA, DPIA and Data Breach Management — turning the regulation into working applications.",
-            "Owned the solution architecture and integration of these systems across 18 banking channels and applications.",
-            "Led design and integration of a new Anti-Money Laundering platform covering KYC risk scoring, suspicious-activity monitoring and Enhanced Due Diligence (EDD)."
+            "Directed delivery of the bank's UU PDP compliance systems: Consent Management, Data Subject Rights, ROPA, DPIA and Data Breach Management, turning regulation into working applications.",
+            "Owned the solution architecture and integration across 18 banking channels and applications, so personal-data controls work consistently wherever customer data flows.",
+            "Led design and integration of a new Anti-Money Laundering platform covering KYC risk scoring, suspicious-activity monitoring and Enhanced Due Diligence (EDD).",
+            "Applied the data-engineering toolkit (DataStage, SSIS, Talend, Kafka, Cloudera ML, Python, SQL) to keep compliance data flowing reliably."
           ],
           "team": "IT Compliance Team – Backend Application Development",
           "stack": "Workflow, IBM DataStage, SSIS, Talend, Kafka, Cloudera Machine Learning, Python, SQL, Power BI"
@@ -153,8 +154,9 @@
           "title": "Data Engineer, IT Regulatory Reporting",
           "period": "Sep 2022 – Oct 2023",
           "bullets": [
-            "Developed regulatory reporting products for OJK and Bank Indonesia (SLIK, SCV, MBOX and LLD), where data accuracy and on-time submission are mandatory.",
-            "Supported LBUT reporting and replaced manual preparation with automated data pipelines feeding regulatory submissions."
+            "Joined the bank to build regulatory reporting products for OJK and Bank Indonesia (SLIK, SCV, MBOX and LLD), where accuracy and deadlines are mandatory.",
+            "Supported LBUT reporting and automated the data pipelines feeding regulatory submissions, replacing manual preparation with dependable, repeatable delivery.",
+            "Used IBM DataStage, SSIS, SQL and Python to build the data flows, with Tableau and Power BI presenting the results."
           ],
           "team": "IT Regulatory Reporting Team – IT Application Development",
           "stack": "IBM DataStage, SSIS, Tableau, Power BI, SQL, Python"
@@ -170,7 +172,7 @@
           "title": "Data Analyst Mentor & Instructor",
           "period": "",
           "bullets": [
-            "Mentored aspiring data analysts part-time through a bootcamp curriculum and portfolio projects, translating day-to-day industry practice into hands-on learning."
+            "Mentored aspiring data analysts in a part-time bootcamp, guiding curriculum work and portfolio projects and turning real industry practice into hands-on skills."
           ]
         }
       ],
@@ -184,9 +186,9 @@
           "title": "Data Analyst, Analytics Team",
           "period": "Feb 2022 – Sep 2022",
           "bullets": [
-            "Designed and built datamarts on GCP BigQuery and Dataflow so business teams could answer analytics questions from trusted, ready-to-query data.",
-            "Automated recurring analytics reports, freeing analysts from repetitive manual refreshes.",
-            "Delivered Tableau dashboards that put key business metrics in front of stakeholders."
+            "Stepped into business analytics, designing datamarts on GCP BigQuery and Dataflow so teams could answer questions from trusted, ready-to-query data.",
+            "Automated recurring analytics reports, freeing analysts from repetitive manual refreshes and giving stakeholders consistent numbers on schedule.",
+            "Delivered Tableau dashboards that put key business metrics in front of stakeholders, closing the loop from data engineering to decisions."
           ],
           "stack": "GCP (BigQuery, Dataflow), Tableau, Python, SQL, Metabase, CleverTap/AppsFlyer"
         },
@@ -194,8 +196,9 @@
           "title": "Data Analyst, Risk Management & Fraud",
           "period": "Feb 2021 – Feb 2022",
           "bullets": [
-            "Built scripts for hourly data exports and live checks on transaction activity, giving the risk team near-real-time visibility.",
-            "Investigated anomalies to uncover fraud patterns and carried out the follow-up actions required by the Fraud SOP."
+            "Moved from building pipelines to protecting the business: wrote scripts for hourly data exports and live checks on transaction activity.",
+            "Investigated anomalies to uncover fraud patterns and carried out the follow-up actions required by the Fraud SOP.",
+            "Combined SQL, Python, Tableau and risk analytics to turn raw transaction data into decisions the fraud team could act on."
           ],
           "stack": "Tableau, Python, SQL, Risk Analytics, Lumos, Google Suite"
         },
@@ -203,9 +206,9 @@
           "title": "Data Engineer, Big Data & Analytics Platform",
           "period": "Apr 2019 – Feb 2021",
           "bullets": [
-            "Owned data processing and data modeling for Shopee's big data analytics platform.",
-            "Built ETL pipelines on HDFS with Hive, Impala and PySpark to process data at scale.",
-            "Replaced manual data workflows with scheduled, monitored jobs for reliable daily operation."
+            "Owned data processing and data modeling for Shopee's big data analytics platform, the data layer that downstream analytics and reporting depended on.",
+            "Built ETL pipelines on HDFS with Hive, Impala and PySpark, processing data at scale for the analytics platform.",
+            "Replaced manual data workflows with scheduled, monitored jobs, giving the team reliable daily operation without constant manual effort."
           ],
           "stack": "HDFS, Apache Impala, Hive, PySpark, SSIS, Advanced SQL"
         }
@@ -220,7 +223,7 @@
           "title": "Software Engineer",
           "period": "",
           "bullets": [
-            "Developed and maintained web application features for Digiclinic.id, PT Telkom Indonesia's healthcare information system, working in a production healthcare product."
+            "Developed and maintained web application features for Digiclinic.id, PT Telkom Indonesia's healthcare information system, contributing to a live production healthcare product."
           ]
         }
       ]
@@ -233,7 +236,7 @@
           "title": "Software Developer Intern",
           "period": "",
           "bullets": [
-            "Built an ordering-management application as the internship project, applying software-development fundamentals to a real business workflow."
+            "Built an ordering-management application as the internship project, applying software-development fundamentals to a real business workflow and delivering a working result."
           ]
         }
       ]
@@ -246,7 +249,7 @@
           "title": "Teaching & Laboratory Assistant",
           "period": "",
           "bullets": [
-            "Assisted courses and laboratory sessions for informatics students, supporting hands-on learning and reinforcing the fundamentals later used in data and AI work."
+            "Assisted courses and laboratory sessions for informatics students, reinforcing the informatics fundamentals that later grew into a career in data and AI."
           ]
         }
       ]
