@@ -22,6 +22,8 @@
     kaggle:     { label: 'Kaggle', si: 'kaggle' },
     huggingface:{ label: 'Hugging Face', si: 'huggingface' },
     gitlab:     { label: 'GitLab', si: 'gitlab' },
+    tableau:    { label: 'Tableau Public', si: 'tableau' },
+    hackerrank: { label: 'HackerRank', si: 'hackerrank' },
     behance:    { label: 'Behance', si: 'behance' },
     dribbble:   { label: 'Dribbble', si: 'dribbble' },
     email:      { label: 'Email', lucide: 'mail' },
