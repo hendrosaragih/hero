@@ -55,9 +55,15 @@
   <form id="login-form" class="card-soft relative w-full max-w-md p-6 shadow-xl sm:p-8">
     <div class="flex items-center gap-3">
       <span class="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-500 text-white shadow-lg shadow-cyan-500/20"><i data-lucide="shield-check" class="h-5 w-5"></i></span>
-      <div><h1 class="text-lg font-semibold tracking-tight">Back office</h1><p class="text-xs text-zinc-500">Sign in with a GitHub token to manage the site.</p></div>
+      <div><h1 class="text-lg font-semibold tracking-tight">Back office</h1><p id="login-sub" class="text-xs text-zinc-500">Sign in with your staff account.</p></div>
     </div>
-    <label class="mt-6 block"><span class="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">GitHub token</span>
+    <div class="mt-5 flex gap-1 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-800/70" role="tablist" aria-label="Sign-in method"><button type="button" data-login-mode="staff">Staff account</button><button type="button" data-login-mode="github">GitHub token (owner)</button></div>
+    <div id="staff-fields">
+      <label class="mt-4 block"><span class="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">Username</span><input id="in-user" autocomplete="username" class="inp font-mono" maxlength="60"></label>
+      <label class="mt-3 block"><span class="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">Password</span><input id="in-pass" type="password" autocomplete="current-password" class="inp" maxlength="200"></label>
+    </div>
+    <div id="gh-fields" class="hidden">
+    <label class="mt-4 block"><span class="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">GitHub token</span>
       <input id="in-token" type="password" autocomplete="off" required class="inp font-mono" placeholder="github_pat_…"></label>
     <div class="mt-3 grid grid-cols-3 gap-3">
       <label class="col-span-2 block"><span class="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">Repository</span>
@@ -65,10 +71,11 @@
       <label class="block"><span class="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">Branch</span>
         <input id="in-branch" class="inp font-mono" value="main" required></label>
     </div>
+    </div>
     <label class="mt-4 flex cursor-pointer items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400"><input id="in-remember" type="checkbox" class="accent-cyan-500"> Remember on this device</label>
     <p id="login-error" class="mt-3 hidden rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-700 dark:text-rose-300"></p>
     <button id="btn-login" class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-zinc-700 disabled:opacity-60 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"><i data-lucide="log-in" class="h-4 w-4"></i>Sign in</button>
-    <details class="mt-5 text-xs text-zinc-500">
+    <details id="gh-help" class="mt-5 hidden text-xs text-zinc-500">
       <summary class="cursor-pointer text-zinc-600 dark:text-zinc-400">How do I get a token?</summary>
       <ol class="mt-2 list-decimal space-y-1 pl-4">
         <li>Open <a class="text-cyan-700 underline dark:text-cyan-400" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens → Generate new token</a>.</li>
@@ -94,6 +101,7 @@
         <a id="lnk-site" target="_blank" rel="noopener" class="hidden items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs font-medium shadow-sm hover:border-cyan-500 dark:border-zinc-700 dark:bg-transparent sm:inline-flex"><i data-lucide="external-link" class="h-3.5 w-3.5"></i>View site</a>
         <button type="button" id="theme-app" class="theme-toggle grid h-9 w-9 place-items-center rounded-lg border border-zinc-300 bg-white text-zinc-600 shadow-sm transition hover:border-cyan-500 hover:text-zinc-900 dark:border-zinc-700 dark:bg-transparent dark:text-zinc-400 dark:hover:text-white " aria-label="Toggle light / dark" title="Toggle light / dark"><i data-lucide="moon" class="icon-moon h-4 w-4 dark:hidden"></i><i data-lucide="sun" class="icon-sun hidden h-4 w-4 dark:block"></i></button>
         <button id="btn-save" disabled title="Ctrl/⌘ + S" class="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"><i data-lucide="save" class="h-3.5 w-3.5"></i><span class="hidden sm:inline">Save &amp; publish</span><span class="sm:hidden">Save</span></button>
+        <button type="button" id="btn-pw" data-staff-only class="hidden h-9 w-9 place-items-center rounded-lg border border-zinc-300 bg-white text-zinc-600 shadow-sm hover:border-cyan-500 dark:border-zinc-700 dark:bg-transparent dark:text-zinc-400 [&:not(.hidden)]:grid" aria-label="Change password" title="Change password"><i data-lucide="key-round" class="h-4 w-4"></i></button>
         <button id="btn-logout" class="grid h-9 w-9 place-items-center rounded-lg border border-zinc-300 bg-white text-zinc-600 shadow-sm hover:border-rose-400 hover:text-rose-600 dark:border-zinc-700 dark:bg-transparent dark:text-zinc-400" aria-label="Sign out" title="Sign out"><i data-lucide="log-out" class="h-4 w-4"></i></button>
       </div>
     </div>
@@ -101,17 +109,21 @@
 
   <div class="mx-auto max-w-6xl px-4 py-5 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-8 lg:py-8">
     <nav class="scroll-thin sticky top-14 z-20 -mx-4 mb-5 flex gap-1 overflow-x-auto border-b border-zinc-200 bg-zinc-50/90 px-4 py-2 backdrop-blur dark:border-zinc-800 dark:bg-ink/90 lg:top-24 lg:mx-0 lg:mb-0 lg:flex-col lg:self-start lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none" role="tablist" aria-label="Sections">
-      <p class="mb-1 hidden px-3 font-mono text-[10px] uppercase tracking-[.2em] text-zinc-500 lg:block">Content</p>
-      <button class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="links" aria-selected="true"><i data-lucide="link" class="h-4 w-4"></i>Links</button>
-      <button class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="profile" aria-selected="false"><i data-lucide="user-round" class="h-4 w-4"></i>Profile</button>
-      <button class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="experience" aria-selected="false"><i data-lucide="briefcase" class="h-4 w-4"></i>Experience</button>
-      <button class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="gallery" aria-selected="false"><i data-lucide="images" class="h-4 w-4"></i>Gallery</button>
-      <button class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="modules" aria-selected="false"><i data-lucide="blocks" class="h-4 w-4"></i>Modules</button>
-      <p class="mb-1 mt-4 hidden px-3 font-mono text-[10px] uppercase tracking-[.2em] text-zinc-500 lg:block">Hero-AI</p>
-      <button class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="chats" aria-selected="false"><i data-lucide="messages-square" class="h-4 w-4"></i>Conversations</button>
-      <button class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="rag" aria-selected="false"><i data-lucide="library" class="h-4 w-4"></i>Knowledge (RAG)</button>
-      <p class="mb-1 mt-4 hidden px-3 font-mono text-[10px] uppercase tracking-[.2em] text-zinc-500 lg:block">Advanced</p>
-      <button class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="json" aria-selected="false"><i data-lucide="braces" class="h-4 w-4"></i>Raw JSON</button>
+      <p data-group class="mb-1 hidden px-3 font-mono text-[10px] uppercase tracking-[.2em] text-zinc-500 lg:block">Content</p>
+      <button data-gh class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="links" aria-selected="true"><i data-lucide="link" class="h-4 w-4"></i>Links</button>
+      <button data-gh class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="profile" aria-selected="false"><i data-lucide="user-round" class="h-4 w-4"></i>Profile</button>
+      <button data-gh class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="experience" aria-selected="false"><i data-lucide="briefcase" class="h-4 w-4"></i>Experience</button>
+      <button data-gh class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="gallery" aria-selected="false"><i data-lucide="images" class="h-4 w-4"></i>Gallery</button>
+      <button data-gh class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="modules" aria-selected="false"><i data-lucide="blocks" class="h-4 w-4"></i>Modules</button>
+      <p data-group class="mb-1 mt-4 hidden px-3 font-mono text-[10px] uppercase tracking-[.2em] text-zinc-500 lg:block">Hero-AI</p>
+      <button data-need="chats.read" class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="chats" aria-selected="false"><i data-lucide="messages-square" class="h-4 w-4"></i>Conversations</button>
+      <button data-need="rag.read" class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="rag" aria-selected="false"><i data-lucide="library" class="h-4 w-4"></i>Knowledge (RAG)</button>
+      <p data-group class="mb-1 mt-4 hidden px-3 font-mono text-[10px] uppercase tracking-[.2em] text-zinc-500 lg:block">Access &amp; docs</p>
+      <button data-need="users.manage" class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="users" aria-selected="false"><i data-lucide="users-round" class="h-4 w-4"></i>Users &amp; roles</button>
+      <button data-need="docs.api" class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="apidocs" aria-selected="false"><i data-lucide="plug" class="h-4 w-4"></i>API docs</button>
+      <button data-need="docs.product" class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="prodocs" aria-selected="false"><i data-lucide="book-open" class="h-4 w-4"></i>Product docs</button>
+      <p data-group class="mb-1 mt-4 hidden px-3 font-mono text-[10px] uppercase tracking-[.2em] text-zinc-500 lg:block">Advanced</p>
+      <button data-gh class="tab flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400" role="tab" data-tab="json" aria-selected="false"><i data-lucide="braces" class="h-4 w-4"></i>Raw JSON</button>
     </nav>
 
     <main class="min-w-0">
@@ -193,6 +205,10 @@
     </div>
   
     <!-- CONVERSATIONS -->
+    <div data-panel="users" class="hidden"></div>
+    <div data-panel="apidocs" class="hidden"></div>
+    <div data-panel="prodocs" class="hidden"></div>
+
     <div data-panel="chats" class="hidden">
       <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div><h2 class="text-xl font-semibold tracking-tight">Conversations</h2>
@@ -205,7 +221,7 @@
       <div id="ch-src" class="mb-3 flex flex-wrap items-center gap-2 text-xs"></div>
       <div class="mb-4 inline-flex rounded-lg border border-zinc-300 p-0.5 text-sm dark:border-zinc-700" role="tablist">
         <button type="button" data-mode="ai" class="ch-mode rounded-md px-3 py-1.5 font-medium">Hero-AI chats</button>
-        <button type="button" data-mode="msg" class="ch-mode rounded-md px-3 py-1.5 font-medium">Website messages</button>
+        <button type="button" data-need="messages.read" data-mode="msg" class="ch-mode rounded-md px-3 py-1.5 font-medium">Website messages</button>
       </div>
       <div id="ch-stats" class="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
       <div class="relative mb-4"><i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"></i><input id="ch-search" class="inp !pl-9" placeholder="Search questions and answers…" autocomplete="off"></div>
@@ -227,7 +243,7 @@
       <div id="rg-stats" class="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
       <div class="grid gap-4 lg:grid-cols-2">
         <div class="space-y-4">
-          <label id="rg-drop" for="rg-file" class="card-soft flex cursor-pointer flex-col items-center justify-center gap-1 border-dashed px-4 py-8 text-center text-sm text-zinc-500 transition hover:border-cyan-500">
+          <label id="rg-drop" data-need="rag.write" for="rg-file" class="card-soft flex cursor-pointer flex-col items-center justify-center gap-1 border-dashed px-4 py-8 text-center text-sm text-zinc-500 transition hover:border-cyan-500">
             <i data-lucide="upload-cloud" class="h-7 w-7"></i><span class="font-medium text-zinc-800 dark:text-zinc-200">Drop a document or click to upload</span>
             <span class="text-xs">PDF, TXT or Markdown · up to 10 MB · text-based files only (no scans)</span>
             <input id="rg-file" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown" class="sr-only">
@@ -239,7 +255,7 @@
         <div class="card-soft flex min-h-[20rem] flex-col overflow-hidden">
           <div class="border-b border-zinc-200 px-4 py-2.5 text-sm font-semibold dark:border-zinc-800">Test question</div>
           <div id="rg-out" class="scroll-thin min-h-0 flex-1 space-y-3 overflow-y-auto p-4 text-sm"><p class="text-zinc-500">Ask something that is only in your uploaded documents. The answer shows which chunks were retrieved and their similarity score.</p></div>
-          <form id="rg-form" class="flex gap-2 border-t border-zinc-200 p-3 dark:border-zinc-800"><input id="rg-q" class="inp" maxlength="500" placeholder="Ask about your documents…" autocomplete="off"><button id="rg-ask" class="btn shrink-0 rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-600">Ask</button></form>
+          <form id="rg-form" data-need="rag.ask" class="flex gap-2 border-t border-zinc-200 p-3 dark:border-zinc-800"><input id="rg-q" class="inp" maxlength="500" placeholder="Ask about your documents…" autocomplete="off"><button id="rg-ask" class="btn shrink-0 rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-600">Ask</button></form>
         </div>
       </div>
       <div id="rg-chunks-card" class="card-soft mt-4 hidden overflow-hidden"><div class="flex items-center justify-between border-b border-zinc-200 px-4 py-2.5 dark:border-zinc-800">
@@ -350,10 +366,12 @@
         $('#lnk-site').href = site;
         $('#view-login').classList.add('hidden'); $('#view-app').classList.remove('hidden');
         renderAll(); drawIcons();
+        if (window.HeroStaff) window.HeroStaff.adoptGithub(S.token);
       });
     });
   }
   function signOut() {
+    if (window.HeroStaff && window.HeroStaff.isStaff()) { window.HeroStaff.logout(); return; }
     try { sessionStorage.removeItem(STORE); localStorage.removeItem(STORE); } catch (e) {}
     location.reload();
   }
@@ -387,6 +405,7 @@
       $$('[data-tab]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
       $$('[data-panel]').forEach(function (p) { p.classList.toggle('hidden', p.getAttribute('data-panel') !== tab); });
       if (tab === 'json') renderJSON();
+      if (window.HeroStaff) window.HeroStaff.open(tab);
       CH.active = tab === 'chats'; if (CH.active) openChats(); else stopChatTimer();
       RG.active = tab === 'rag'; if (RG.active) openRag(); else stopRagTimer();
       var nav = b.parentElement; if (nav && nav.scrollTo && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: b.offsetLeft - 16, behavior: 'smooth' });
@@ -833,12 +852,13 @@
   function chatApiBase() {
     var mods = (S.files.modules && S.files.modules.data.modules) || [];
     var m = mods.filter(function (x) { return x.id === 'chatbot'; })[0];
-    try { return new URL(m.api.endpoint).origin + '/api/admin'; } catch (e) { return ''; }
+    try { return new URL(m.api.endpoint).origin + '/api/admin'; } catch (e) { return (window.HeroStaff && window.HeroStaff.apiBase()) || ''; }
   }
+  function authToken() { return (window.HeroStaff && window.HeroStaff.token()) || S.token; }
   function chatFetch(path, method) {
     var base = chatApiBase();
     if (!base) return Promise.reject(Object.assign(new Error('The chatbot endpoint is empty. Set it in Modules → Hero-AI.'), { code: 'noendpoint' }));
-    return fetch(base + path, { method: method || 'GET', headers: { Authorization: 'Bearer ' + S.token }, cache: 'no-store' }).then(function (r) {
+    return fetch(base + path, { method: method || 'GET', headers: { Authorization: 'Bearer ' + authToken() }, cache: 'no-store' }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
         if (!r.ok) { var e = new Error(j.detail || ('HTTP ' + r.status)); e.status = r.status; throw e; }
         return j;
@@ -969,7 +989,7 @@
       + '<span class="text-xl leading-none">' + FLAGS(s.country) + '</span>'
       + '<div class="min-w-0 flex-1"><p class="truncate text-sm font-semibold">' + esc(d.label) + (d.model ? ' <span class="font-normal text-zinc-500">(' + esc(d.model) + ')</span>' : '') + '</p>'
       + '<p class="truncate font-mono text-[11px] text-zinc-500">' + esc(s.country || '??') + ' · ' + esc(s.ip || 'ip n/a') + ' · ' + esc(fmtTime(s.first)) + ' → ' + esc(fmtTime(s.last)) + ' · #' + esc(String(s.id).slice(0, 8)) + ' · hero.chat_logs</p></div>'
-      + '<button type="button" data-del="' + esc(s.id) + '" class="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 px-2.5 py-1.5 text-xs text-zinc-600 hover:border-rose-400 hover:text-rose-600 dark:border-zinc-700 dark:text-zinc-400" title="Erase this conversation from the database"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i>Erase</button></div>';
+      + '<button type="button" data-need="chats.delete" data-del="' + esc(s.id) + '" class="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 px-2.5 py-1.5 text-xs text-zinc-600 hover:border-rose-400 hover:text-rose-600 dark:border-zinc-700 dark:text-zinc-400" title="Erase this conversation from the database"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i>Erase</button></div>';
     var msgs = s.messages.map(function (m) {
       var bad = m.status !== 'ok';
       return '<div class="flex flex-col items-end gap-1"><div class="bub-q max-w-[85%] whitespace-pre-line break-words rounded-2xl rounded-br-sm px-3.5 py-2 text-sm">' + esc(m.question) + '</div><span class="font-mono text-[10px] text-zinc-500">' + esc(fmtTime(m.at)) + (m.lang ? ' · ' + esc(m.lang) : '') + '</span></div>'
@@ -1003,7 +1023,7 @@
   function ragFetch(path, opt) {
     var base = chatApiBase();
     if (!base) return Promise.reject(Object.assign(new Error('The chatbot endpoint is empty. Set it in Modules → Hero-AI.'), { code: 'noendpoint' }));
-    opt = opt || {}; var headers = { Authorization: 'Bearer ' + S.token };
+    opt = opt || {}; var headers = { Authorization: 'Bearer ' + authToken() };
     if (opt.body && !opt.raw) headers['Content-Type'] = 'application/json';
     if (opt.raw) headers['Content-Type'] = 'application/octet-stream';
     return fetch(base + path, { method: opt.method || 'GET', headers: headers, body: opt.body, cache: 'no-store' }).then(function (r) {
@@ -1033,7 +1053,7 @@
         + (x.error ? '<p class="mt-0.5 text-[11px] text-rose-600 dark:text-rose-400">' + esc(x.error) + '</p>' : '') + '</div>'
         + '<span class="rounded px-1.5 py-0.5 font-mono text-[10px] ' + (RSTAT[x.status] || '') + '">' + esc(x.status) + '</span>'
         + '<button type="button" data-rgview="' + esc(x.id) + '" data-name="' + esc(x.filename) + '" class="grid h-7 w-7 place-items-center rounded-md text-zinc-500 hover:bg-zinc-100 hover:text-cyan-600 dark:hover:bg-zinc-800" aria-label="View chunks and vectors of ' + esc(x.filename) + '" title="View chunks and vectors"><i data-lucide="scan-search" class="h-4 w-4"></i></button>'
-        + '<button type="button" data-rgdel="' + esc(x.id) + '" class="grid h-7 w-7 place-items-center rounded-md text-zinc-500 hover:bg-zinc-100 hover:text-rose-600 dark:hover:bg-zinc-800" aria-label="Delete ' + esc(x.filename) + '"><i data-lucide="trash-2" class="h-4 w-4"></i></button></div>';
+        + '<button type="button" data-need="rag.write" data-rgdel="' + esc(x.id) + '" class="grid h-7 w-7 place-items-center rounded-md text-zinc-500 hover:bg-zinc-100 hover:text-rose-600 dark:hover:bg-zinc-800" aria-label="Delete ' + esc(x.filename) + '"><i data-lucide="trash-2" class="h-4 w-4"></i></button></div>';
     }).join('') : '<div class="p-8 text-center text-sm text-zinc-500"><i data-lucide="library" class="mx-auto mb-2 h-6 w-6"></i>No documents yet. Upload one to start.</div>';
     drawIcons();
   }
@@ -1100,7 +1120,10 @@
       .then(function () { $('#btn-login').disabled = false; });
   }
   window.addEventListener('load', drawIcons);
+  // Bridge for staff.js (staff sign-in, permissions, Users & roles, API docs, Product docs)
+  window.HeroAdmin = { esc: esc, toast: toast, drawIcons: drawIcons, enter: function () { $('#view-login').classList.add('hidden'); $('#view-app').classList.remove('hidden'); drawIcons(); } };
 })();
 </script>
+<script src="staff.js"></script>
 </body>
 </html>

@@ -6,3 +6,4 @@ secrets/
 Thumbs.db
 apps/web/public/version.json
 ~$*
+__pycache__/

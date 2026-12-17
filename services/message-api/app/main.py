@@ -21,7 +21,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from psycopg_pool import AsyncConnectionPool
 from pydantic import BaseModel, Field, field_validator
 
+from . import auth as auth_module
 from . import chat as chat_module
+from . import docs as docs_module
+from . import staff as staff_module
 from .email_template import render
 from .sync import sync_loop
 
@@ -134,10 +137,13 @@ async def lifespan(_app: FastAPI):
     await pool.close()
 
 
-app = FastAPI(title="HERO Message API", lifespan=lifespan, docs_url=None, redoc_url=None)
-app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type", "Authorization"])
+app = FastAPI(title="HERO Message API", version="1.1.0", lifespan=lifespan, docs_url=None, redoc_url=None)
+app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"], allow_headers=["Content-Type", "Authorization"])
 chat_module.pool = pool
+auth_module.pool = pool
 app.include_router(chat_module.router)
+app.include_router(staff_module.router)   # login, users, roles, audit
+app.include_router(docs_module.router)    # API reference + product docs
 
 
 @app.get("/healthz")

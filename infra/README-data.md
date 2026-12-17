@@ -78,3 +78,10 @@ browser (session id) → gateway /api/chat → data_message-api /chat → n8n /w
   docker build -t hero/message-api:local services/message-api
   docker service update --force --no-resolve-image --image hero/message-api:local data_message-api
   ```
+## Staff accounts, roles and docs (migration 004)
+- Migration: `infra/postgres/migrations/004_rbac.sql` (apply as `hero_owner`, idempotent). Tables: `hero.roles`, `permissions`, `role_permissions`, `staff_users`, `staff_sessions`, `audit_log`, `product_docs`. The old `hero.users` table is not used.
+- Roles: `superadmin` (everything), `engineer` (Conversations + Knowledge/RAG only), `visitor` (read-only: conversations, RAG list, API docs, product docs; no form messages because they contain e-mail addresses). The GitHub-token owner is always superadmin. Change the matrix with SQL on `hero.role_permissions`, not in the UI.
+- Back office sign-in: "Staff account" (username + password, session token `hs_…` valid 12 h, 5 wrong passwords lock the account 15 min) or "GitHub token (owner)". New and reset users get a temporary password shown once and must change it at first sign-in (min. 10 characters). Passwords are hashed with scrypt; nothing secret is stored in Git.
+- Each admin route declares its permission with `Depends(perm("..."))` in `services/message-api/app/`; the admin "API docs" tab is generated from those declarations, so docs cannot drift from enforcement.
+- DBeaver (`hendro`) can read all new tables except `staff_users.password_hash` and `staff_sessions`.
+- Create the first staff user from Back office → Users & roles (as owner). No gateway/Jenkins/stack change is needed: `/api/admin/` already proxies every `/admin/*` route.

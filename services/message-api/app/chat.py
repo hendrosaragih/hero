@@ -4,11 +4,10 @@ POST /chat                       browser → (gateway) → here → n8n webhook 
 GET  /admin/chats                conversations grouped by session (owner only)
 DELETE /admin/chats/{session}    erase one conversation (owner only)
 
-Owner auth: the back office sends its GitHub token; we accept it only if GitHub says it can push to the repo.
-The token is never stored, only a hash of it is cached for a few minutes.
+Access control lives in auth.py: every admin route declares the permission it needs (Depends(perm(...))).
+The repository owner (GitHub token) is superadmin; staff users get the permissions of their role.
 """
 import asyncio
-import hashlib
 import json
 import logging
 import os
@@ -17,8 +16,10 @@ import time
 import urllib.error
 import urllib.request
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
+
+from .auth import Principal, audit, perm
 
 log = logging.getLogger("hero-chat")
 router = APIRouter()
@@ -26,9 +27,7 @@ pool = None  # set by main.py
 
 N8N_URL = os.getenv("N8N_URL", "http://n8n:5678/webhook/ask-resume")
 N8N_TIMEOUT = int(os.getenv("N8N_TIMEOUT", "115"))
-REPO = os.getenv("OWNER_REPO", "hendrosaragih/hero")
 SESSION_RE = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
-_auth_cache: dict[str, float] = {}
 
 
 class ChatIn(BaseModel):
@@ -89,35 +88,9 @@ async def chat(body: ChatIn, request: Request):
 
 
 # ---------------- owner-only reads ----------------
-def _gh_can_push(token: str) -> bool:
-    req = urllib.request.Request(f"https://api.github.com/repos/{REPO}", headers={
-        "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "hero-admin-auth"})
-    try:
-        with urllib.request.urlopen(req, timeout=10) as r:
-            return bool((json.loads(r.read()).get("permissions") or {}).get("push"))
-    except Exception:
-        return False
-
-
-async def require_owner(request: Request) -> None:
-    auth = request.headers.get("authorization", "")
-    token = auth[7:].strip() if auth.lower().startswith("bearer ") else ""
-    if len(token) < 20:
-        raise HTTPException(401, "Missing token")
-    key = hashlib.sha256(token.encode()).hexdigest()
-    now = time.time()
-    if _auth_cache.get(key, 0) > now:
-        return
-    if not await asyncio.to_thread(_gh_can_push, token):
-        raise HTTPException(403, "Not the repository owner")
-    _auth_cache[key] = now + 600
-    for k in [k for k, v in _auth_cache.items() if v < now]:
-        _auth_cache.pop(k, None)
-
-
 @router.get("/admin/chats")
-async def admin_chats(request: Request, days: int = 30, limit: int = 100):
-    await require_owner(request)
+async def admin_chats(request: Request, days: int = 30, limit: int = 100, p: Principal = Depends(perm("chats.read"))):
+    """Hero-AI conversations grouped by visit, with every question and answer."""
     days, limit = max(1, min(days, 365)), max(1, min(limit, 300))
     async with pool.connection() as conn:
         sessions = await (await conn.execute(
@@ -142,12 +115,13 @@ async def admin_chats(request: Request, days: int = 30, limit: int = 100):
 
 
 @router.delete("/admin/chats/{session_id}")
-async def admin_delete_chat(session_id: str, request: Request):
-    await require_owner(request)
+async def admin_delete_chat(session_id: str, request: Request, p: Principal = Depends(perm("chats.delete"))):
+    """Erase one conversation."""
     if not SESSION_RE.match(session_id) and session_id != "anon":
         raise HTTPException(400, "bad session id")
     async with pool.connection() as conn:
         cur = await conn.execute("DELETE FROM hero.chat_logs WHERE session_id=%s", (session_id,))
+    await audit(p, "chat.delete", session_id, {"turns": cur.rowcount}, request)
     return {"deleted": cur.rowcount}
 
 
@@ -169,9 +143,8 @@ async def warm_loop() -> None:
 
 
 @router.get("/admin/overview")
-async def admin_overview(request: Request):
+async def admin_overview(request: Request, p: Principal = Depends(perm("overview.read"))):
     """Which tables feed the admin Conversations page, with row counts and last write time."""
-    await require_owner(request)
     q = {
         "hero.chat_logs": ("Hero-AI chat turns (question + answer)", "SELECT count(*), max(created_at) FROM hero.chat_logs"),
         "hero.chat_sessions": ("View: one row per visit, built from chat_logs", "SELECT count(*), max(last_at) FROM hero.chat_sessions"),
@@ -186,9 +159,8 @@ async def admin_overview(request: Request):
 
 
 @router.get("/admin/messages")
-async def admin_messages(request: Request, days: int = 365, limit: int = 200):
+async def admin_messages(request: Request, days: int = 365, limit: int = 200, p: Principal = Depends(perm("messages.read"))):
     """Messages visitors left through the website form (hero.messages). IP hash is never returned."""
-    await require_owner(request)
     days, limit = max(1, min(days, 365)), max(1, min(limit, 500))
     async with pool.connection() as conn:
         rows = await (await conn.execute(
@@ -221,8 +193,8 @@ def _n8n(path: str, data: bytes, headers: dict, timeout: int) -> dict:
 
 
 @router.post("/admin/rag/upload", status_code=202)
-async def rag_upload(request: Request, filename: str):
-    await require_owner(request)
+async def rag_upload(request: Request, filename: str, p: Principal = Depends(perm("rag.write"))):
+    """Upload a PDF, TXT or Markdown file (raw body, max 10 MB). Ingestion continues in the background."""
     ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
     if ext not in RAG_EXT:
         raise HTTPException(415, "Only .pdf, .txt and .md files are supported")
@@ -234,21 +206,25 @@ async def rag_upload(request: Request, filename: str):
     if ext == "pdf" and not body.startswith(b"%PDF"):
         raise HTTPException(415, "Not a valid PDF")
     from urllib.parse import quote
-    return await asyncio.to_thread(_n8n, "rag-upload", body, {
+    out = await asyncio.to_thread(_n8n, "rag-upload", body, {
         "Content-Type": "application/octet-stream", "x-filename": quote(filename[:120])}, 60)
+    await audit(p, "rag.upload", filename[:120], {"bytes": len(body)}, request)
+    return out
 
 
 @router.get("/admin/rag/docs")
-async def rag_docs(request: Request):
-    await require_owner(request)
+async def rag_docs(request: Request, p: Principal = Depends(perm("rag.read"))):
+    """Knowledge-base documents with their ingestion status."""
     return await asyncio.to_thread(_n8n, "rag-admin", b'{"action":"list"}', {"Content-Type": "application/json"}, 30)
 
 
 @router.delete("/admin/rag/docs/{doc_id}")
-async def rag_delete(doc_id: int, request: Request):
-    await require_owner(request)
-    return await asyncio.to_thread(_n8n, "rag-admin", json.dumps({"action": "delete", "id": doc_id}).encode(),
-                                   {"Content-Type": "application/json"}, 30)
+async def rag_delete(doc_id: int, request: Request, p: Principal = Depends(perm("rag.write"))):
+    """Delete a document, its file in object storage and all its vectors."""
+    out = await asyncio.to_thread(_n8n, "rag-admin", json.dumps({"action": "delete", "id": doc_id}).encode(),
+                                  {"Content-Type": "application/json"}, 30)
+    await audit(p, "rag.delete", str(doc_id), request=request)
+    return out
 
 
 class RagAsk(BaseModel):
@@ -256,15 +232,14 @@ class RagAsk(BaseModel):
 
 
 @router.post("/admin/rag/ask")
-async def rag_ask(body: RagAsk, request: Request):
-    await require_owner(request)
+async def rag_ask(body: RagAsk, request: Request, p: Principal = Depends(perm("rag.ask"))):
+    """Ask the knowledge base a test question; returns the answer with retrieved sources."""
     return await asyncio.to_thread(_n8n, "rag-ask", json.dumps({"question": body.question}).encode(),
                                    {"Content-Type": "application/json"}, 280)
 
 
 @router.get("/admin/rag/docs/{doc_id}/chunks")
-async def rag_chunks(doc_id: int, request: Request):
+async def rag_chunks(doc_id: int, request: Request, p: Principal = Depends(perm("rag.read"))):
     """Chunks of one document with a preview of the stored embedding (dims, L2 norm, first values)."""
-    await require_owner(request)
     return await asyncio.to_thread(_n8n, "rag-admin", json.dumps({"action": "chunks", "id": doc_id}).encode(),
                                    {"Content-Type": "application/json"}, 30)
