@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>HERO Platform — Solution Architecture</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#eef1f6}
+  body{width:2400px;height:1760px;position:relative;font-family:"Segoe UI","Inter",system-ui,-apple-system,Roboto,Arial,sans-serif;color:#0f172a;-webkit-font-smoothing:antialiased}
+  .abs{position:absolute}
+  .hdr{left:0;top:0;width:2400px;height:112px;background:linear-gradient(100deg,#0b1730 0%,#12285a 55%,#173a7a 100%);color:#fff}
+  .logo{left:36px;top:26px;width:60px;height:60px;border-radius:14px;background:linear-gradient(135deg,#22d3ee,#6366f1);display:grid;place-items:center;font-weight:800;font-size:30px;color:#fff;letter-spacing:-1px}
+  .hdr h1{position:absolute;left:116px;top:20px;font-size:36px;font-weight:700;letter-spacing:-.4px}
+  .hdr p{position:absolute;left:116px;top:66px;font-size:18px;color:#b9c7e6}
+  .tag{position:absolute;top:34px;height:44px;padding:0 20px;border-radius:22px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);font-size:17px;line-height:42px;color:#e5edff;font-weight:600}
+  .band{border-radius:18px;background:#fff;border:1px solid #d5dbe7;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .rail{position:absolute;left:0;top:0;bottom:0;width:176px;border-radius:18px 0 0 18px;padding:20px 18px;color:#fff}
+  .rail b{display:block;font-size:13px;letter-spacing:.14em;opacity:.8;font-weight:700}
+  .rail span{display:block;margin-top:8px;font-size:21px;font-weight:700;line-height:1.2}
+  .rail em{display:block;margin-top:10px;font-style:normal;font-size:14px;line-height:1.4;opacity:.85}
+  .node{position:absolute;background:#fff;border:1px solid #cdd5e3;border-radius:12px;padding:16px 18px;box-shadow:0 2px 6px rgba(15,23,42,.07);border-top:5px solid var(--c,#64748b);overflow:hidden}
+  .node h3{font-size:21px;font-weight:700;letter-spacing:-.2px;line-height:1.25}
+  .node p{margin-top:6px;font-size:15.5px;line-height:1.45;color:#475569}
+  .node code,.rail code{font-family:Consolas,"JetBrains Mono",monospace;font-size:.92em}
+  .node .chips{margin-top:10px;display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:13.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--cb,#eef2ff);color:var(--ct,#3730a3);border:1px solid var(--cl,#c7d2fe);font-family:Consolas,"JetBrains Mono",monospace}
+  .panel{position:absolute;border-radius:14px;background:var(--pb);border:1.5px dashed var(--pl)}
+  .panel>h2{position:absolute;left:20px;top:14px;font-size:22px;font-weight:700;color:var(--pt)}
+  .panel>h2 small{display:block;font-size:14.5px;font-weight:500;color:#64748b;margin-top:2px}
+  .legend div{display:flex;align-items:center;gap:12px;margin-top:9px;font-size:15px;color:#334155}
+  .foot{position:absolute;top:1612px;height:122px;background:#fff;border:1px solid #d5dbe7;border-radius:14px;padding:16px 20px}
+  .foot h4{font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+  .foot h4 i{width:12px;height:12px;border-radius:3px;background:var(--c);display:inline-block}
+  .foot p{margin-top:7px;font-size:15.5px;line-height:1.5;color:#475569}
+  svg#wires{position:absolute;left:0;top:0;pointer-events:none}
+  .badge{position:absolute;min-width:34px;height:34px;border-radius:17px;background:#0f172a;color:#fff;font-size:17px;font-weight:700;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3);padding:0 9px}
+  .lbl{position:absolute;font-size:14.5px;font-weight:600;color:#334155;background:#fff;border:1px solid #cdd5e3;border-radius:7px;padding:2px 9px;white-space:nowrap}
+</style></head><body>
+
+<div class="abs hdr">
+  <div class="abs logo">H</div>
+  <h1>HERO Platform — Solution Architecture</h1>
+  <p>Modular AI platform · one domain, one gateway, independent services · Docker Swarm with an AI engine on n8n + Ollama</p>
+  <div class="tag" style="right:36px">v3.13 · December 2026</div>
+  <div class="tag" style="right:272px">Runtime: Live (self-hosted)</div>
+  <div class="tag" style="right:560px">Owner: Hendro Pratama Saragih</div>
+</div>
+
+<div class="abs band" style="left:24px;top:140px;width:1990px;height:160px"><div class="rail" style="background:#1d4ed8"><b>LAYER 1</b><span>Consumers</span><em>People who use the platform</em></div></div>
+<div class="abs band" style="left:24px;top:330px;width:1990px;height:180px"><div class="rail" style="background:#0e7490"><b>LAYER 2</b><span>Edge &amp; delivery</span><em>Public entry, TLS, static hosting</em></div></div>
+<div class="abs band" style="left:24px;top:540px;width:1990px;height:160px"><div class="rail" style="background:#0f766e"><b>LAYER 3</b><span>API gateway</span><em>Single door for every API call</em></div></div>
+<div class="abs band" style="left:24px;top:730px;width:1990px;height:370px"><div class="rail" style="background:#4338ca"><b>LAYER 4</b><span>Application services</span><em>Swarm stack <code>data</code> + Compose projects</em></div></div>
+<div class="abs band" style="left:24px;top:1130px;width:1990px;height:210px"><div class="rail" style="background:#b45309"><b>LAYER 5</b><span>Data &amp; storage</span><em>One owner per database</em></div></div>
+<div class="abs band" style="left:24px;top:1370px;width:2352px;height:200px"><div class="rail" style="background:#334155"><b>DELIVERY</b><span>CI / CD</span><em>Git is the source of truth</em></div></div>
+<div class="abs band" style="left:2040px;top:140px;width:336px;height:960px;background:#f8fafc"><div class="rail" style="background:#64748b;width:100%;height:56px;border-radius:18px 18px 0 0;bottom:auto;padding:14px 20px"><b>EXTERNAL</b></div></div>
+
+<div class="node" style="--c:#1d4ed8;left:230px;top:162px;width:420px;height:122px"><h3>Public visitor</h3><p>Browser · 7 languages · Hero-AI chat · Leave a message · CV / PDF</p></div>
+<div class="node" style="--c:#1d4ed8;left:700px;top:162px;width:420px;height:122px"><h3>Owner · superadmin</h3><p>Back office <code>/admin</code> · GitHub fine-grained token · full access</p></div>
+<div class="node" style="--c:#1d4ed8;left:1170px;top:162px;width:420px;height:122px"><h3>Staff · engineer / visitor</h3><p>Username + password · scoped by role · read-only for visitor</p></div>
+<div class="node" style="--c:#94a3b8;left:1640px;top:162px;width:350px;height:122px"><h3>Recruiters &amp; reviewers</h3><p>Read the public site, ask Hero-AI about the owner's career</p></div>
+
+<div class="node" style="--c:#0e7490;left:230px;top:356px;width:560px;height:132px"><h3>GitHub Pages — static site</h3><p>Public site and <code>/admin</code> single-page app, published by GitHub Actions on every push to <code>apps/web/public</code>.</p></div>
+<div class="node" style="--c:#0e7490;left:860px;top:356px;width:560px;height:132px"><h3>Cloudflare — edge</h3><p>TLS, DDoS protection, country header, <b>Tunnel</b> (no inbound ports opened). Quick tunnel today, named tunnel + domain planned.</p></div>
+<div class="node" style="--c:#0e7490;left:1490px;top:356px;width:500px;height:132px"><h3>Site content (Git)</h3><p><code>profile.json</code> · <code>modules.json</code> · <code>gallery.json</code> · <code>learning.json</code> · images — edited in the back office.</p></div>
+
+<div class="node" style="--c:#0f766e;left:230px;top:564px;width:1760px;height:112px"><h3>API Gateway — nginx (Docker Swarm service, :8080)</h3>
+  <div class="chips" style="--cb:#ecfdf5;--ct:#065f46;--cl:#a7f3d0"><span class="chip">/api/messages</span><span class="chip">/api/chat</span><span class="chip">/api/admin/</span><span class="chip">rate limit per real client IP</span><span class="chip">CORS allow-list</span><span class="chip">body limit 11 MB</span><span class="chip">read timeout 120 s</span><span class="chip">overlay network hero_backend</span></div></div>
+
+<div class="panel" style="--pb:#eef2ff;--pl:#a5b4fc;--pt:#312e81;left:230px;top:754px;width:1060px;height:322px"><h2>Message API — FastAPI<small>Swarm service · one Python app · every route guarded by a permission</small></h2></div>
+<div class="node" style="--c:#6366f1;left:250px;top:828px;width:322px;height:112px"><h3>Messages</h3><p>Validation, 5 / hour limit, scheduled delivery, optional SMTP</p></div>
+<div class="node" style="--c:#6366f1;left:588px;top:828px;width:322px;height:112px"><h3>Chat proxy &amp; log</h3><p>Forwards to n8n, logs each turn (country, /24 IP, latency)</p></div>
+<div class="node" style="--c:#6366f1;left:926px;top:828px;width:344px;height:112px"><h3>Auth &amp; RBAC</h3><p>Staff sessions (scrypt, 12 h), GitHub-token owner, 12 permissions, audit log</p></div>
+<div class="node" style="--c:#6366f1;left:250px;top:952px;width:322px;height:112px"><h3>API &amp; product docs</h3><p>OpenAPI-generated reference + Markdown pages stored in Postgres</p></div>
+<div class="node" style="--c:#6366f1;left:588px;top:952px;width:322px;height:112px"><h3>Content sync worker</h3><p>Every 120 s: Git → Postgres (JSON files + gallery images)</p></div>
+<div class="node" style="--c:#6366f1;left:926px;top:952px;width:344px;height:112px"><h3>RAG gateway</h3><p>Owner-only upload ≤ 10 MB (PDF / TXT / MD), list, delete, test question</p></div>
+
+<div class="panel" style="--pb:#faf5ff;--pl:#d8b4fe;--pt:#581c87;left:1370px;top:754px;width:620px;height:322px"><h2>AI engine — Docker Compose<small>projects hero-ai · hero-rag · private network, no public port</small></h2></div>
+<div class="node" style="--c:#a855f7;left:1390px;top:828px;width:580px;height:132px"><h3>n8n — workflow engine</h3>
+  <div class="chips" style="--cb:#faf5ff;--ct:#6b21a8;--cl:#e9d5ff"><span class="chip">ask-resume</span><span class="chip">rag-ingest</span><span class="chip">rag-ask</span><span class="chip">rag-admin</span></div>
+  <p style="margin-top:8px">Webhook → guarded prompt → LLM → JSON answer.</p></div>
+<div class="node" style="--c:#a855f7;left:1390px;top:976px;width:580px;height:88px"><h3>Ollama — local LLM runtime</h3><p><code>qwen2.5:1.5b</code> (answers) · <code>nomic-embed-text</code> (768-d vectors) · CPU</p></div>
+
+<div class="node" style="--c:#b45309;left:230px;top:1158px;width:650px;height:156px"><h3>PostgreSQL 17 — schema <code>hero</code> + database <code>n8n</code></h3>
+  <p>messages · chat_logs · content_files · modules · gallery_items · roles · permissions · staff_users · staff_sessions · audit_log · product_docs · sync_runs. Roles: owner / app / read-only / n8n_kb.</p></div>
+<div class="node" style="--c:#b45309;left:950px;top:1158px;width:500px;height:156px"><h3>pgvector — database <code>rag</code></h3>
+  <p>documents · chunks with <code>vector(768)</code>, HNSW cosine index. Powers retrieval for rag-ask.</p></div>
+<div class="node" style="--c:#b45309;left:1520px;top:1158px;width:470px;height:156px"><h3>RustFS — S3-compatible object store</h3>
+  <p>Bucket <code>documents</code>: the original PDF / TXT / MD files kept next to their vectors.</p></div>
+
+<div class="node" style="--c:#64748b;left:2064px;top:216px;width:288px;height:150px"><h3>FormSubmit.co</h3><p>Primary path for “Leave a message”: e-mail straight to the owner's inbox. The API keeps a copy.</p></div>
+<div class="node" style="--c:#64748b;left:2064px;top:760px;width:288px;height:182px"><h3>GitHub</h3><p>REST API: verifies the owner token, makes atomic commits from the back office. Raw content feeds the sync worker.</p></div>
+<div class="abs legend" style="left:2072px;top:968px;width:270px"><div style="margin:0;font-weight:700;font-size:15px;letter-spacing:.1em;color:#64748b">LEGEND</div>
+  <div><svg width="46" height="12"><line x1="2" y1="6" x2="38" y2="6" stroke="#0f172a" stroke-width="3"/><path d="M36 1 L45 6 L36 11 Z" fill="#0f172a"/></svg>Request / response</div>
+  <div><svg width="46" height="12"><line x1="2" y1="6" x2="38" y2="6" stroke="#64748b" stroke-width="3" stroke-dasharray="7 5"/><path d="M36 1 L45 6 L36 11 Z" fill="#64748b"/></svg>Async / external</div>
+  <div><span class="badge" style="position:static;min-width:28px;height:28px;font-size:14px">1</span>Numbered flow</div></div>
+
+<div class="node" style="--c:#334155;left:230px;top:1406px;width:330px;height:132px"><h3>Developer</h3><p>Claude Code on a local workstation; Docker Desktop for the cluster</p></div>
+<div class="node" style="--c:#334155;left:590px;top:1406px;width:330px;height:132px"><h3>GitHub repository</h3><p><code>hendrosaragih/hero</code> · branch <code>main</code> · monorepo (apps, services, infra, docs)</p></div>
+<div class="node" style="--c:#0e7490;left:950px;top:1406px;width:330px;height:132px"><h3>GitHub Actions</h3><p>Validate data → build version badge → deploy <b>GitHub Pages</b></p></div>
+<div class="node" style="--c:#334155;left:1310px;top:1406px;width:330px;height:132px"><h3>Jenkins</h3><p>Polls the repo, builds images, rolls out the gateway config</p></div>
+<div class="node" style="--c:#334155;left:1670px;top:1406px;width:330px;height:132px"><h3>GHCR registry</h3><p>Private container images under <code>ghcr.io</code></p></div>
+<div class="node" style="--c:#334155;left:2030px;top:1406px;width:322px;height:132px"><h3>Docker Swarm</h3><p>Manager + worker · stacks <code>platform</code> and <code>data</code> · Docker secrets</p></div>
+
+<div class="foot" style="left:24px;width:571px;--c:#0f766e"><h4><i></i>Security by design</h4><p>TLS at the edge, no inbound ports (tunnel), Docker secrets, role-based access with audit log, per-IP rate limits, visitor IPs truncated.</p></div>
+<div class="foot" style="left:619px;width:571px;--c:#4338ca"><h4><i></i>Single source of truth</h4><p>Content lives in Git. A worker mirrors it into PostgreSQL so the AI and the back office read the same data the site shows.</p></div>
+<div class="foot" style="left:1214px;width:571px;--c:#b45309"><h4><i></i>Independent modules</h4><p>Every module is its own service behind one gateway. New modules plug in with a route, a role and a database schema.</p></div>
+<div class="foot" style="left:1809px;width:567px;--c:#64748b"><h4><i></i>Next on the roadmap</h4><p>Domain + named tunnel, observability (metrics, logs), SSO, event bus, Kubernetes evaluation in 2028.</p></div>
+
+<svg id="wires" width="2400" height="1760" viewBox="0 0 2400 1760"></svg>
+<script>
+const NS='http://www.w3.org/2000/svg', svg=document.getElementById('wires');
+svg.innerHTML='<defs><marker id="ah" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#0f172a"/></marker><marker id="ad" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#64748b"/></marker></defs>';
+function path(pts,dash){const p=document.createElementNS(NS,'path');p.setAttribute('d','M'+pts.map(q=>q.join(' ')).join(' L'));p.setAttribute('fill','none');p.setAttribute('stroke',dash?'#64748b':'#0f172a');p.setAttribute('stroke-width','3');p.setAttribute('stroke-linejoin','round');if(dash)p.setAttribute('stroke-dasharray','9 6');p.setAttribute('marker-end','url(#'+(dash?'ad':'ah')+')');svg.appendChild(p)}
+function badge(n,x,y){const d=document.createElement('div');d.className='badge';d.textContent=n;d.style.left=(x-17)+'px';d.style.top=(y-17)+'px';document.body.appendChild(d)}
+function lbl(t,x,y){const d=document.createElement('div');d.className='lbl';d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d)}
+path([[440,284],[440,308],[510,308],[510,356]]);
+path([[580,284],[580,314],[1000,314],[1000,356]]);
+path([[910,284],[910,322],[1090,322],[1090,356]]);
+path([[1380,284],[1380,330],[1190,330],[1190,356]]);
+path([[330,162],[330,126],[2208,126],[2208,216]],true);
+path([[1140,488],[1140,564]]);
+path([[780,676],[780,754]]);
+path([[1290,915],[1370,915]]);
+path([[1180,754],[1180,714],[2208,714],[2208,760]],true);
+path([[560,1076],[560,1158]]);
+path([[1410,1076],[1410,1100],[840,1100],[840,1158]]);
+path([[1560,1076],[1560,1116],[1200,1116],[1200,1158]]);
+path([[1800,1076],[1800,1158]]);
+path([[560,1472],[590,1472]]);path([[920,1472],[950,1472]]);path([[1640,1472],[1670,1472]]);path([[2000,1472],[2030,1472]]);
+path([[755,1538],[755,1556],[1475,1556],[1475,1538]]);
+badge(1,510,332);badge(2,1140,526);badge(3,780,716);badge(4,1330,126);badge(5,1690,714);
+lbl('static site',348,298);lbl('HTTPS /api/*',1170,508);lbl('webhook',1292,884);
+lbl('SQL',590,1104);lbl('read-only content · vectors',1425,1120);lbl('files',1822,1104);
+lbl('verify token · commits · raw sync',1720,690);lbl('form copy (primary e-mail path)',1380,108);
+lbl('poll SCM → build → deploy',1500,1558);
+</script>
+</body></html>
