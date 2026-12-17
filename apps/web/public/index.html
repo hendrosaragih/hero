@@ -754,7 +754,7 @@
     return who === 'me'
       ? '<div class="chat-msg ml-auto max-w-[85%] whitespace-pre-line rounded-2xl rounded-br-sm bg-gradient-to-r from-cyan-500 to-indigo-500 px-3.5 py-2 text-sm text-white">' + esc(text) + '</div>'
       : '<div class="flex min-w-0 gap-2"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-cyan-500 to-indigo-500 text-white">' + icon('hero-ai', 'h-4 w-4') + '</span>'
-        + '<div class="chat-msg max-w-[85%] whitespace-pre-line rounded-2xl rounded-tl-sm border border-zinc-200 bg-white px-3.5 py-2 text-sm dark:border-zinc-700 dark:bg-card' + (who === 'err' ? ' text-rose-600 dark:text-rose-400' : '') + '">' + esc(text) + '</div></div>';
+        + '<div class="chat-msg max-w-[85%] whitespace-pre-line rounded-2xl rounded-tl-sm border border-zinc-200 bg-white px-3.5 py-2 text-sm dark:border-zinc-700 dark:bg-card' + (who === 'err' || who === 'off' ? ' text-rose-600 dark:text-rose-400' : '') + '">' + esc(text) + (who === 'off' ? '<div class="mt-1.5 text-[10px] leading-snug text-zinc-500">' + esc(t('chat_demo_note')) + '</div>' : '') + '</div></div>';
   }
   // Random per-tab session id so the owner can read each visitor's conversation as one thread (no personal data)
   function chatSession() {
@@ -777,7 +777,7 @@
       fetch(m.api.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, lang: LANG, session: chatSession() }), signal: ctrl.signal })
         .then(function (r) { if (r.status === 429) throw new Error('429'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (j) { add('bot', String(j.answer || '').trim() || t('chat_empty')); })
-        .catch(function (err) { add('err', err.message === '429' ? t('chat_slow') : t('chat_offline')); })
+        .catch(function (err) { err.message === '429' ? add('err', t('chat_slow')) : add('off', t('chat_offline')); })
         .then(function () { clearTimeout(timer); var ty = $('#chat-typing'); if (ty) ty.remove(); btn.disabled = false; input.disabled = false; input.focus(); });
     });
     input.focus();
@@ -876,8 +876,8 @@
         [T('Policy & news', 'Kebijakan & berita'), T('OJK/IDX rules, fiscal, geopolitics', 'Aturan OJK/BEI, fiskal, geopolitik')]
       ];
       var s4 = h(T('4 · Market briefing (before you enter)', '4 · Briefing pasar (sebelum masuk)'))
-        + '<div class="grid gap-2 sm:grid-cols-2">' + br.map(function (x) { return '<div class="p-2.5 ' + box + '"><div class="font-mono text-xs font-semibold">' + esc(x[0]) + '</div><div class="text-xs text-zinc-500">' + esc(x[1]) + '</div></div>'; }).join('') + '</div>'
-        + '<p class="mt-2 rounded-lg bg-zinc-50 p-2.5 text-xs text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300">' + esc(T('Summary: cautious-positive. Foreign flow improving; watch rupiah and the upcoming rate decision.', 'Ringkasan: hati-hati cenderung positif. Aliran asing membaik; pantau rupiah dan keputusan suku bunga mendatang.')) + '</p>';
+        + '<ul class="space-y-0.5 text-[11px] leading-snug text-zinc-500">' + br.map(function (x) { return '<li><span class="font-mono font-semibold text-zinc-700 dark:text-zinc-300">' + esc(x[0]) + '</span> · ' + esc(x[1]) + '</li>'; }).join('') + '</ul>'
+        + '<p class="mt-1.5 text-[11px] text-zinc-600 dark:text-zinc-300">' + esc(T('Summary: cautious-positive. Foreign flow improving; watch rupiah and the rate decision.', 'Ringkasan: hati-hati cenderung positif. Aliran asing membaik; pantau rupiah dan keputusan suku bunga.')) + '</p>';
 
       // 5. Global top 20
       var gl = [
