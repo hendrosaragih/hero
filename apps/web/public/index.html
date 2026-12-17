@@ -391,7 +391,7 @@
       drawIcons();
       reveal();
       var h = location.hash.slice(1);
-      if (h === 'kaleidoscope' || h === 'message') openModal(h === 'message' ? 'pesan' : 'kaleidoscope');
+      if (h === 'kaleidoscope' || h === 'message' || h === 'learn' || h === 'saham') openModal(h === 'message' ? 'pesan' : h);
       else { var target = h && document.getElementById(h); if (target) target.scrollIntoView(); }
     }).catch(function (e) {
       console.error(e);
@@ -467,7 +467,12 @@
     ];
     var writing = arr(p.articles).length ? card('pen-line', t('card_writing'), articles(arr(p.articles))) : '';
     // Three stacked columns; the last card of each column stretches so all columns end flush (no gaps).
-    var cols = [[cards[0], cards[1]], [cards[2], cards[3]], [cards[4], writing]].map(function (c) { return c.filter(Boolean); });
+    var T2 = function (en, id) { return LANG === 'id' ? id : en; };
+    var learnCta = card('graduation-cap', T2('Learn AI with me', 'Belajar AI bareng'),
+      '<div class="flex flex-1 flex-col"><p class="text-sm leading-6 text-zinc-600 dark:text-zinc-300">' + esc(T2('A 12-stage roadmap from Python & SQL to agentic AI and MLOps, with curated courses, docs and videos.', 'Roadmap 12 tahap dari Python & SQL sampai agentic AI dan MLOps, lengkap dengan kursus, dokumentasi, dan video pilihan.')) + '</p>'
+      + '<div class="mt-3 flex flex-wrap gap-1.5">' + ['Python', 'SQL', 'XLSX', 'ML', 'Deep Learning', 'RNN', 'LLM', 'Agentic AI', 'MLOps'].map(function (x) { return '<span class="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-1 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">' + x + '</span>'; }).join('') + '</div>'
+      + '<button type="button" data-module="learn" class="mt-auto inline-flex items-center justify-center gap-2 self-start rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:opacity-90" style="margin-top:1.25rem">' + esc(T2('Open the roadmap', 'Buka roadmap')) + icon('arrow-right', 'h-4 w-4') + '</button></div>').replace('<article class="', '<article class="flex flex-col ');
+    var cols = [[cards[0], cards[1]], [cards[2], cards[3]], [cards[4], writing, learnCta]].map(function (c) { return c.filter(Boolean); });
     $('#bento').innerHTML = cols.map(function (c, i) {
       return '<div class="flex flex-col gap-5 [&>article:last-child]:flex-1' + (i === 2 ? ' md:col-span-2 lg:col-span-1' : '') + '">' + c.join('') + '</div>';
     }).join('');
@@ -617,7 +622,7 @@
         + (m.preview === 'gallery' ? kalStrip() : '')
         + '<div class="relative mt-5 flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-500">'
         + '<span>' + esc(modMeta(m)) + '</span>'
-        + '<span class="inline-flex shrink-0 items-center gap-1 text-cyan-700 opacity-80 transition group-hover:opacity-100 dark:text-cyan-400">' + esc(t(m.preview === 'gallery' ? 'kal_open' : m.preview === 'message' ? 'cta_message' : 'preview')) + ' ' + icon('arrow-right', 'h-3.5 w-3.5') + '</span></div>'
+        + '<span class="inline-flex shrink-0 items-center gap-1 text-cyan-700 opacity-80 transition group-hover:opacity-100 dark:text-cyan-400">' + esc(t(m.preview === 'gallery' ? 'kal_open' : m.preview === 'message' ? 'cta_message' : m.preview === 'learn' ? 'cta_learn' : 'preview')) + ' ' + icon('arrow-right', 'h-3.5 w-3.5') + '</span></div>'
         + '</button>';
     }).join('');
   }
@@ -783,6 +788,110 @@
     input.focus();
   }
 
+  /* ---------- AI Learning Path (roadmap from learning.json; progress saved in localStorage) ---------- */
+  var LEARN = null, LEARN_KEY = 'hero_learn_v1';
+  function learnDone() { try { return JSON.parse(localStorage.getItem(LEARN_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function learnSave(o) { try { localStorage.setItem(LEARN_KEY, JSON.stringify(o)); } catch (e) {} }
+  function bindLearn() {
+    var root = $('#learn-root'); if (!root) return;
+    var T = function (en, id) { return LANG === 'id' ? id : en; };
+    var TYPE = { course: T('Course', 'Kursus'), docs: T('Docs', 'Docs'), video: T('Video', 'Video'), book: T('Book', 'Buku'), practice: T('Practice', 'Latihan'), article: T('Article', 'Artikel'), tool: T('Tool', 'Tool') };
+    var TCLS = {
+      course: 'border-indigo-200 bg-indigo-50 text-indigo-700 hover:border-indigo-400 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300',
+      docs: 'border-cyan-200 bg-cyan-50 text-cyan-700 hover:border-cyan-400 dark:border-cyan-500/30 dark:bg-cyan-500/10 dark:text-cyan-300',
+      video: 'border-rose-200 bg-rose-50 text-rose-700 hover:border-rose-400 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300',
+      book: 'border-amber-200 bg-amber-50 text-amber-700 hover:border-amber-400 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300',
+      practice: 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:border-emerald-400 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300',
+      article: 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-800/60 dark:text-zinc-300',
+      tool: 'border-violet-200 bg-violet-50 text-violet-700 hover:border-violet-400 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300'
+    };
+    // Tier per stage: gives the path a clear difficulty progression
+    var TIER = {
+      foundations: 0, python: 0, sql: 0, spreadsheets: 0, analytics: 1, 'data-eng': 1, ml: 1, dl: 2, llm: 2, agents: 2, mlops: 2, capstone: 3
+    };
+    var TIERS = [
+      { n: T('Foundation', 'Fondasi'), node: 'from-emerald-400 to-teal-500', chip: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' },
+      { n: T('Core', 'Inti'), node: 'from-cyan-400 to-blue-500', chip: 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-300' },
+      { n: T('Advanced', 'Lanjutan'), node: 'from-indigo-400 to-violet-500', chip: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300' },
+      { n: T('Launch', 'Peluncuran'), node: 'from-amber-400 to-orange-500', chip: 'bg-amber-500/10 text-amber-700 dark:text-amber-300' }
+    ];
+    var done = learnDone();
+    var pill = function (kind, label, url, extra) {
+      return '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium leading-none transition ' + (TCLS[kind] || TCLS.article) + '">'
+        + '<span class="text-[10px] font-semibold uppercase tracking-wide opacity-70">' + esc(TYPE[kind] || kind) + '</span>' + esc(label) + (extra || '') + icon('external-link', 'h-3 w-3 opacity-60') + '</a>';
+    };
+    function draw(j) {
+      var total = 0, stagesArr = arr(j.stages);
+      var videos = arr(j.videos).filter(function (v) { return /^https:\/\//.test(v[1] || ''); });
+      var chan = function (v, big) {
+        var idChip = v[4] === 'id' ? '<span class="rounded bg-zinc-900/80 px-1 py-px text-[9px] font-bold text-white dark:bg-white/20">ID</span>' : '';
+        return big
+          ? '<a href="' + esc(v[1]) + '" target="_blank" rel="noopener noreferrer" class="group flex items-start gap-2.5 rounded-xl border border-zinc-200 p-3 transition hover:border-rose-400/60 hover:bg-rose-500/5 dark:border-zinc-800"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400">' + icon('circle-play', 'h-4 w-4') + '</span>'
+            + '<span class="min-w-0"><span class="flex items-center gap-1.5 text-sm font-semibold">' + esc(v[0]) + idChip + '</span><span class="block text-xs leading-5 text-zinc-500 dark:text-zinc-400">' + esc(L(v[2]) || '') + '</span></span></a>'
+          : '<a href="' + esc(v[1]) + '" target="_blank" rel="noopener noreferrer" title="' + esc(L(v[2]) || '') + '" class="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-medium leading-none text-rose-700 transition hover:border-rose-400 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">' + icon('circle-play', 'h-3 w-3') + esc(v[0]) + idChip + '</a>';
+      };
+      var stages = stagesArr.map(function (s, si) {
+        var topics = arr(s.topics), tier = TIERS[TIER[s.id] != null ? TIER[s.id] : 1];
+        total += topics.length;
+        var body = topics.map(function (tp, ti) {
+          var k = s.id + ':' + ti, links = arr(tp.links).filter(function (l) { return /^https:\/\//.test(l[1] || ''); });
+          return '<li class="flex items-start gap-3"><input type="checkbox" data-k="' + esc(k) + '"' + (done[k] ? ' checked' : '') + ' aria-label="' + esc(tp.t) + '" style="color-scheme:light" class="mt-2.5 h-4 w-4 shrink-0 cursor-pointer accent-cyan-500">'
+            + '<details class="group/t min-w-0 flex-1 rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/40"><summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-3.5 py-2.5"><span class="min-w-0 text-[15px] font-semibold leading-snug">' + esc(tp.t) + '</span>'
+            + '<span class="flex shrink-0 items-center gap-2 text-xs text-zinc-500">' + (links.length ? '<span class="rounded-full bg-zinc-100 px-2 py-0.5 dark:bg-zinc-800">' + links.length + ' ' + esc(T('resources', 'sumber')) + '</span>' : '') + icon('chevron-down', 'h-4 w-4 transition group-open/t:rotate-180') + '</span></summary>'
+            + '<div class="border-t border-zinc-200 px-3.5 py-3 dark:border-zinc-800"><p class="text-sm leading-7 text-zinc-600 dark:text-zinc-300">' + esc(L(tp.d) || '') + '</p>'
+            + (links.length ? '<ul class="mt-3 flex flex-wrap gap-2">' + links.map(function (l) { return '<li>' + pill(l[2], l[0], l[1]) + '</li>'; }).join('') + '</ul>' : '')
+            + '</div></details></li>';
+        }).join('');
+        var watch = videos.filter(function (v) { return arr(v[3]).indexOf(s.id) >= 0; });
+        var watchHtml = watch.length ? '<div class="mt-3 rounded-xl border border-rose-200/70 bg-rose-50/50 p-3 dark:border-rose-500/20 dark:bg-rose-500/5"><div class="mb-2 flex items-center gap-1.5 text-xs font-semibold text-rose-700 dark:text-rose-300">' + icon('circle-play', 'h-3.5 w-3.5') + esc(T('Where to watch', 'Nonton di mana')) + '</div><div class="flex flex-wrap gap-2">' + watch.map(function (v) { return chan(v, false); }).join('') + '</div></div>' : '';
+        return '<li class="relative pl-12 sm:pl-14"><span class="absolute left-0 top-3 grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br ' + tier.node + ' text-sm font-bold text-white shadow-lg ring-4 ring-white dark:ring-card">' + (si + 1) + '</span>'
+          + '<details class="group/s rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-card"' + (si === 0 ? ' open' : '') + '><summary class="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5">'
+          + '<span class="min-w-0 flex-1"><span class="flex flex-wrap items-center gap-2"><span class="inline-flex items-center gap-2 text-base font-bold tracking-tight sm:text-lg"><span class="text-cyan-600 dark:text-cyan-300">' + icon(s.icon || 'book-open', 'h-4 w-4') + '</span>' + esc(L(s.title)) + '</span><span class="rounded-full px-2 py-0.5 text-[11px] font-semibold ' + tier.chip + '">' + esc(tier.n) + '</span></span>'
+          + '<span class="mt-0.5 block text-sm leading-6 text-zinc-500 dark:text-zinc-400">' + esc(L(s.summary) || '') + '</span></span>'
+          + '<span class="flex shrink-0 flex-col items-end gap-1 text-xs text-zinc-500"><span class="rounded-full bg-zinc-100 px-2 py-0.5 font-semibold tabular-nums dark:bg-zinc-800" data-count="' + esc(s.id) + '">0/' + topics.length + '</span><span>~' + (s.weeks || '?') + ' ' + esc(T('weeks', 'minggu')) + '</span></span>'
+          + icon('chevron-down', 'h-5 w-5 shrink-0 text-zinc-400 transition group-open/s:rotate-180') + '</summary>'
+          + '<div class="border-t border-zinc-200 p-4 dark:border-zinc-800"><ol class="space-y-2">' + body + '</ol>' + watchHtml + '</div></details></li>';
+      }).join('');
+      var weeks = stagesArr.reduce(function (a, s) { return a + (s.weeks || 0); }, 0);
+      var tile = function (n, label) { return '<div class="rounded-xl border border-zinc-200 bg-white/70 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/40"><div class="bg-gradient-to-r from-cyan-600 to-indigo-600 bg-clip-text text-2xl font-extrabold tabular-nums text-transparent dark:from-cyan-300 dark:to-indigo-400">' + n + '</div><div class="text-xs text-zinc-500">' + esc(label) + '</div></div>'; };
+      root.innerHTML = '<div class="rounded-2xl border border-zinc-200 bg-gradient-to-br from-cyan-500/5 via-transparent to-indigo-500/5 p-4 sm:p-5 dark:border-zinc-800">'
+        + '<p class="text-[15px] leading-7 text-zinc-700 dark:text-zinc-200">' + esc(L(j.intro) || '') + '</p>'
+        + '<div class="mt-4 grid grid-cols-3 gap-3">' + tile(stagesArr.length, T('stages', 'tahap')) + tile(total, T('topics', 'topik')) + tile('~' + weeks, T('weeks part-time', 'minggu paruh waktu')) + '</div>'
+        + '<div class="mt-4"><div class="mb-1.5 flex items-center justify-between text-xs font-medium text-zinc-500"><span>' + esc(T('Your progress', 'Progresmu')) + '</span><span id="learn-pct" class="tabular-nums">0%</span></div><div class="h-2 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800"><div id="learn-bar" class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 transition-all" style="width:0%"></div></div></div>'
+        + '<div class="mt-4 flex flex-wrap items-center gap-2 text-xs"><button type="button" id="learn-toggle" class="rounded-lg border border-zinc-300 px-3 py-1.5 font-medium hover:border-cyan-500/60 dark:border-zinc-700">' + esc(T('Expand all', 'Buka semua')) + '</button>'
+        + '<span class="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-500/15 to-indigo-500/15 px-3 py-1.5 font-medium text-cyan-700 dark:text-cyan-300">' + icon('hero-ai', 'h-3.5 w-3.5') + esc(T('AI mentor — coming soon', 'AI mentor — segera hadir')) + '</span>'
+        + TIERS.map(function (x) { return '<span class="rounded-full px-2.5 py-1 font-semibold ' + x.chip + '">' + esc(x.n) + '</span>'; }).join('') + '</div></div>'
+        + (videos.length ? '<details class="group/v mt-4 rounded-2xl border border-rose-200/70 bg-white dark:border-rose-500/20 dark:bg-card"><summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3"><span class="inline-flex items-center gap-2 text-base font-bold"><span class="text-rose-600 dark:text-rose-400">' + icon('circle-play', 'h-5 w-5') + '</span>' + esc(T('Video hub — where to watch', 'Pusat video — nonton di mana')) + '</span><span class="flex items-center gap-2 text-xs text-zinc-500">' + videos.length + ' ' + esc(T('channels', 'channel')) + icon('chevron-down', 'h-4 w-4 transition group-open/v:rotate-180') + '</span></summary>'
+            + '<div class="grid gap-2 border-t border-rose-200/70 p-4 sm:grid-cols-2 dark:border-rose-500/20">' + videos.map(function (v) { return chan(v, true); }).join('') + '</div></details>' : '')
+        + '<ol class="relative mt-5 space-y-4 before:absolute before:bottom-6 before:left-[17px] before:top-6 before:w-0.5 before:bg-gradient-to-b before:from-emerald-400 before:via-cyan-400 before:to-amber-400 before:opacity-40 sm:before:left-[17px]">' + stages + '</ol>'
+        + '<p class="mt-5 text-xs text-zinc-500">' + esc(T('Links go to external sites. Progress is stored only in this browser.', 'Link mengarah ke situs eksternal. Progres hanya tersimpan di browser ini.')) + '</p>';
+      function refresh() {
+        var n = 0;
+        stagesArr.forEach(function (s) {
+          var c = 0; arr(s.topics).forEach(function (_, ti) { if (done[s.id + ':' + ti]) c++; });
+          n += c; var el = root.querySelector('[data-count="' + s.id + '"]'); if (el) el.textContent = c + '/' + arr(s.topics).length;
+        });
+        var pct = total ? Math.round(n / total * 100) : 0;
+        $('#learn-pct').textContent = pct + '% (' + n + '/' + total + ')'; $('#learn-bar').style.width = pct + '%';
+      }
+      root.addEventListener('change', function (e) {
+        var k = e.target && e.target.getAttribute && e.target.getAttribute('data-k'); if (!k) return;
+        if (e.target.checked) done[k] = 1; else delete done[k];
+        learnSave(done); refresh();
+      });
+      var tg = $('#learn-toggle');
+      tg.addEventListener('click', function () {
+        var all = root.querySelectorAll('ol > li > details'), anyClosed = Array.prototype.some.call(all, function (d) { return !d.open; });
+        Array.prototype.forEach.call(all, function (d) { d.open = anyClosed; });
+        tg.textContent = anyClosed ? T('Collapse all', 'Tutup semua') : T('Expand all', 'Buka semua');
+      });
+      refresh(); drawIcons();
+    }
+    if (LEARN) return draw(LEARN);
+    getJSON('learning.json').then(function (j) { LEARN = j; draw(j); })
+      .catch(function () { root.innerHTML = '<p class="text-sm text-rose-600 dark:text-rose-400">' + esc(T('Could not load the roadmap. Please try again later.', 'Roadmap tidak bisa dimuat. Coba lagi nanti.')) + '</p>'; });
+  }
+
   var PREVIEW = {
     profile: function (m) {
       return '<div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 text-sm text-emerald-700 dark:text-emerald-300"><span class="inline-flex items-center gap-2 font-medium">' + icon('circle-check', 'h-4 w-4') + esc(t('viewing')) + '</span></div>' + features(m);
@@ -799,6 +908,7 @@
         + '</div>' + mockNote() + features(m);
     },
     message: function (m) { return messageForm(m); },
+    learn: function () { return '<div id="learn-root" class="text-sm text-zinc-500">' + esc(t('loading') || 'Loading…') + '</div>'; },
     gallery: function () { return galleryView(); },
     stocks: function (m) {
       // Front-end mock (planned module): all tickers/figures are illustrative. English + Indonesian, others fall back to English.
@@ -941,15 +1051,16 @@
 
   var lastFocus = null, openId = null;
   function fillModal(m) {
-    var dlg = $('#modal'), wide = m.preview === 'gallery', midWide = m.preview === 'stocks', chat = m.preview === 'chat' && m.api && /^https?:\/\//.test(m.api.endpoint || '');
+    var dlg = $('#modal'), wide = m.preview === 'gallery', midWide = m.preview === 'stocks', lw = m.preview === 'learn', chat = m.preview === 'chat' && m.api && /^https?:\/\//.test(m.api.endpoint || '');
     dlg.classList.toggle('chat-dlg', !!chat);
-    dlg.classList.toggle('max-w-lg', !wide && !chat && !midWide); dlg.classList.toggle('max-w-5xl', wide); dlg.classList.toggle('max-w-3xl', midWide);
+    dlg.classList.toggle('max-w-lg', !wide && !chat && !midWide && !lw); dlg.classList.toggle('max-w-5xl', wide); dlg.classList.toggle('max-w-3xl', midWide); dlg.classList.toggle('max-w-4xl', lw);
     $('#modal-icon').innerHTML = icon(m.icon || 'box', 'h-5 w-5');
     $('#modal-title').textContent = L(m.name);
     $('#modal-meta').textContent = t('status_' + statusKey(m)) + (modMeta(m) ? ' · ' + modMeta(m) : '');
     $('#modal-body').innerHTML = (PREVIEW[m.preview] || features)(m);
     if (m.preview === 'message') bindMessageForm(m);
     if (m.preview === 'chat') bindChat(m);
+    if (m.preview === 'learn') bindLearn();
     drawIcons();
   }
   function openModal(id) {

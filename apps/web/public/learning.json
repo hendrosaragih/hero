@@ -1,0 +1,1946 @@
+{
+  "updated": "2026-12-17",
+  "intro": {
+    "en": "A step-by-step path from zero to expert in AI and Data & Analytics. Open a stage, tick topics as you finish them, and follow the links to the best material. Progress is saved in this browser.",
+    "id": "Jalur belajar bertahap dari nol sampai expert di AI dan Data & Analytics. Buka tiap tahap, centang topik yang sudah selesai, dan ikuti link ke materi terbaik. Progres tersimpan di browser ini."
+  },
+  "stages": [
+    {
+      "id": "foundations",
+      "icon": "terminal",
+      "weeks": 3,
+      "title": {
+        "en": "Foundations & tooling",
+        "id": "Fondasi & tooling"
+      },
+      "summary": {
+        "en": "The working habits and math you will use in every later stage.",
+        "id": "Kebiasaan kerja dan matematika yang dipakai di semua tahap berikutnya."
+      },
+      "topics": [
+        {
+          "t": "Command line & Linux basics",
+          "d": {
+            "en": "Navigate files, pipes, permissions, SSH and shell scripting.",
+            "id": "Navigasi file, pipe, permission, SSH, dan shell scripting."
+          },
+          "links": [
+            [
+              "The Missing Semester (MIT)",
+              "https://missing.csail.mit.edu/",
+              "course"
+            ],
+            [
+              "Linux Journey",
+              "https://linuxjourney.com/",
+              "practice"
+            ]
+          ]
+        },
+        {
+          "t": "Git & GitHub",
+          "d": {
+            "en": "Commits, branches, pull requests and collaborating on code.",
+            "id": "Commit, branch, pull request, dan kolaborasi kode."
+          },
+          "links": [
+            [
+              "Pro Git (book)",
+              "https://git-scm.com/book/en/v2",
+              "book"
+            ],
+            [
+              "Learn Git Branching",
+              "https://learngitbranching.js.org/",
+              "practice"
+            ]
+          ]
+        },
+        {
+          "t": "Linear algebra & calculus for ML",
+          "d": {
+            "en": "Vectors, matrices, derivatives and gradients — the language of neural networks.",
+            "id": "Vektor, matriks, turunan, dan gradien — bahasa dasar neural network."
+          },
+          "links": [
+            [
+              "3Blue1Brown: Linear algebra",
+              "https://www.3blue1brown.com/topics/linear-algebra",
+              "video"
+            ],
+            [
+              "3Blue1Brown: Calculus",
+              "https://www.3blue1brown.com/topics/calculus",
+              "video"
+            ],
+            [
+              "Khan Academy: Multivariable calculus",
+              "https://www.khanacademy.org/math/multivariable-calculus",
+              "course"
+            ]
+          ]
+        },
+        {
+          "t": "Probability & statistics",
+          "d": {
+            "en": "Distributions, expectation, hypothesis tests, confidence intervals, Bayes rule.",
+            "id": "Distribusi, ekspektasi, uji hipotesis, interval kepercayaan, aturan Bayes."
+          },
+          "links": [
+            [
+              "Khan Academy: Statistics & probability",
+              "https://www.khanacademy.org/math/statistics-probability",
+              "course"
+            ],
+            [
+              "StatQuest",
+              "https://statquest.org/",
+              "video"
+            ],
+            [
+              "Think Stats (book)",
+              "https://greenteapress.com/wp/think-stats-2e/",
+              "book"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "icon": "code",
+      "weeks": 4,
+      "title": {
+        "en": "Python fundamentals",
+        "id": "Dasar Python"
+      },
+      "summary": {
+        "en": "The main language of data and AI. Aim to write clean, tested scripts.",
+        "id": "Bahasa utama data dan AI. Targetnya bisa menulis skrip yang rapi dan teruji."
+      },
+      "topics": [
+        {
+          "t": "Syntax, data types & control flow",
+          "d": {
+            "en": "Variables, lists, dicts, loops, conditionals, comprehensions.",
+            "id": "Variabel, list, dict, loop, kondisi, comprehension."
+          },
+          "links": [
+            [
+              "Python Tutorial (official)",
+              "https://docs.python.org/3/tutorial/",
+              "docs"
+            ],
+            [
+              "W3Schools Python",
+              "https://www.w3schools.com/python/",
+              "course"
+            ],
+            [
+              "CS50P (Harvard)",
+              "https://cs50.harvard.edu/python/",
+              "course"
+            ]
+          ]
+        },
+        {
+          "t": "Functions, modules & OOP",
+          "d": {
+            "en": "Reusable code, classes, inheritance, error handling.",
+            "id": "Kode yang bisa dipakai ulang, class, inheritance, penanganan error."
+          },
+          "links": [
+            [
+              "Real Python: OOP",
+              "https://realpython.com/python3-object-oriented-programming/",
+              "article"
+            ]
+          ]
+        },
+        {
+          "t": "Files, JSON & web APIs",
+          "d": {
+            "en": "Read/write files, parse JSON, call REST APIs with requests.",
+            "id": "Baca/tulis file, parsing JSON, memanggil REST API dengan requests."
+          },
+          "links": [
+            [
+              "Requests documentation",
+              "https://requests.readthedocs.io/",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Virtual environments & packaging",
+          "d": {
+            "en": "venv, pip, dependencies — keep every project reproducible.",
+            "id": "venv, pip, dependensi — buat setiap proyek bisa direproduksi."
+          },
+          "links": [
+            [
+              "venv tutorial",
+              "https://docs.python.org/3/tutorial/venv.html",
+              "docs"
+            ],
+            [
+              "Python Packaging Guide",
+              "https://packaging.python.org/",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Testing & type hints",
+          "d": {
+            "en": "pytest, assertions, typing — the habit that separates juniors from seniors.",
+            "id": "pytest, assertion, typing — kebiasaan yang membedakan junior dan senior."
+          },
+          "links": [
+            [
+              "pytest docs",
+              "https://docs.pytest.org/",
+              "docs"
+            ],
+            [
+              "typing module",
+              "https://docs.python.org/3/library/typing.html",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Practice problems",
+          "d": {
+            "en": "Solve small problems daily until syntax feels automatic.",
+            "id": "Kerjakan soal kecil tiap hari sampai sintaks terasa otomatis."
+          },
+          "links": [
+            [
+              "Exercism Python track",
+              "https://exercism.org/tracks/python",
+              "practice"
+            ],
+            [
+              "Dicoding Academy (Bahasa Indonesia)",
+              "https://www.dicoding.com/academies",
+              "course"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql",
+      "icon": "database",
+      "weeks": 3,
+      "title": {
+        "en": "SQL & databases",
+        "id": "SQL & database"
+      },
+      "summary": {
+        "en": "Where most business data lives. Every analyst and ML engineer needs it.",
+        "id": "Tempat sebagian besar data bisnis tersimpan. Wajib untuk analis maupun ML engineer."
+      },
+      "topics": [
+        {
+          "t": "SELECT, filtering & JOINs",
+          "d": {
+            "en": "Read data, filter, sort, combine tables.",
+            "id": "Membaca data, filter, urutkan, gabungkan tabel."
+          },
+          "links": [
+            [
+              "W3Schools SQL",
+              "https://www.w3schools.com/sql/",
+              "course"
+            ],
+            [
+              "SQLBolt",
+              "https://sqlbolt.com/",
+              "practice"
+            ]
+          ]
+        },
+        {
+          "t": "Aggregations & window functions",
+          "d": {
+            "en": "GROUP BY, HAVING, ranking, running totals, moving averages.",
+            "id": "GROUP BY, HAVING, ranking, running total, moving average."
+          },
+          "links": [
+            [
+              "PostgreSQL: Window functions",
+              "https://www.postgresql.org/docs/current/tutorial-window.html",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "CTEs, subqueries & query tuning",
+          "d": {
+            "en": "Write readable multi-step queries; read EXPLAIN plans; use indexes.",
+            "id": "Menulis query multi-langkah yang terbaca; membaca EXPLAIN; memakai index."
+          },
+          "links": [
+            [
+              "PostgreSQL: WITH queries",
+              "https://www.postgresql.org/docs/current/queries-with.html",
+              "docs"
+            ],
+            [
+              "Use The Index, Luke",
+              "https://use-the-index-luke.com/",
+              "book"
+            ]
+          ]
+        },
+        {
+          "t": "Data modeling",
+          "d": {
+            "en": "Normalization, keys, star schema, facts vs dimensions.",
+            "id": "Normalisasi, key, star schema, fact vs dimension."
+          },
+          "links": [
+            [
+              "Star schema (overview)",
+              "https://en.wikipedia.org/wiki/Star_schema",
+              "article"
+            ]
+          ]
+        },
+        {
+          "t": "Practice on real schemas",
+          "d": {
+            "en": "Drill with realistic datasets and interview-style questions.",
+            "id": "Latihan dengan dataset realistis dan soal gaya interview."
+          },
+          "links": [
+            [
+              "PG Exercises",
+              "https://pgexercises.com/",
+              "practice"
+            ],
+            [
+              "SQLZoo",
+              "https://sqlzoo.net/",
+              "practice"
+            ],
+            [
+              "LeetCode SQL 50",
+              "https://leetcode.com/studyplan/top-sql-50/",
+              "practice"
+            ]
+          ]
+        },
+        {
+          "t": "NoSQL & vector databases (intro)",
+          "d": {
+            "en": "Documents, key-value stores, and pgvector for embeddings.",
+            "id": "Document store, key-value, dan pgvector untuk embedding."
+          },
+          "links": [
+            [
+              "MongoDB University",
+              "https://learn.mongodb.com/",
+              "course"
+            ],
+            [
+              "pgvector",
+              "https://github.com/pgvector/pgvector",
+              "docs"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spreadsheets",
+      "icon": "table",
+      "weeks": 2,
+      "title": {
+        "en": "Spreadsheets (XLSX)",
+        "id": "Spreadsheet (XLSX)"
+      },
+      "summary": {
+        "en": "Still the most common analytics tool in companies. Fast for exploration and reporting.",
+        "id": "Masih alat analitik paling umum di perusahaan. Cepat untuk eksplorasi dan pelaporan."
+      },
+      "topics": [
+        {
+          "t": "Excel essentials & formulas",
+          "d": {
+            "en": "Cell references, SUMIFS, IF, text and date functions.",
+            "id": "Referensi sel, SUMIFS, IF, fungsi teks dan tanggal."
+          },
+          "links": [
+            [
+              "W3Schools Excel",
+              "https://www.w3schools.com/excel/",
+              "course"
+            ],
+            [
+              "Exceljet",
+              "https://exceljet.net/",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Lookups: XLOOKUP & INDEX/MATCH",
+          "d": {
+            "en": "Join data across sheets reliably.",
+            "id": "Menggabungkan data antar sheet dengan andal."
+          },
+          "links": [
+            [
+              "XLOOKUP guide",
+              "https://exceljet.net/functions/xlookup-function",
+              "article"
+            ]
+          ]
+        },
+        {
+          "t": "Pivot tables & charts",
+          "d": {
+            "en": "Summarize thousands of rows in seconds and build clear charts.",
+            "id": "Meringkas ribuan baris dalam hitungan detik dan membuat grafik yang jelas."
+          },
+          "links": [
+            [
+              "Pivot table guide",
+              "https://exceljet.net/pivot-tables",
+              "article"
+            ]
+          ]
+        },
+        {
+          "t": "Power Query & Power Pivot",
+          "d": {
+            "en": "Repeatable data cleaning and a data model inside Excel.",
+            "id": "Pembersihan data yang bisa diulang dan data model di dalam Excel."
+          },
+          "links": [
+            [
+              "Power Query docs",
+              "https://learn.microsoft.com/en-us/power-query/",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Automate XLSX with Python",
+          "d": {
+            "en": "Read and write Excel files with pandas and openpyxl.",
+            "id": "Membaca dan menulis file Excel dengan pandas dan openpyxl."
+          },
+          "links": [
+            [
+              "pandas.read_excel",
+              "https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html",
+              "docs"
+            ],
+            [
+              "openpyxl",
+              "https://openpyxl.readthedocs.io/",
+              "docs"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analytics",
+      "icon": "bar-chart-3",
+      "weeks": 5,
+      "title": {
+        "en": "Data analysis & visualization",
+        "id": "Analisis data & visualisasi"
+      },
+      "summary": {
+        "en": "Turn raw data into answers and stories decision-makers trust.",
+        "id": "Mengubah data mentah menjadi jawaban dan cerita yang dipercaya pengambil keputusan."
+      },
+      "topics": [
+        {
+          "t": "NumPy & pandas",
+          "d": {
+            "en": "Vectorized computing, DataFrames, groupby, merge, reshape.",
+            "id": "Komputasi vektor, DataFrame, groupby, merge, reshape."
+          },
+          "links": [
+            [
+              "NumPy: Learn",
+              "https://numpy.org/learn/",
+              "docs"
+            ],
+            [
+              "pandas: 10 minutes",
+              "https://pandas.pydata.org/docs/user_guide/10min.html",
+              "docs"
+            ],
+            [
+              "Kaggle Learn: Pandas",
+              "https://www.kaggle.com/learn/pandas",
+              "course"
+            ]
+          ]
+        },
+        {
+          "t": "Data cleaning & EDA",
+          "d": {
+            "en": "Missing values, outliers, duplicates, distributions, correlations.",
+            "id": "Nilai hilang, outlier, duplikat, distribusi, korelasi."
+          },
+          "links": [
+            [
+              "Kaggle Learn: Data Cleaning",
+              "https://www.kaggle.com/learn/data-cleaning",
+              "course"
+            ]
+          ]
+        },
+        {
+          "t": "Visualization with matplotlib & seaborn",
+          "d": {
+            "en": "Choose the right chart and make it readable.",
+            "id": "Memilih grafik yang tepat dan membuatnya mudah dibaca."
+          },
+          "links": [
+            [
+              "Matplotlib tutorials",
+              "https://matplotlib.org/stable/tutorials/index.html",
+              "docs"
+            ],
+            [
+              "Seaborn tutorial",
+              "https://seaborn.pydata.org/tutorial.html",
+              "docs"
+            ],
+            [
+              "Kaggle Learn: Data Visualization",
+              "https://www.kaggle.com/learn/data-visualization",
+              "course"
+            ]
+          ]
+        },
+        {
+          "t": "BI dashboards",
+          "d": {
+            "en": "Power BI or Metabase: build dashboards business users can self-serve.",
+            "id": "Power BI atau Metabase: bangun dashboard yang bisa dipakai mandiri oleh pengguna bisnis."
+          },
+          "links": [
+            [
+              "Power BI docs",
+              "https://learn.microsoft.com/en-us/power-bi/",
+              "docs"
+            ],
+            [
+              "Metabase Learn",
+              "https://www.metabase.com/learn/",
+              "course"
+            ]
+          ]
+        },
+        {
+          "t": "Statistical inference & A/B testing",
+          "d": {
+            "en": "Significance, power, sample size, and avoiding common experiment mistakes.",
+            "id": "Signifikansi, power, ukuran sampel, dan menghindari kesalahan umum eksperimen."
+          },
+          "links": [
+            [
+              "Khan Academy: Significance tests",
+              "https://www.khanacademy.org/math/statistics-probability/significance-tests-one-sample",
+              "course"
+            ],
+            [
+              "Trustworthy Online Controlled Experiments",
+              "https://experimentguide.com/",
+              "book"
+            ]
+          ]
+        },
+        {
+          "t": "Data storytelling",
+          "d": {
+            "en": "Frame the question, show the insight, recommend an action.",
+            "id": "Rumuskan pertanyaan, tunjukkan insight, rekomendasikan tindakan."
+          },
+          "links": [
+            [
+              "Storytelling with Data",
+              "https://www.storytellingwithdata.com/",
+              "article"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-eng",
+      "icon": "workflow",
+      "weeks": 5,
+      "title": {
+        "en": "Data engineering basics",
+        "id": "Dasar data engineering"
+      },
+      "summary": {
+        "en": "Move, transform and store data reliably so analytics and models have something trustworthy to use.",
+        "id": "Memindahkan, mengolah, dan menyimpan data secara andal agar analitik dan model punya bahan yang bisa dipercaya."
+      },
+      "topics": [
+        {
+          "t": "ETL vs ELT & pipelines",
+          "d": {
+            "en": "Batch pipelines end to end, from source to warehouse.",
+            "id": "Pipeline batch dari sumber sampai warehouse."
+          },
+          "links": [
+            [
+              "Data Engineering Zoomcamp",
+              "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+              "course"
+            ]
+          ]
+        },
+        {
+          "t": "Workflow orchestration",
+          "d": {
+            "en": "Schedule, retry and monitor jobs with Airflow; automate with n8n.",
+            "id": "Menjadwalkan, retry, dan memantau job dengan Airflow; otomasi dengan n8n."
+          },
+          "links": [
+            [
+              "Airflow tutorial",
+              "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/index.html",
+              "docs"
+            ],
+            [
+              "n8n docs",
+              "https://docs.n8n.io/",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Transformations with dbt",
+          "d": {
+            "en": "Version-controlled SQL models, tests and documentation.",
+            "id": "Model SQL dengan version control, test, dan dokumentasi."
+          },
+          "links": [
+            [
+              "dbt introduction",
+              "https://docs.getdbt.com/docs/introduction",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Warehouses & analytical engines",
+          "d": {
+            "en": "Columnar storage, BigQuery, and DuckDB for fast local analytics.",
+            "id": "Penyimpanan kolumnar, BigQuery, dan DuckDB untuk analitik lokal yang cepat."
+          },
+          "links": [
+            [
+              "BigQuery docs",
+              "https://cloud.google.com/bigquery/docs/introduction",
+              "docs"
+            ],
+            [
+              "DuckDB docs",
+              "https://duckdb.org/docs/",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Big data & streaming (intro)",
+          "d": {
+            "en": "Spark for large batch jobs, Kafka for event streams.",
+            "id": "Spark untuk job batch besar, Kafka untuk event stream."
+          },
+          "links": [
+            [
+              "Spark SQL getting started",
+              "https://spark.apache.org/docs/latest/sql-getting-started.html",
+              "docs"
+            ],
+            [
+              "Kafka 101 (Confluent)",
+              "https://developer.confluent.io/courses/apache-kafka/events/",
+              "course"
+            ]
+          ]
+        },
+        {
+          "t": "Data quality & testing",
+          "d": {
+            "en": "Validate schemas, freshness and constraints before bad data spreads.",
+            "id": "Validasi skema, kesegaran, dan constraint sebelum data buruk menyebar."
+          },
+          "links": [
+            [
+              "Great Expectations",
+              "https://docs.greatexpectations.io/",
+              "docs"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml",
+      "icon": "brain",
+      "weeks": 8,
+      "title": {
+        "en": "Machine learning",
+        "id": "Machine learning"
+      },
+      "summary": {
+        "en": "Classical ML: still the best tool for most tabular business problems.",
+        "id": "ML klasik: masih alat terbaik untuk kebanyakan masalah bisnis berbentuk tabel."
+      },
+      "topics": [
+        {
+          "t": "ML workflow & problem framing",
+          "d": {
+            "en": "From business question to metric, baseline, model and iteration.",
+            "id": "Dari pertanyaan bisnis ke metrik, baseline, model, dan iterasi."
+          },
+          "links": [
+            [
+              "Google ML Crash Course",
+              "https://developers.google.com/machine-learning/crash-course",
+              "course"
+            ],
+            [
+              "Kaggle Learn: Intro to ML",
+              "https://www.kaggle.com/learn/intro-to-machine-learning",
+              "course"
+            ]
+          ]
+        },
+        {
+          "t": "Supervised learning: regression",
+          "d": {
+            "en": "Linear and logistic regression, regularization (Ridge/Lasso), loss functions.",
+            "id": "Regresi linear dan logistik, regularisasi (Ridge/Lasso), fungsi loss."
+          },
+          "links": [
+            [
+              "scikit-learn: Linear models",
+              "https://scikit-learn.org/stable/modules/linear_model.html",
+              "docs"
+            ],
+            [
+              "ML Specialization (Andrew Ng)",
+              "https://www.coursera.org/specializations/machine-learning-introduction",
+              "course"
+            ]
+          ]
+        },
+        {
+          "t": "Supervised learning: trees & ensembles",
+          "d": {
+            "en": "Decision trees, random forest, gradient boosting (XGBoost, LightGBM).",
+            "id": "Decision tree, random forest, gradient boosting (XGBoost, LightGBM)."
+          },
+          "links": [
+            [
+              "scikit-learn: Ensembles",
+              "https://scikit-learn.org/stable/modules/ensemble.html",
+              "docs"
+            ],
+            [
+              "XGBoost tutorial",
+              "https://xgboost.readthedocs.io/en/stable/tutorials/model.html",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Supervised learning: other classics",
+          "d": {
+            "en": "k-NN, SVM, Naive Bayes — when each one makes sense.",
+            "id": "k-NN, SVM, Naive Bayes — kapan masing-masing masuk akal."
+          },
+          "links": [
+            [
+              "scikit-learn: Supervised learning",
+              "https://scikit-learn.org/stable/supervised_learning.html",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Model evaluation & overfitting",
+          "d": {
+            "en": "Train/validation/test splits, cross-validation, precision/recall, ROC-AUC, bias–variance.",
+            "id": "Split train/validation/test, cross-validation, precision/recall, ROC-AUC, bias–variance."
+          },
+          "links": [
+            [
+              "scikit-learn: Model evaluation",
+              "https://scikit-learn.org/stable/modules/model_evaluation.html",
+              "docs"
+            ],
+            [
+              "Bias–variance (visual)",
+              "https://mlu-explain.github.io/bias-variance/",
+              "article"
+            ]
+          ]
+        },
+        {
+          "t": "Feature engineering & preprocessing",
+          "d": {
+            "en": "Encoding, scaling, imputation, pipelines without data leakage.",
+            "id": "Encoding, scaling, imputasi, pipeline tanpa data leakage."
+          },
+          "links": [
+            [
+              "Kaggle Learn: Feature Engineering",
+              "https://www.kaggle.com/learn/feature-engineering",
+              "course"
+            ],
+            [
+              "scikit-learn: Preprocessing",
+              "https://scikit-learn.org/stable/modules/preprocessing.html",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Unsupervised learning",
+          "d": {
+            "en": "Clustering (k-means, DBSCAN), PCA and dimensionality reduction.",
+            "id": "Clustering (k-means, DBSCAN), PCA, dan reduksi dimensi."
+          },
+          "links": [
+            [
+              "scikit-learn: Clustering",
+              "https://scikit-learn.org/stable/modules/clustering.html",
+              "docs"
+            ],
+            [
+              "scikit-learn: Decomposition",
+              "https://scikit-learn.org/stable/modules/decomposition.html",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Time series & forecasting",
+          "d": {
+            "en": "Trend, seasonality, ARIMA/ETS, and ML-based forecasting.",
+            "id": "Tren, musiman, ARIMA/ETS, dan forecasting berbasis ML."
+          },
+          "links": [
+            [
+              "Forecasting: Principles and Practice",
+              "https://otexts.com/fpp3/",
+              "book"
+            ]
+          ]
+        },
+        {
+          "t": "Anomaly detection & recommenders",
+          "d": {
+            "en": "Outlier detection and the basics of collaborative filtering.",
+            "id": "Deteksi outlier dan dasar collaborative filtering."
+          },
+          "links": [
+            [
+              "scikit-learn: Outlier detection",
+              "https://scikit-learn.org/stable/modules/outlier_detection.html",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Interpretability & fairness",
+          "d": {
+            "en": "Explain predictions with SHAP; check for bias before shipping.",
+            "id": "Menjelaskan prediksi dengan SHAP; cek bias sebelum rilis."
+          },
+          "links": [
+            [
+              "Interpretable ML (book)",
+              "https://christophm.github.io/interpretable-ml-book/",
+              "book"
+            ],
+            [
+              "SHAP docs",
+              "https://shap.readthedocs.io/",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Practice with real competitions",
+          "d": {
+            "en": "Apply everything on Kaggle-style problems and read top solutions.",
+            "id": "Terapkan semuanya pada soal ala Kaggle dan pelajari solusi terbaik."
+          },
+          "links": [
+            [
+              "Kaggle Competitions",
+              "https://www.kaggle.com/competitions",
+              "practice"
+            ],
+            [
+              "Hands-On ML (code)",
+              "https://github.com/ageron/handson-ml3",
+              "book"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dl",
+      "icon": "network",
+      "weeks": 8,
+      "title": {
+        "en": "Deep learning",
+        "id": "Deep learning"
+      },
+      "summary": {
+        "en": "Neural networks from first principles to transformers.",
+        "id": "Neural network dari prinsip dasar sampai transformer."
+      },
+      "topics": [
+        {
+          "t": "Neural networks & backpropagation",
+          "d": {
+            "en": "Neurons, layers, activation functions, loss, gradient descent, backprop by hand.",
+            "id": "Neuron, layer, fungsi aktivasi, loss, gradient descent, backprop secara manual."
+          },
+          "links": [
+            [
+              "3Blue1Brown: Neural networks",
+              "https://www.3blue1brown.com/topics/neural-networks",
+              "video"
+            ],
+            [
+              "Karpathy: Zero to Hero",
+              "https://karpathy.ai/zero-to-hero.html",
+              "video"
+            ]
+          ]
+        },
+        {
+          "t": "PyTorch fundamentals",
+          "d": {
+            "en": "Tensors, autograd, datasets, training loops, GPUs.",
+            "id": "Tensor, autograd, dataset, training loop, GPU."
+          },
+          "links": [
+            [
+              "PyTorch: Learn the basics",
+              "https://pytorch.org/tutorials/beginner/basics/intro.html",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Training in practice",
+          "d": {
+            "en": "Optimizers (SGD, Adam), learning rate, batch norm, dropout, debugging training.",
+            "id": "Optimizer (SGD, Adam), learning rate, batch norm, dropout, debugging training."
+          },
+          "links": [
+            [
+              "Deep Learning Specialization",
+              "https://www.deeplearning.ai/courses/deep-learning-specialization/",
+              "course"
+            ],
+            [
+              "A Recipe for Training Neural Networks",
+              "https://karpathy.github.io/2019/04/25/recipe/",
+              "article"
+            ]
+          ]
+        },
+        {
+          "t": "CNN — computer vision",
+          "d": {
+            "en": "Convolutions, pooling, ResNet, image classification and detection.",
+            "id": "Konvolusi, pooling, ResNet, klasifikasi dan deteksi gambar."
+          },
+          "links": [
+            [
+              "CS231n notes (Stanford)",
+              "https://cs231n.github.io/",
+              "course"
+            ]
+          ]
+        },
+        {
+          "t": "RNN, LSTM & GRU — sequences",
+          "d": {
+            "en": "Why recurrence, vanishing gradients, gates, and how LSTM/GRU fix them.",
+            "id": "Kenapa recurrence, vanishing gradient, gate, dan bagaimana LSTM/GRU memperbaikinya."
+          },
+          "links": [
+            [
+              "Understanding LSTMs (Colah)",
+              "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
+              "article"
+            ],
+            [
+              "Unreasonable Effectiveness of RNNs",
+              "https://karpathy.github.io/2015/05/21/rnn-effectiveness/",
+              "article"
+            ],
+            [
+              "Dive into Deep Learning: RNN",
+              "https://d2l.ai/chapter_recurrent-neural-networks/index.html",
+              "book"
+            ]
+          ]
+        },
+        {
+          "t": "Embeddings & representation learning",
+          "d": {
+            "en": "Word2vec, vector spaces, similarity — the base of modern search and RAG.",
+            "id": "Word2vec, ruang vektor, similarity — dasar pencarian modern dan RAG."
+          },
+          "links": [
+            [
+              "Illustrated Word2vec",
+              "https://jalammar.github.io/illustrated-word2vec/",
+              "article"
+            ]
+          ]
+        },
+        {
+          "t": "Attention & Transformers",
+          "d": {
+            "en": "Self-attention, positional encoding, encoder/decoder — the architecture behind LLMs.",
+            "id": "Self-attention, positional encoding, encoder/decoder — arsitektur di balik LLM."
+          },
+          "links": [
+            [
+              "The Illustrated Transformer",
+              "https://jalammar.github.io/illustrated-transformer/",
+              "article"
+            ],
+            [
+              "Attention Is All You Need",
+              "https://arxiv.org/abs/1706.03762",
+              "article"
+            ],
+            [
+              "Let's build GPT (Karpathy)",
+              "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+              "video"
+            ]
+          ]
+        },
+        {
+          "t": "Generative models",
+          "d": {
+            "en": "Autoencoders, GANs and diffusion models.",
+            "id": "Autoencoder, GAN, dan model diffusion."
+          },
+          "links": [
+            [
+              "Hugging Face Diffusion Course",
+              "https://huggingface.co/learn/diffusion-course/unit0/1",
+              "course"
+            ]
+          ]
+        },
+        {
+          "t": "Transfer learning with pretrained models",
+          "d": {
+            "en": "Reuse pretrained networks; fine-tune on your own data.",
+            "id": "Memakai ulang model pretrained; fine-tune dengan data sendiri."
+          },
+          "links": [
+            [
+              "fast.ai Practical Deep Learning",
+              "https://course.fast.ai/",
+              "course"
+            ],
+            [
+              "Dive into Deep Learning",
+              "https://d2l.ai/",
+              "book"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llm",
+      "icon": "sparkles",
+      "weeks": 6,
+      "title": {
+        "en": "LLMs & generative AI",
+        "id": "LLM & generative AI"
+      },
+      "summary": {
+        "en": "Build real applications on top of large language models.",
+        "id": "Membangun aplikasi nyata di atas large language model."
+      },
+      "topics": [
+        {
+          "t": "How LLMs work",
+          "d": {
+            "en": "Tokens, pretraining, instruction tuning, context windows, sampling, hallucination.",
+            "id": "Token, pretraining, instruction tuning, context window, sampling, halusinasi."
+          },
+          "links": [
+            [
+              "Intro to LLMs (Karpathy)",
+              "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+              "video"
+            ],
+            [
+              "Hugging Face LLM Course",
+              "https://huggingface.co/learn/llm-course",
+              "course"
+            ]
+          ]
+        },
+        {
+          "t": "Prompt engineering",
+          "d": {
+            "en": "Clear instructions, examples, structure, and iterating with tests.",
+            "id": "Instruksi jelas, contoh, struktur, dan iterasi dengan pengujian."
+          },
+          "links": [
+            [
+              "Prompting Guide",
+              "https://www.promptingguide.ai/",
+              "docs"
+            ],
+            [
+              "Claude prompt engineering",
+              "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Using LLM APIs",
+          "d": {
+            "en": "Messages, structured output, streaming, cost and rate limits.",
+            "id": "Messages, structured output, streaming, biaya, dan rate limit."
+          },
+          "links": [
+            [
+              "Claude API getting started",
+              "https://docs.anthropic.com/en/api/getting-started",
+              "docs"
+            ],
+            [
+              "OpenAI API docs",
+              "https://platform.openai.com/docs",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Embeddings & vector search",
+          "d": {
+            "en": "Turn text into vectors and search by meaning (pgvector, HNSW).",
+            "id": "Mengubah teks menjadi vektor dan mencari berdasarkan makna (pgvector, HNSW)."
+          },
+          "links": [
+            [
+              "What is a vector database? (Pinecone)",
+              "https://www.pinecone.io/learn/vector-database/",
+              "article"
+            ],
+            [
+              "pgvector",
+              "https://github.com/pgvector/pgvector",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "RAG: retrieval-augmented generation",
+          "d": {
+            "en": "Chunking, retrieval, reranking, citing sources, grounding answers in your own data.",
+            "id": "Chunking, retrieval, reranking, mengutip sumber, menjawab berdasarkan data sendiri."
+          },
+          "links": [
+            [
+              "RAG guide (Pinecone)",
+              "https://www.pinecone.io/learn/retrieval-augmented-generation/",
+              "article"
+            ],
+            [
+              "LlamaIndex docs",
+              "https://docs.llamaindex.ai/",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Fine-tuning & LoRA",
+          "d": {
+            "en": "When to fine-tune versus prompt or RAG; parameter-efficient methods.",
+            "id": "Kapan fine-tune dibanding prompt atau RAG; metode hemat parameter."
+          },
+          "links": [
+            [
+              "Hugging Face PEFT",
+              "https://huggingface.co/docs/peft",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Evaluating LLM applications",
+          "d": {
+            "en": "Build eval sets, metrics for RAG, LLM-as-judge, regression tests for prompts.",
+            "id": "Membuat eval set, metrik untuk RAG, LLM-as-judge, regression test untuk prompt."
+          },
+          "links": [
+            [
+              "Ragas docs",
+              "https://docs.ragas.io/",
+              "docs"
+            ],
+            [
+              "Your AI product needs evals (Hamel)",
+              "https://hamel.dev/blog/posts/evals/",
+              "article"
+            ]
+          ]
+        },
+        {
+          "t": "Local & open models",
+          "d": {
+            "en": "Run open models with Ollama and Transformers; know the quality/cost trade-offs.",
+            "id": "Menjalankan model open dengan Ollama dan Transformers; pahami trade-off kualitas/biaya."
+          },
+          "links": [
+            [
+              "Ollama",
+              "https://ollama.com/",
+              "tool"
+            ],
+            [
+              "Transformers docs",
+              "https://huggingface.co/docs/transformers",
+              "docs"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "icon": "bot",
+      "weeks": 6,
+      "title": {
+        "en": "Agentic AI",
+        "id": "Agentic AI"
+      },
+      "summary": {
+        "en": "Systems where an LLM plans, uses tools and acts — reliably and safely.",
+        "id": "Sistem di mana LLM merencanakan, memakai tool, dan bertindak — secara andal dan aman."
+      },
+      "topics": [
+        {
+          "t": "Agents vs workflows",
+          "d": {
+            "en": "Start simple: prompt chains, routing, then agents only when needed.",
+            "id": "Mulai sederhana: prompt chain, routing, baru agent bila benar-benar perlu."
+          },
+          "links": [
+            [
+              "Building effective agents (Anthropic)",
+              "https://www.anthropic.com/engineering/building-effective-agents",
+              "article"
+            ],
+            [
+              "Hugging Face Agents Course",
+              "https://huggingface.co/learn/agents-course",
+              "course"
+            ]
+          ]
+        },
+        {
+          "t": "Tool use & function calling",
+          "d": {
+            "en": "Describe tools, let the model call them, handle errors and retries.",
+            "id": "Mendeskripsikan tool, membiarkan model memanggilnya, menangani error dan retry."
+          },
+          "links": [
+            [
+              "Claude tool use",
+              "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Model Context Protocol (MCP)",
+          "d": {
+            "en": "A standard way to connect models to tools and data sources.",
+            "id": "Cara standar menghubungkan model ke tool dan sumber data."
+          },
+          "links": [
+            [
+              "MCP introduction",
+              "https://modelcontextprotocol.io/introduction",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Orchestration frameworks",
+          "d": {
+            "en": "Graphs and state machines with LangGraph; visual flows with n8n.",
+            "id": "Graph dan state machine dengan LangGraph; alur visual dengan n8n."
+          },
+          "links": [
+            [
+              "LangGraph docs",
+              "https://langchain-ai.github.io/langgraph/",
+              "docs"
+            ],
+            [
+              "n8n AI docs",
+              "https://docs.n8n.io/advanced-ai/",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Memory, planning & multi-agent",
+          "d": {
+            "en": "Short/long-term memory, task decomposition, agents that collaborate.",
+            "id": "Memori jangka pendek/panjang, dekomposisi tugas, agent yang berkolaborasi."
+          },
+          "links": [
+            [
+              "CrewAI docs",
+              "https://docs.crewai.com/",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Safety, guardrails & prompt injection",
+          "d": {
+            "en": "Limit permissions, validate outputs, defend against injection and data leaks.",
+            "id": "Batasi izin, validasi output, bertahan dari injection dan kebocoran data."
+          },
+          "links": [
+            [
+              "OWASP Top 10 for LLM Apps",
+              "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+              "article"
+            ],
+            [
+              "NIST AI Risk Management Framework",
+              "https://www.nist.gov/itl/ai-risk-management-framework",
+              "article"
+            ],
+            [
+              "NeMo Guardrails",
+              "https://github.com/NVIDIA/NeMo-Guardrails",
+              "tool"
+            ]
+          ]
+        },
+        {
+          "t": "Observability, cost & latency",
+          "d": {
+            "en": "Trace every step, track tokens and spend, find slow tools.",
+            "id": "Lacak setiap langkah, pantau token dan biaya, temukan tool yang lambat."
+          },
+          "links": [
+            [
+              "Langfuse docs",
+              "https://langfuse.com/docs",
+              "docs"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mlops",
+      "icon": "server",
+      "weeks": 6,
+      "title": {
+        "en": "MLOps & LLMOps",
+        "id": "MLOps & LLMOps"
+      },
+      "summary": {
+        "en": "Ship models and AI apps to production and keep them healthy.",
+        "id": "Merilis model dan aplikasi AI ke produksi dan menjaganya tetap sehat."
+      },
+      "topics": [
+        {
+          "t": "Docker & containers",
+          "d": {
+            "en": "Package an app with its dependencies; images, volumes, networks, compose.",
+            "id": "Membungkus aplikasi beserta dependensinya; image, volume, network, compose."
+          },
+          "links": [
+            [
+              "Docker: Get started",
+              "https://docs.docker.com/get-started/",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Serving models with APIs",
+          "d": {
+            "en": "Wrap a model in a FastAPI service with validation and health checks.",
+            "id": "Membungkus model dalam service FastAPI dengan validasi dan health check."
+          },
+          "links": [
+            [
+              "FastAPI tutorial",
+              "https://fastapi.tiangolo.com/tutorial/",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Experiment tracking & model registry",
+          "d": {
+            "en": "Log parameters, metrics and artifacts; version data and models.",
+            "id": "Mencatat parameter, metrik, artifact; versi data dan model."
+          },
+          "links": [
+            [
+              "MLflow docs",
+              "https://mlflow.org/docs/latest/",
+              "docs"
+            ],
+            [
+              "DVC docs",
+              "https://dvc.org/doc",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "CI/CD for ML",
+          "d": {
+            "en": "Automated tests, builds and deploys on every change.",
+            "id": "Test, build, dan deploy otomatis pada setiap perubahan."
+          },
+          "links": [
+            [
+              "GitHub Actions docs",
+              "https://docs.github.com/en/actions",
+              "docs"
+            ],
+            [
+              "Jenkins docs",
+              "https://www.jenkins.io/doc/",
+              "docs"
+            ],
+            [
+              "Made With ML",
+              "https://madewithml.com/",
+              "course"
+            ]
+          ]
+        },
+        {
+          "t": "Kubernetes & scaling (intro)",
+          "d": {
+            "en": "Pods, deployments, services; when Docker Swarm is enough and when it is not.",
+            "id": "Pod, deployment, service; kapan Docker Swarm cukup dan kapan tidak."
+          },
+          "links": [
+            [
+              "Kubernetes basics",
+              "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Model & LLM serving at scale",
+          "d": {
+            "en": "Batching, GPU use, quantization, and inference servers.",
+            "id": "Batching, penggunaan GPU, kuantisasi, dan inference server."
+          },
+          "links": [
+            [
+              "vLLM docs",
+              "https://docs.vllm.ai/",
+              "docs"
+            ],
+            [
+              "Ray Serve docs",
+              "https://docs.ray.io/en/latest/serve/index.html",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Monitoring & drift detection",
+          "d": {
+            "en": "Watch data drift, quality and latency; alert before users notice.",
+            "id": "Pantau data drift, kualitas, dan latensi; beri alert sebelum pengguna sadar."
+          },
+          "links": [
+            [
+              "Evidently docs",
+              "https://docs.evidentlyai.com/",
+              "docs"
+            ],
+            [
+              "Prometheus overview",
+              "https://prometheus.io/docs/introduction/overview/",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "Cloud ML platforms",
+          "d": {
+            "en": "Managed training and deployment on AWS or Google Cloud.",
+            "id": "Training dan deployment terkelola di AWS atau Google Cloud."
+          },
+          "links": [
+            [
+              "Amazon SageMaker docs",
+              "https://docs.aws.amazon.com/sagemaker/",
+              "docs"
+            ],
+            [
+              "Vertex AI docs",
+              "https://cloud.google.com/vertex-ai/docs",
+              "docs"
+            ]
+          ]
+        },
+        {
+          "t": "End-to-end MLOps course",
+          "d": {
+            "en": "Put the whole lifecycle together in one structured course.",
+            "id": "Menyatukan seluruh siklus hidup dalam satu kursus terstruktur."
+          },
+          "links": [
+            [
+              "MLOps Zoomcamp",
+              "https://github.com/DataTalksClub/mlops-zoomcamp",
+              "course"
+            ],
+            [
+              "Full Stack Deep Learning",
+              "https://fullstackdeeplearning.com/",
+              "course"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capstone",
+      "icon": "rocket",
+      "weeks": 8,
+      "title": {
+        "en": "Capstone & career",
+        "id": "Capstone & karier"
+      },
+      "summary": {
+        "en": "Prove it with shipped projects, then keep learning in public.",
+        "id": "Buktikan lewat proyek yang dirilis, lalu terus belajar secara terbuka."
+      },
+      "topics": [
+        {
+          "t": "Build 3 portfolio projects",
+          "d": {
+            "en": "One analytics dashboard, one ML model served by an API, one RAG or agent app — each with a README and demo.",
+            "id": "Satu dashboard analitik, satu model ML yang dilayani API, satu aplikasi RAG atau agent — masing-masing dengan README dan demo."
+          },
+          "links": [
+            [
+              "Project-based learning (ideas)",
+              "https://github.com/practical-tutorials/project-based-learning",
+              "article"
+            ]
+          ]
+        },
+        {
+          "t": "Read papers regularly",
+          "d": {
+            "en": "Follow new research and implement one paper per quarter.",
+            "id": "Ikuti riset terbaru dan implementasikan satu paper tiap kuartal."
+          },
+          "links": [
+            [
+              "Hugging Face Papers",
+              "https://huggingface.co/papers",
+              "article"
+            ],
+            [
+              "arXiv cs.LG",
+              "https://arxiv.org/list/cs.LG/recent",
+              "article"
+            ]
+          ]
+        },
+        {
+          "t": "Write and share",
+          "d": {
+            "en": "Blog what you learn; teaching is the fastest way to find gaps.",
+            "id": "Tulis apa yang dipelajari; mengajar adalah cara tercepat menemukan celah."
+          },
+          "links": []
+        },
+        {
+          "t": "Certifications (optional)",
+          "d": {
+            "en": "Useful as a signal when you lack a degree or industry track record.",
+            "id": "Berguna sebagai sinyal bila belum punya gelar atau rekam jejak industri."
+          },
+          "links": [
+            [
+              "Google Professional ML Engineer",
+              "https://cloud.google.com/learn/certification/machine-learning-engineer",
+              "course"
+            ]
+          ]
+        },
+        {
+          "t": "Interview preparation",
+          "d": {
+            "en": "ML system design, SQL, statistics, and explaining your projects.",
+            "id": "ML system design, SQL, statistik, dan menjelaskan proyekmu."
+          },
+          "links": [
+            [
+              "Introduction to ML Interviews (Chip Huyen)",
+              "https://huyenchip.com/ml-interviews-book/",
+              "book"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "videos": [
+    [
+      "CS50 (Harvard)",
+      "https://www.youtube.com/@CS50",
+      {
+        "en": "Full Harvard intro to computer science, Python and SQL lectures.",
+        "id": "Kuliah Harvard: dasar ilmu komputer, Python, dan SQL."
+      },
+      [
+        "foundations",
+        "python",
+        "sql"
+      ]
+    ],
+    [
+      "freeCodeCamp",
+      "https://www.youtube.com/@freecodecamp",
+      {
+        "en": "Free multi-hour full courses: Python, SQL, ML, PyTorch and more.",
+        "id": "Kursus gratis berdurasi panjang: Python, SQL, ML, PyTorch, dan lainnya."
+      },
+      [
+        "python",
+        "sql",
+        "ml",
+        "dl"
+      ]
+    ],
+    [
+      "Corey Schafer",
+      "https://www.youtube.com/@coreyms",
+      {
+        "en": "Clear, patient Python tutorials from basics to OOP.",
+        "id": "Tutorial Python yang jelas dan sabar, dari dasar sampai OOP."
+      },
+      [
+        "python"
+      ]
+    ],
+    [
+      "Tech With Tim",
+      "https://www.youtube.com/@TechWithTim",
+      {
+        "en": "Python and project-based tutorials.",
+        "id": "Tutorial Python berbasis proyek."
+      },
+      [
+        "python"
+      ]
+    ],
+    [
+      "Programmer Zaman Now",
+      "https://www.youtube.com/@ProgrammerZamanNow",
+      {
+        "en": "Indonesian: Python, SQL/MySQL, Docker and backend fundamentals.",
+        "id": "Bahasa Indonesia: Python, SQL/MySQL, Docker, dan dasar backend."
+      },
+      [
+        "python",
+        "sql",
+        "mlops"
+      ],
+      "id"
+    ],
+    [
+      "Web Programming UNPAS",
+      "https://www.youtube.com/@sandhikagalihWPU",
+      {
+        "en": "Indonesian: programming and web fundamentals explained step by step.",
+        "id": "Bahasa Indonesia: dasar pemrograman dan web, dijelaskan bertahap."
+      },
+      [
+        "foundations",
+        "python"
+      ],
+      "id"
+    ],
+    [
+      "Kelas Terbuka",
+      "https://www.youtube.com/@KelasTerbuka",
+      {
+        "en": "Indonesian: programming, Git and tooling basics.",
+        "id": "Bahasa Indonesia: dasar pemrograman, Git, dan tooling."
+      },
+      [
+        "foundations",
+        "python"
+      ],
+      "id"
+    ],
+    [
+      "Alex The Analyst",
+      "https://www.youtube.com/@AlexTheAnalyst",
+      {
+        "en": "SQL, Excel, Power BI, Tableau and the data analyst career.",
+        "id": "SQL, Excel, Power BI, Tableau, dan karier data analyst."
+      },
+      [
+        "sql",
+        "spreadsheets",
+        "analytics"
+      ]
+    ],
+    [
+      "Luke Barousse",
+      "https://www.youtube.com/@LukeBarousse",
+      {
+        "en": "Data analyst/scientist skills, Python and SQL in practice.",
+        "id": "Skill data analyst/scientist, Python dan SQL secara praktik."
+      },
+      [
+        "analytics",
+        "capstone"
+      ]
+    ],
+    [
+      "Ken Jee",
+      "https://www.youtube.com/@KenJee_ds",
+      {
+        "en": "Data science projects, portfolios and career advice.",
+        "id": "Proyek data science, portofolio, dan saran karier."
+      },
+      [
+        "analytics",
+        "ml",
+        "capstone"
+      ]
+    ],
+    [
+      "codebasics",
+      "https://www.youtube.com/@codebasics",
+      {
+        "en": "Data science, ML and Python tutorials with real projects.",
+        "id": "Tutorial data science, ML, dan Python dengan proyek nyata."
+      },
+      [
+        "analytics",
+        "ml",
+        "dl"
+      ]
+    ],
+    [
+      "StatQuest",
+      "https://www.youtube.com/@statquest",
+      {
+        "en": "Statistics and machine learning explained simply and visually.",
+        "id": "Statistik dan machine learning dijelaskan sederhana dan visual."
+      },
+      [
+        "foundations",
+        "ml",
+        "dl"
+      ]
+    ],
+    [
+      "3Blue1Brown",
+      "https://www.youtube.com/@3blue1brown",
+      {
+        "en": "Beautiful visual math: linear algebra, neural networks, transformers.",
+        "id": "Matematika visual yang indah: aljabar linear, neural network, transformer."
+      },
+      [
+        "foundations",
+        "dl"
+      ]
+    ],
+    [
+      "Serrano.Academy",
+      "https://www.youtube.com/@SerranoAcademy",
+      {
+        "en": "Friendly intuition for ML, deep learning and LLMs.",
+        "id": "Intuisi ramah untuk ML, deep learning, dan LLM."
+      },
+      [
+        "ml",
+        "dl",
+        "llm"
+      ]
+    ],
+    [
+      "sentdex",
+      "https://www.youtube.com/@sentdex",
+      {
+        "en": "Hands-on Python, machine learning and neural networks from scratch.",
+        "id": "Python, machine learning, dan neural network dari nol secara praktik."
+      },
+      [
+        "ml",
+        "dl"
+      ]
+    ],
+    [
+      "Daniel Bourke",
+      "https://www.youtube.com/@mrdbourke",
+      {
+        "en": "Long, beginner-friendly PyTorch and ML courses.",
+        "id": "Kursus PyTorch dan ML yang panjang dan ramah pemula."
+      },
+      [
+        "dl"
+      ]
+    ],
+    [
+      "Andrej Karpathy",
+      "https://www.youtube.com/@AndrejKarpathy",
+      {
+        "en": "Neural nets and GPT built from scratch — the best deep-dive series.",
+        "id": "Neural net dan GPT dibangun dari nol — seri terbaik untuk mendalami."
+      },
+      [
+        "dl",
+        "llm"
+      ]
+    ],
+    [
+      "Umar Jamil",
+      "https://www.youtube.com/@umarjamilai",
+      {
+        "en": "Transformers, LLaMA, RAG and LoRA explained in code.",
+        "id": "Transformer, LLaMA, RAG, dan LoRA dijelaskan lewat kode."
+      },
+      [
+        "dl",
+        "llm"
+      ]
+    ],
+    [
+      "DeepLearning.AI",
+      "https://www.youtube.com/@DeepLearningAI",
+      {
+        "en": "Interviews, talks and short courses on LLMs and agents.",
+        "id": "Wawancara, talk, dan short course tentang LLM dan agent."
+      },
+      [
+        "dl",
+        "llm",
+        "agents"
+      ]
+    ],
+    [
+      "Krish Naik",
+      "https://www.youtube.com/@krishnaik06",
+      {
+        "en": "Broad ML, generative AI and MLOps tutorials.",
+        "id": "Tutorial ML, generative AI, dan MLOps yang luas."
+      },
+      [
+        "ml",
+        "llm",
+        "mlops"
+      ]
+    ],
+    [
+      "Fireship",
+      "https://www.youtube.com/@Fireship",
+      {
+        "en": "Fast, funny overviews of new tech and AI tools.",
+        "id": "Ringkasan cepat dan lucu tentang teknologi dan tool AI terbaru."
+      },
+      [
+        "llm",
+        "mlops"
+      ]
+    ],
+    [
+      "TechWorld with Nana",
+      "https://www.youtube.com/@TechWorldwithNana",
+      {
+        "en": "Docker, Kubernetes, CI/CD and DevOps made clear.",
+        "id": "Docker, Kubernetes, CI/CD, dan DevOps dijelaskan dengan jelas."
+      },
+      [
+        "mlops"
+      ]
+    ],
+    [
+      "Yannic Kilcher",
+      "https://www.youtube.com/@YannicKilcher",
+      {
+        "en": "Paper walkthroughs and ML news.",
+        "id": "Bedah paper dan berita ML."
+      },
+      [
+        "dl",
+        "capstone"
+      ]
+    ],
+    [
+      "Two Minute Papers",
+      "https://www.youtube.com/@TwoMinutePapers",
+      {
+        "en": "Short summaries of new AI research.",
+        "id": "Ringkasan singkat riset AI terbaru."
+      },
+      [
+        "capstone"
+      ]
+    ],
+    [
+      "Computerphile",
+      "https://www.youtube.com/@Computerphile",
+      {
+        "en": "Computer science concepts explained by researchers.",
+        "id": "Konsep ilmu komputer dijelaskan oleh para peneliti."
+      },
+      [
+        "foundations"
+      ]
+    ]
+  ]
+}

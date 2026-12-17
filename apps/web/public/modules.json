@@ -229,6 +229,47 @@
       }
     },
     {
+      "id": "learn",
+      "icon": "graduation-cap",
+      "preview": "learn",
+      "status": "live",
+      "name": {
+        "en": "AI Learning Path",
+        "id": "Jalur Belajar AI",
+        "zh": "AI 学习路径",
+        "es": "Ruta de aprendizaje de IA",
+        "de": "KI-Lernpfad",
+        "fr": "Parcours d'apprentissage IA",
+        "ja": "AI ラーニングパス"
+      },
+      "tagline": {
+        "en": "A step-by-step roadmap from zero to expert in AI and Data & Analytics — Python, SQL, XLSX, ML, deep learning, agentic AI and MLOps — with the best resources for every topic.",
+        "id": "Roadmap bertahap dari nol sampai expert di AI dan Data & Analytics — Python, SQL, XLSX, ML, deep learning, agentic AI, dan MLOps — lengkap dengan sumber belajar terbaik untuk tiap topik.",
+        "zh": "从零到专家的 AI 与数据分析分步路线图——Python、SQL、XLSX、机器学习、深度学习、Agentic AI 与 MLOps，并附每个主题的优质学习资源。",
+        "es": "Una hoja de ruta paso a paso de cero a experto en IA y Datos y Analítica: Python, SQL, XLSX, ML, deep learning, IA agéntica y MLOps, con los mejores recursos para cada tema.",
+        "de": "Eine Schritt-für-Schritt-Roadmap von null zum Experten in KI sowie Daten & Analytics – Python, SQL, XLSX, ML, Deep Learning, Agentic AI und MLOps – mit den besten Ressourcen zu jedem Thema.",
+        "fr": "Une feuille de route pas à pas de zéro à expert en IA et Data & Analytics : Python, SQL, XLSX, ML, deep learning, IA agentique et MLOps, avec les meilleures ressources par sujet.",
+        "ja": "ゼロから AI・データ分析のエキスパートへ。Python、SQL、XLSX、機械学習、ディープラーニング、エージェント AI、MLOps を段階的に学べるロードマップと厳選リソース。"
+      },
+      "features": {
+        "en": [
+          "12 stages, 80+ topics in learning order",
+          "Expand any topic: e.g. RNN/LSTM, supervised learning, RAG",
+          "Curated links: W3Schools, docs, courses, videos, books",
+          "Tick topics to track your progress",
+          "AI mentor (coming soon)"
+        ],
+        "id": [
+          "12 tahap, 80+ topik berurutan",
+          "Buka tiap topik: mis. RNN/LSTM, supervised learning, RAG",
+          "Link pilihan: W3Schools, dokumentasi, kursus, video, buku",
+          "Centang topik untuk memantau progres",
+          "AI mentor (segera hadir)"
+        ]
+      },
+      "release": "2026-12"
+    },
+    {
       "id": "saham",
       "icon": "trending-up",
       "preview": "stocks",

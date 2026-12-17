@@ -163,14 +163,14 @@ window.I18N = {
 /* v0.9: Leave-a-message form + Kaleidoscope gallery */
 (function () {
   var X = {
-    en: { cta_message: 'Leave a message', msg_intro: 'Your message goes straight to {name}’s inbox.', msg_email: 'Email', msg_email_ph: 'you@example.com',
+    en: { cta_learn: 'Open roadmap', cta_message: 'Leave a message', msg_intro: 'Your message goes straight to {name}’s inbox.', msg_email: 'Email', msg_email_ph: 'you@example.com',
       msg_deliver: 'Delivery', msg_deliver_now: 'Send now', msg_deliver_later: 'Schedule', msg_deliver_at: 'Deliver on',
       msg_consent: 'I agree that my name, email and message are stored to process this message.', msg_sending: 'Sending…',
       msg_ok_title: 'Message sent', msg_ok: 'Thank you! {name} will reply to your email.', msg_again: 'Send another message',
       msg_err: 'Sending failed. Please try again later.', msg_offline: 'Messaging is not connected yet — the form will start working once the backend is live.',
       v_required: 'This field is required.', v_email: 'Enter a valid email address.', v_min: 'At least {n} characters.', v_future: 'Pick a future date and time.',
       kal_photos: '{n} photos', kal_empty: 'No photos yet — check back soon.', kal_prev: 'Previous', kal_next: 'Next', kal_open: 'Open gallery' },
-    id: { cta_message: 'Titip pesan', msg_intro: 'Pesan Anda langsung masuk ke inbox {name}.', msg_email: 'Email', msg_email_ph: 'anda@contoh.com',
+    id: { cta_learn: 'Buka roadmap', cta_message: 'Titip pesan', msg_intro: 'Pesan Anda langsung masuk ke inbox {name}.', msg_email: 'Email', msg_email_ph: 'anda@contoh.com',
       msg_deliver: 'Pengiriman', msg_deliver_now: 'Kirim sekarang', msg_deliver_later: 'Jadwalkan', msg_deliver_at: 'Kirim pada',
       msg_consent: 'Saya setuju nama, email, dan pesan saya disimpan untuk memproses pesan ini.', msg_sending: 'Mengirim…',
       msg_ok_title: 'Pesan terkirim', msg_ok: 'Terima kasih! {name} akan membalas ke email Anda.', msg_again: 'Kirim pesan lain',
