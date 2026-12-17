@@ -194,6 +194,7 @@
     s = esc(s);
     s = s.replace(/`([^`]+)`/g, '<code class="rounded bg-zinc-100 px-1 py-0.5 font-mono text-[0.85em] dark:bg-zinc-800">$1</code>');
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/(^|[\s(])\*([^*\s][^*]*)\*(?=[\s).,;:]|$)/g, '$1<em>$2</em>');
     s = s.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a class="text-cyan-700 underline dark:text-cyan-400" href="$2" target="_blank" rel="noopener">$1</a>');
     return s;
   }
@@ -207,7 +208,12 @@
         i++; out.push('<pre class="scroll-thin my-3 overflow-x-auto rounded-lg border border-zinc-200 bg-zinc-50 p-3 font-mono text-xs leading-5 dark:border-zinc-800 dark:bg-zinc-950">' + esc(buf.join('\n')) + '</pre>'); continue;
       }
       if ((m = /^(#{1,3})\s+(.*)$/.exec(l))) {
-        var lv = m[1].length; out.push('<h' + (lv + 1) + ' class="' + (lv === 1 ? 'mb-3 mt-1 text-xl font-semibold' : lv === 2 ? 'mb-2 mt-6 text-base font-semibold' : 'mb-1 mt-4 text-sm font-semibold') + '">' + inline(m[2]) + '</h' + (lv + 1) + '>'); i++; continue;
+        var lv = m[1].length; out.push('<h' + (lv + 1) + ' class="' + (lv === 1 ? 'mb-3 mt-1 bg-gradient-to-r from-cyan-600 to-indigo-600 bg-clip-text text-2xl font-bold tracking-tight text-transparent dark:from-cyan-300 dark:to-indigo-400' : lv === 2 ? 'mb-2 mt-8 border-b border-zinc-200 pb-1.5 text-lg font-semibold dark:border-zinc-800' : 'mb-1 mt-5 text-sm font-semibold text-indigo-600 dark:text-indigo-300') + '">' + inline(m[2]) + '</h' + (lv + 1) + '>'); i++; continue;
+      }
+      if (/^---+\s*$/.test(l)) { out.push('<hr class="my-6 border-zinc-200 dark:border-zinc-800">'); i++; continue; }
+      if (/^>\s?/.test(l)) {
+        var q = []; while (i < lines.length && /^>\s?/.test(lines[i])) q.push(lines[i++].replace(/^>\s?/, ''));
+        out.push('<div class="my-4 rounded-xl border border-cyan-500/30 border-l-4 border-l-cyan-500 bg-cyan-500/[.07] px-4 py-3 leading-7">' + inline(q.join(' ')) + '</div>'); continue;
       }
       if (/^\s*[-*]\s+/.test(l)) {
         var li = []; while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) li.push('<li>' + inline(lines[i++].replace(/^\s*[-*]\s+/, '')) + '</li>');
@@ -221,12 +227,12 @@
         var rows = []; while (i < lines.length && /^\|.*\|\s*$/.test(lines[i])) rows.push(lines[i++]);
         var cells = function (r) { return r.replace(/^\||\|\s*$/g, '').split('|').map(function (c) { return c.trim(); }); };
         var body = rows.filter(function (r) { return !/^\|[\s:|-]+\|\s*$/.test(r); });
-        var th = cells(body[0] || ''), trs = body.slice(1).map(function (r) { return '<tr>' + cells(r).map(function (c) { return '<td class="border-t border-zinc-200 px-2.5 py-1.5 align-top dark:border-zinc-800">' + inline(c) + '</td>'; }).join('') + '</tr>'; }).join('');
-        out.push('<div class="scroll-thin my-3 overflow-x-auto"><table class="w-full text-left text-sm"><thead><tr>' + th.map(function (c) { return '<th class="px-2.5 py-1.5 font-semibold">' + inline(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + trs + '</tbody></table></div>'); continue;
+        var th = cells(body[0] || ''), trs = body.slice(1).map(function (r) { return '<tr>' + cells(r).map(function (c) { return '<td class="border-t border-zinc-200 px-3 py-2 align-top dark:border-zinc-800">' + inline(c) + '</td>'; }).join('') + '</tr>'; }).join('');
+        out.push('<div class="scroll-thin my-4 overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800"><table class="w-full text-left text-sm"><thead><tr class="bg-zinc-50 dark:bg-zinc-900/60">' + th.map(function (c) { return '<th class="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-500">' + inline(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + trs + '</tbody></table></div>'); continue;
       }
       if (!l.trim()) { i++; continue; }
-      var para = []; while (i < lines.length && lines[i].trim() && !/^(```|#{1,3}\s|\s*[-*]\s|\s*\d+\.\s|\|)/.test(lines[i])) para.push(lines[i++]);
-      out.push('<p class="my-2 leading-7">' + inline(para.join(' ')) + '</p>');
+      var para = []; while (i < lines.length && lines[i].trim() && !/^(```|#{1,3}\s|\s*[-*]\s|\s*\d+\.\s|\||>|---)/.test(lines[i])) para.push(lines[i++]);
+      out.push('<p class="my-2 leading-7">' + para.map(inline).join('<br>') + '</p>');
     }
     return out.join('');
   }
@@ -408,7 +414,7 @@
     host.innerHTML = head('Product docs', 'What the platform is, how it is built and how to run it. Stored in PostgreSQL (<code class="font-mono">hero.product_docs</code>).',
       can('docs.write') ? '<button id="pd-new" class="' + BTN + '"><i data-lucide="file-plus" class="h-4 w-4"></i>New page</button>' : '') +
       '<div class="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-6"><div class="scroll-thin mb-4 flex gap-1 overflow-x-auto lg:mb-0 lg:flex-col lg:overflow-visible" id="pd-nav">' +
-      P.pages.map(function (p) { return '<button data-slug="' + esc(p.slug) + '" class="shrink-0 whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm ' + (p.slug === P.slug ? 'bg-zinc-900 font-semibold text-white dark:bg-white dark:text-zinc-900' : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800') + '">' + esc(p.title) + '</button>'; }).join('') +
+      P.pages.map(function (p) { return '<button data-slug="' + esc(p.slug) + '" class="shrink-0 whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm lg:whitespace-normal ' + (p.slug === P.slug ? 'bg-zinc-900 font-semibold text-white dark:bg-white dark:text-zinc-900' : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800') + '">' + esc(p.title) + '</button>'; }).join('') +
       '</div><div id="pd-body" class="' + CARD + ' min-w-0 p-5 text-sm"></div></div>';
     $$('#pd-nav [data-slug]').forEach(function (b) { b.addEventListener('click', function () { P.slug = b.getAttribute('data-slug'); drawProductDocs(); }); });
     if ($('#pd-new')) $('#pd-new').addEventListener('click', function () { pageForm(null); });
