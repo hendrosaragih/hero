@@ -2,13 +2,13 @@
   "name": "Hendro Pratama Saragih, S.Kom., M.Kom.",
   "avatar": "assets/avatar.webp",
   "role": {
-    "en": "AI & Data Engineer | Generative AI, MLOps & Data Analytics",
-    "id": "AI & Data Engineer | Generative AI, MLOps & Analitik Data",
+    "en": "AI & Data Engineer | Generative AI, MLOps & Analytics",
+    "id": "AI & Data Engineer | Generative AI, MLOps & Analytics",
     "zh": "AI 与数据工程师 | 生成式 AI、MLOps 与数据分析",
-    "es": "Ingeniero de IA y Datos | IA Generativa, MLOps y Analítica de Datos",
-    "de": "AI & Data Engineer | Generative KI, MLOps & Datenanalytik",
-    "fr": "Ingénieur IA & Data | IA générative, MLOps et analytique des données",
-    "ja": "AI・データエンジニア | 生成AI、MLOps、データ分析"
+    "es": "Ingeniero de IA y Datos | IA Generativa, MLOps y Analítica",
+    "de": "AI & Data Engineer | Generative KI, MLOps & Analytics",
+    "fr": "Ingénieur IA & Data | IA générative, MLOps et analytique",
+    "ja": "AI・データエンジニア | 生成AI、MLOps、アナリティクス"
   },
   "location": "Jakarta, Indonesia",
   "career_start": "2019-05",
@@ -422,5 +422,9 @@
       "date": "2020-06-07",
       "url": "https://hendrosaragih.medium.com/persamaan-saint-venant-8f23b22cce66"
     }
-  ]
+  ],
+  "quote": {
+    "text": "The best way to predict the future is to invent it.",
+    "author": "Alan Kay, computer scientist"
+  }
 }

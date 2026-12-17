@@ -151,6 +151,11 @@
         <label class="block"><span class="mb-1 block text-xs text-zinc-600 dark:text-zinc-400">Headline (role)</span><input id="pf-role" class="inp"></label>
         <label class="mt-3 block"><span class="mb-1 block text-xs text-zinc-600 dark:text-zinc-400">Summary</span><textarea id="pf-summary" rows="6" class="inp"></textarea></label>
       </div>
+      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-card p-4">
+        <span class="mb-2 block text-xs text-zinc-600 dark:text-zinc-400">Quote (shown next to the Connect buttons; leave empty to hide)</span>
+        <textarea id="pf-quote" rows="2" class="inp" placeholder="The best way to predict the future is to invent it."></textarea>
+        <input id="pf-quote-by" class="inp mt-2" placeholder="Author, e.g. Alan Kay, computer scientist">
+      </div>
       <label class="block"><span class="mb-1 block text-xs text-zinc-600 dark:text-zinc-400">Core competencies (one per line)</span><textarea id="pf-comp" rows="8" class="inp font-mono text-xs"></textarea></label>
       <p class="text-xs text-zinc-500">Tip: write <code class="font-mono">{years}</code> in the summary — it is replaced by (current year − career start year), set in the Experience tab. Experience: <b>Experience</b> tab. Education, skills, certifications, publications, awards: <b>Raw JSON</b>.</p>
     </div>
@@ -493,6 +498,7 @@
     $('#pf-name').value = p.name || '';
     $('#pf-location').value = typeof p.location === 'string' ? p.location : (p.location && p.location.en) || '';
     $('#pf-comp').value = (Array.isArray(p.competencies) ? p.competencies : []).join('\n');
+    var qd = p.quote || {}; $('#pf-quote').value = typeof qd.text === 'string' ? qd.text : (qd.text && qd.text.en) || ''; $('#pf-quote-by').value = typeof qd.author === 'string' ? qd.author : (qd.author && qd.author.en) || '';
     $('#pf-langs').innerHTML = LANGS.map(function (l) {
       var on = l[0] === S.lang;
       return '<button type="button" data-lang="' + l[0] + '" class="rounded-md px-2.5 py-1 font-mono text-xs ' + (on ? 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800') + '">' + l[0] + '</button>';
@@ -513,6 +519,13 @@
   $('#pf-comp').addEventListener('input', function (e) {
     S.files.profile.data.competencies = e.target.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean); refreshDirty();
   });
+
+  function setQuote() {
+    var p = S.files.profile.data, t = $('#pf-quote').value.trim(), a = $('#pf-quote-by').value.trim();
+    if (t || a) p.quote = { text: t, author: a }; else delete p.quote;
+    refreshDirty();
+  }
+  $('#pf-quote').addEventListener('input', setQuote); $('#pf-quote-by').addEventListener('input', setQuote);
 
   /* ---------- EXPERIENCE ---------- */
   function exps() { var p = S.files.profile.data; if (!Array.isArray(p.experience)) p.experience = []; return p.experience; }

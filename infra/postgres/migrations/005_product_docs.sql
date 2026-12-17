@@ -89,7 +89,7 @@ Every module has a **status** (live, planned, idea) and a **release month** show
 **Behind the scenes:** question → gateway → Message API (logs the turn) → n8n workflow → profile text from PostgreSQL → local LLM → answer. Details on the **n8n & AI engine** page. When the owner's PC or Docker is off, the site shows a small offline note instead of an error.
 
 ### AI Learning Path
-**What the visitor gets:** 12 ordered stages and 82 topics from foundations, Python, SQL and Excel through data analysis, data engineering, machine learning, deep learning (RNN / LSTM), LLMs and generative AI, agentic AI, MLOps / LLMOps, to a capstone and career stage. Each topic expands to curated links (docs, courses, books, practice, videos), with a **Video hub** of 25 verified channels. Ticking topics stores progress in the visitor's own browser.
+**What the visitor gets:** 12 ordered stages and 83 topics from foundations, Python, SQL and Excel through data analysis, data engineering, machine learning, deep learning (RNN / LSTM), LLMs and generative AI, agentic AI, MLOps / LLMOps, to a capstone and career stage. Each topic expands to curated links (docs, courses, books, practice, videos), with a **Video hub** of 25 verified channels. Ticking topics stores progress in the visitor's own browser.
 **Next:** an "AI mentor" that answers study questions, built on the same n8n + RAG engine.
 
 ---

@@ -8,7 +8,7 @@
     {
       "id": "foundations",
       "icon": "terminal",
-      "weeks": 3,
+      "weeks": 4,
       "title": {
         "en": "Foundations & tooling",
         "id": "Fondasi & tooling"
@@ -53,6 +53,40 @@
               "Learn Git Branching",
               "https://learngitbranching.js.org/",
               "practice"
+            ]
+          ]
+        },
+        {
+          "t": "Docker & containers",
+          "d": {
+            "en": "Package an app with everything it needs and run it the same way anywhere: images, containers, volumes and your first Dockerfile.",
+            "id": "Membungkus aplikasi beserta semua kebutuhannya agar jalan sama di mana saja: image, container, volume, dan Dockerfile pertamamu."
+          },
+          "links": [
+            [
+              "Docker: Get started",
+              "https://docs.docker.com/get-started/",
+              "docs"
+            ],
+            [
+              "Docker Curriculum (hands-on)",
+              "https://docker-curriculum.com/",
+              "article"
+            ],
+            [
+              "Play with Docker (in-browser lab)",
+              "https://labs.play-with-docker.com/",
+              "practice"
+            ],
+            [
+              "Docker Deep Dive (book)",
+              "https://nigelpoulton.com/books/",
+              "book"
+            ],
+            [
+              "TechWorld with Nana",
+              "https://www.youtube.com/@TechWorldwithNana",
+              "video"
             ]
           ]
         },
@@ -1386,15 +1420,30 @@
       },
       "topics": [
         {
-          "t": "Docker & containers",
+          "t": "Docker Compose, registries & Swarm",
           "d": {
-            "en": "Package an app with its dependencies; images, volumes, networks, compose.",
-            "id": "Membungkus aplikasi beserta dependensinya; image, volume, network, compose."
+            "en": "Run several services together with Compose, publish images to a registry, and see how Swarm schedules containers across machines.",
+            "id": "Menjalankan beberapa service sekaligus dengan Compose, mempublikasikan image ke registry, dan memahami cara Swarm menjadwalkan container di banyak mesin."
           },
           "links": [
             [
-              "Docker: Get started",
-              "https://docs.docker.com/get-started/",
+              "Docker Compose docs",
+              "https://docs.docker.com/compose/",
+              "docs"
+            ],
+            [
+              "Dockerfile best practices",
+              "https://docs.docker.com/build/building/best-practices/",
+              "docs"
+            ],
+            [
+              "Swarm mode overview",
+              "https://docs.docker.com/engine/swarm/",
+              "docs"
+            ],
+            [
+              "GitHub Container Registry",
+              "https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry",
               "docs"
             ]
           ]
@@ -1905,6 +1954,7 @@
         "id": "Docker, Kubernetes, CI/CD, dan DevOps dijelaskan dengan jelas."
       },
       [
+        "foundations",
         "mlops"
       ]
     ],
