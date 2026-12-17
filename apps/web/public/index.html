@@ -41,6 +41,7 @@
   h3,h4,h5{font-weight:600;letter-spacing:-.005em}
   h3{font-size:1rem;line-height:1.4}h4{font-size:.9375rem;line-height:1.4}h5{font-size:.875rem;line-height:1.4}
   .font-mono{font-variant-ligatures:none}
+  @media (min-width:640px){dl[style*="--n:3"]{grid-template-columns:repeat(3,minmax(0,1fr))}dl[style*="--n:2"]{grid-template-columns:repeat(2,minmax(0,1fr))}dl[style*="--n:1"]{grid-template-columns:minmax(0,1fr)}}
   #hero-stats>*{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
@@ -537,7 +538,7 @@
   var ROLE_NODE = '<span aria-hidden="true" class="absolute left-0 top-[7px] h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-indigo-500 bg-white dark:border-indigo-400 dark:bg-card"></span>';
 
   function card(ic, title, body) {
-    return '<article class="reveal print-avoid ' + CARD + ' p-6">'
+    return '<article class="reveal print-avoid ' + CARD + ' p-4 sm:p-6">'
       + '<h3 class="mb-4 flex items-center gap-2 text-sm font-semibold"><span class="grid h-7 w-7 place-items-center rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">' + icon(ic, 'h-3.5 w-3.5') + '</span>' + esc(title) + '</h3>'
       + body + '</article>';
   }
@@ -559,17 +560,24 @@
   function bullets(items, cls, justify) {
     return '<ul class="space-y-1.5 text-sm leading-6 text-zinc-600 dark:text-zinc-400' + (cls ? ' ' + cls : '') + '">' + groupBullets(items).map(function (x) {
       return '<li><div class="flex gap-3">' + DOT + '<span class="min-w-0' + (justify ? ' justify' : '') + '">' + esc(x.t) + '</span></div>'
-        + (x.sub.length ? '<ul class="mb-1 ml-[22px] mt-1.5 space-y-1 border-l border-dashed border-cyan-500/30 pl-3.5 text-[13.5px] leading-6">' + x.sub.map(subItem).join('') + '</ul>' : '') + '</li>';
+        + (x.sub.length ? '<ul class="mb-1 ml-1 mt-1.5 space-y-1 border-l border-dashed border-cyan-500/30 pl-3 text-[13.5px] leading-6 sm:ml-[22px] sm:pl-3.5">' + x.sub.map(subItem).join('') + '</ul>' : '') + '</li>';
     }).join('') + '</ul>';
   }
-  // Organisation of a role: three separate, labelled levels (Group > Department > Team)
+  // Organisation of a role: Group > Department > Team, each level with its own colour + icon.
+  // Phones: a vertical stepper. sm and up: three columns separated by thin lines.
   function orgPanel(r) {
     var tx = function (en, id) { return LANG === 'id' ? id : en; };
-    var cells = [['Group', 'Grup', r.group], ['Department', 'Departemen', r.department], ['Team', 'Tim', r.team]].filter(function (x) { return L(x[2]); });
-    if (!cells.length) return '';
-    return '<dl class="mt-2 grid gap-px overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200 text-xs dark:border-zinc-800 dark:bg-zinc-800 sm:grid-cols-' + cells.length + '">' + cells.map(function (x) {
-      return '<div class="bg-zinc-50 px-3 py-2 dark:bg-zinc-900/60"><dt class="font-mono text-[11px] uppercase tracking-[.14em] text-zinc-500">' + esc(tx(x[0], x[1])) + '</dt>'
-        + '<dd class="mt-0.5 text-sm font-medium leading-5 text-zinc-800 dark:text-zinc-200">' + esc(L(x[2])) + '</dd></div>';
+    var levels = [['Group', 'Grup', r.group, 'building-2', 'indigo'], ['Department', 'Departemen', r.department, 'layers', 'cyan'], ['Team', 'Tim', r.team, 'users', 'emerald']]
+      .filter(function (x) { return L(x[2]); });
+    if (!levels.length) return '';
+    var TONE = { indigo: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-300', cyan: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-300', emerald: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300' };
+    return '<dl class="mt-2.5 grid gap-3 rounded-xl border border-zinc-200 bg-zinc-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-900/50 sm:gap-0 sm:p-0" style="--n:' + levels.length + '">' + levels.map(function (x, i) {
+      var last = i === levels.length - 1;
+      return '<div class="relative flex items-start gap-3 sm:px-4 sm:py-3' + (i ? ' sm:border-l sm:border-zinc-200 sm:dark:border-zinc-800' : '') + '">'
+        + (last ? '' : '<span aria-hidden="true" class="absolute left-[15px] top-9 -bottom-3 w-px bg-gradient-to-b from-zinc-300 to-zinc-200 dark:from-zinc-600 dark:to-zinc-800 sm:hidden"></span>')
+        + '<span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg ' + TONE[x[4]] + '">' + icon(x[3], 'h-4 w-4') + '</span>'
+        + '<div class="min-w-0"><dt class="font-mono text-[11px] uppercase tracking-[.14em] text-zinc-500">' + esc(tx(x[0], x[1])) + '</dt>'
+        + '<dd class="mt-0.5 text-sm font-semibold leading-5 text-zinc-800 dark:text-zinc-100">' + esc(L(x[2])) + '</dd></div></div>';
     }).join('') + '</dl>';
   }
 
@@ -592,38 +600,8 @@
     }), 'space-y-1.5');
   }
 
-  // Career flow: a one-line "metro map" (oldest -> now) above the detailed timeline; every stop jumps to its entry.
-  function careerFlow(exp) {
-    var M = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, mei: 4, jun: 5, jul: 6, aug: 7, agu: 7, sep: 8, oct: 9, okt: 9, nov: 10, des: 11, dec: 11 };
-    var stops = exp.map(function (c, i) {
-      var txt = String(L(c.period) || ''), m = txt.match(/(?:([A-Za-z]{3})[a-z]*\.?\s+)?(\d{4})/);
-      var year = m ? +m[2] : 0, mon = m && m[1] && M[m[1].toLowerCase()] != null ? M[m[1].toLowerCase()] : 0;
-      var name = String(L(c.company) || '').split(/\s+[—–]\s+/)[0].replace(/^PT\.?\s+/i, '').replace(/\s*\(Persero\)\s*Tbk\.?/i, '').replace(/\s*\(part-time\)/i, '').trim();
-      return { i: i, key: year * 12 + mon, year: year, name: name, cur: /present|sekarang/i.test(txt) };
-    }).sort(function (a, b) { return a.key - b.key; });
-    // The current job is shown once, as the final "now" stop labelled with the live current year.
-    var curStop = null;
-    stops.forEach(function (x) { if (x.cur && !curStop) curStop = x; x.cur = false; });
-    if (curStop) stops.push({ i: curStop.i, year: new Date().getFullYear(), name: curStop.name, now: true });
-    var edge = (50 / stops.length).toFixed(2) + '%';
-    var dot = function (x) {
-      return x.now
-        ? '<span class="relative grid h-6 w-6 place-items-center"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-50"></span><span class="relative h-4 w-4 rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500 ring-4 ring-cyan-400/30 shadow-[0_0_14px_rgba(34,211,238,.7)]"></span></span>'
-        : '<span class="relative grid h-6 w-6 place-items-center"><span class="relative h-3 w-3 rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500 ring-4 ring-white transition group-hover:scale-125 dark:ring-card"></span></span>';
-    };
-    return '<div class="scroll-thin -mx-1 mb-6 overflow-x-auto px-1 pb-1"><div class="relative min-w-[40rem]">'
-      + '<div aria-hidden="true" class="absolute top-[11px] h-0.5 rounded-full bg-gradient-to-r from-zinc-200 via-cyan-400 to-indigo-500 dark:from-zinc-700" style="left:' + edge + ';right:' + edge + '"></div>'
-      + '<ol class="relative grid" style="grid-template-columns:repeat(' + stops.length + ',minmax(0,1fr))">' + stops.map(function (x) {
-        return '<li class="text-center"><a href="#exp-' + x.i + '" class="group inline-flex flex-col items-center">' + dot(x)
-          + (x.now
-            ? '<span class="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white shadow-sm">' + x.year + ' · ' + esc(t('current')) + '</span>'
-            : '<span class="mt-1.5 font-mono text-[11px] font-semibold text-cyan-700 dark:text-cyan-300">' + (x.year || '') + '</span>')
-          + '<span class="mt-0.5 max-w-[8rem] text-[11px] leading-4 transition ' + (x.now ? 'font-semibold text-zinc-900 dark:text-white' : 'text-zinc-600 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-white') + '">' + esc(x.name) + '</span></a></li>';
-      }).join('') + '</ol></div></div>';
-  }
-
   function timelineExperience(exp) {
-    return careerFlow(exp) + '<ol class="relative ml-1.5 space-y-7 border-l-2 border-zinc-200 dark:border-zinc-800">' + exp.map(function (c, idx) {
+    return '<ol class="relative ml-1.5 space-y-7 border-l-2 border-zinc-200 dark:border-zinc-800">' + exp.map(function (c, idx) {
       var current = /present|sekarang/i.test(L(c.period) || '');
       var roles = arr(c.roles);
       var single = roles.length === 1 && !L(roles[0].period);
@@ -637,13 +615,13 @@
       } else {
         body = '<ol class="relative mt-3 ml-1 space-y-4 border-l border-dashed border-indigo-300 dark:border-indigo-500/40">' + roles.map(function (r) {
           var b = arr(L(r.bullets));
-          return '<li class="relative pl-5">' + ROLE_NODE
+          return '<li class="relative pl-4 sm:pl-5">' + ROLE_NODE
             + '<div class="flex flex-wrap items-baseline justify-between gap-x-3"><h5 class="text-sm font-semibold text-indigo-600 dark:text-indigo-300">' + esc(L(r.title)) + '</h5>'
             + (L(r.period) ? '<span class="font-mono text-[11px] text-zinc-500">' + esc(L(r.period)) + '</span>' : '') + '</div>'
             + orgPanel(r) + (b.length ? bullets(b, 'mt-2.5', true) : '') + '</li>';
         }).join('') + '</ol>';
       }
-      return '<li id="exp-' + idx + '" class="relative scroll-mt-24 pl-7">' + NODE(true, current) + head + body + '</li>';
+      return '<li id="exp-' + idx + '" class="relative scroll-mt-24 pl-6 sm:pl-7">' + NODE(true, current) + head + body + '</li>';
     }).join('') + '</ol>';
   }
 
