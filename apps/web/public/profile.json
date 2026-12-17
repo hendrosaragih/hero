@@ -130,7 +130,7 @@
           "title": "Manager – AI & Data Engineer",
           "period": "Aug 2025 – Present",
           "bullets": [
-            "Lead architecture and delivery of Bank Mandiri's enterprise Generative AI and Agentic AI platform, serving Chatbanking, Call Center, Mobile Banking and Compliance.",
+            "Lead architecture and delivery of Bank Mandiri's enterprise Generative AI and Agentic AI platform, serving Chatbanking, Call Center and Compliance.",
             "Design RAG and agentic workflows that combine several LLMs (OpenAI, Gemma, Qwen) with a Milvus vector database, taking them from prototype to production.",
             "Automate the full delivery path with CI/CD on Jenkins, Docker and Kubernetes, and orchestrate agentic automations with n8n so releases stay repeatable.",
             "Build the real-time, event-driven data backbone on Kafka, RabbitMQ, Redis and ClickHouse that feeds AI and analytics workloads.",

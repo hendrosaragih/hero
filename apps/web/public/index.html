@@ -212,7 +212,7 @@
           </div>
           <dl id="hero-stats" class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 shadow-sm dark:border-zinc-800 dark:bg-zinc-800"></dl>
         </div>
-        <div class="no-print mt-8 grid gap-5 border-t border-zinc-200 pt-6 dark:border-zinc-800 lg:grid-cols-[minmax(0,1fr)_25rem]"><div class="min-w-0">
+        <div class="no-print mt-8 grid gap-5 border-t border-zinc-200 pt-6 dark:border-zinc-800"><div class="min-w-0">
           <h2 class="mb-3 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500" data-i18n="connect">Connect</h2>
           <div class="flex flex-wrap gap-2">
             <button type="button" data-module="pesan" class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:opacity-90">
@@ -224,11 +224,6 @@
             <div id="hero-links" class="contents"></div>
           </div>
           </div>
-          <figure id="hero-quote" class="hidden self-start rounded-2xl border border-zinc-200 bg-gradient-to-br from-cyan-500/5 via-transparent to-indigo-500/5 p-5 shadow-sm dark:border-zinc-800">
-            <span aria-hidden="true" class="block h-6 bg-gradient-to-br from-cyan-500 to-indigo-500 bg-clip-text font-serif text-5xl font-bold leading-none text-transparent">&ldquo;</span>
-            <blockquote id="hero-quote-text" class="mt-1 text-base font-medium leading-7 text-zinc-800 dark:text-zinc-100"></blockquote>
-            <figcaption class="mt-3 flex items-center gap-2 text-xs text-zinc-500"><span aria-hidden="true" class="h-px w-6 bg-cyan-500/70"></span><span id="hero-quote-by"></span></figcaption>
-          </figure>
         </div>
       </div>
     </section>
@@ -271,6 +266,11 @@
   <span class="text-sm font-bold tracking-tight">Hero-AI</span>
 </button>
 <footer class="border-t border-zinc-200 px-4 py-10 text-center dark:border-zinc-800">
+  <figure id="hero-quote" class="hidden mx-auto mb-8 max-w-2xl rounded-2xl border border-zinc-200 bg-gradient-to-br from-cyan-500/5 via-transparent to-indigo-500/5 px-6 py-5 text-center shadow-sm dark:border-zinc-800">
+    <span aria-hidden="true" class="block h-6 bg-gradient-to-br from-cyan-500 to-indigo-500 bg-clip-text font-serif text-5xl font-bold leading-none text-transparent">&ldquo;</span>
+    <blockquote id="hero-quote-text" class="mt-1 text-base font-medium leading-7 text-zinc-800 dark:text-zinc-100"></blockquote>
+    <figcaption class="mt-3 flex items-center justify-center gap-2 text-xs text-zinc-500"><span aria-hidden="true" class="h-px w-6 bg-cyan-500/70"></span><span id="hero-quote-by"></span><span aria-hidden="true" class="h-px w-6 bg-cyan-500/70"></span></figcaption>
+  </figure>
   <p class="mb-4 font-mono text-[11px] uppercase tracking-[.2em] text-zinc-500" data-i18n="follow">Follow</p>
   <div id="footer-social" class="mx-auto mb-6 flex max-w-xl flex-wrap justify-center gap-2.5"></div>
   <p class="font-mono text-xs text-zinc-500"><span id="footer-text"></span> · <span id="year"></span></p>
